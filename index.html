@@ -546,6 +546,9 @@ html[data-motion="calm"] .mv-glow{animation-duration:40s}
 .rk-fig .ar2{stroke:var(--repair);stroke-width:2.5;fill:none}
 @keyframes rk-glow{0%,100%{transform:scale(.85);opacity:.15}50%{transform:scale(1.1);opacity:.35}}
 .rk-ov .wd-box{max-height:92vh;overflow:auto}
+.wt-st{margin-top:8px;padding-top:8px;border-top:0.5px solid var(--bdr);font-size:12.5px;color:var(--ink2)}
+.wt-st b{color:var(--ink)}
+.wt-stb{border:none;background:none;color:var(--repair);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:0 2px}
 .wd-nav .wd-next{flex:1;margin-top:0;animation:none}
 .wd-stream{animation:wd-dash .6s linear infinite}
 .wd-faint{opacity:.35}
@@ -3101,6 +3104,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
           <button class="btn pr" onclick="wtAdd()"><i class="ti ti-plus"></i> Save</button>
         </div>
         <div class="cs" id="wt-msg" style="margin-top:6px"></div>
+        <div class="cs wt-st" id="wt-start"></div>
       </div>
 
       <div class="ew">Check-ins</div>
@@ -4100,6 +4104,14 @@ function drawChart(el,series,opt){
 
 /* ---------- Weight log ---------- */
 var WT_KEY='tareeq-weight';
+var WT_ST_KEY='tareeq-weight-start',WT_START_SEED={lb:206,when:'July 2026'};
+function wtStart(){var s=lsGet(WT_ST_KEY,null);if(!s&&WT_START_SEED){s=JSON.parse(JSON.stringify(WT_START_SEED));lsSet(WT_ST_KEY,s);}return s&&s.lb>60?s:null;}
+function wtStartDraw(){var el=document.getElementById('wt-start');if(!el)return;var st=wtStart(),d=wtData(),last=d[d.length-1],avg=last?(wtAvg(d,last.d,7)||last.lb):null;
+  var h=st?'Starting point: <b>'+st.lb+' lb</b>'+(st.when?', '+st.when:'')+'.':'Starting point: your first weigh-in.';
+  if(st&&avg!=null){var lost=Math.round((st.lb-avg)*10)/10;h+=' '+(lost>0?'Down <b>'+lost+' lb</b> by your 7-day average.':lost<0?'Up '+(-lost)+' lb by your 7-day average.':'');}
+  el.innerHTML=h+' <button class="wt-stb" onclick="wtStartEdit()">Edit</button>';}
+function wtStartEdit(){var el=document.getElementById('wt-start'),st=wtStart()||{};el.innerHTML='<div class="wt-form"><input type="number" id="wts-lb" step="0.1" inputmode="decimal" placeholder="Starting lb" value="'+(st.lb||'')+'" aria-label="Starting weight"><input type="text" id="wts-when" placeholder="When, e.g. July 2026" value="'+(st.when||'')+'" aria-label="When"><button class="btn pr" onclick="wtStartSave()">Save</button></div>';}
+function wtStartSave(){var lb=parseFloat(document.getElementById('wts-lb').value),w=document.getElementById('wts-when').value.trim();if(lb>60&&lb<500)lsSet(WT_ST_KEY,{lb:Math.round(lb*10)/10,when:w});else lsSet(WT_ST_KEY,{lb:0});wtRender();}
 var WT_HT=70, WT_BAND=[160,170];
 function wtData(){var d=lsGet(WT_KEY,null);if(!d){d=[{d:'2026-11-01',lb:195}];lsSet(WT_KEY,d);}return d.sort(function(a,b){return a.d<b.d?-1:1;});}
 function wtAdd(){
@@ -4138,7 +4150,7 @@ function wtDue(data){var el=document.getElementById('wt-due');if(!el)return;
     +row+'Waist, photos + benchmarks</strong><div class="cs">First Sunday of the month, same morning as the weigh-in. Body photos (front, side, back; same light, kept in your Photos app), then the 7 benchmarks below. About 20 minutes. '+tSub+'</div></span>'+pill(tTxt,tDue)+'</div>'
     +'<div class="cb" style="margin-top:8px">Tape at the navel, relaxed, at the end of a normal exhale, snug but not pressing. Take it twice and log the average.</div>';
 }
-function wtRender(){if(typeof nuRender==='function')nuRender();if(typeof bnRender==='function')setTimeout(bnRender,0);
+function wtRender(){try{wtStartDraw();}catch(e){}if(typeof nuRender==='function')nuRender();if(typeof bnRender==='function')setTimeout(bnRender,0);
   var data=wtData(), st=document.getElementById('wt-stats'); if(!st)return;
   try{wtDue(data);}catch(e){}
   var di=document.getElementById('wt-date'); if(di&&!di.value)di.value=ymd(new Date());
@@ -4539,7 +4551,7 @@ tvRender();
 window.addEventListener('DOMContentLoaded',function(){
 /* ---------- Cloud sync (Supabase, owner-only table) ---------- */
 var SB_URL='https://nvacylouzxbahpnwqcrc.supabase.co', SB_KEY='sb_publishable_lXCUQY2DzL0UhY8Pm-n3YQ_-WO6KS0E';
-var SYNC_KEYS=['tareeq-weight','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
+var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
 var SB=null, SB_USER=null, acQ={}, acT=null, acLast=lsGet('tareeq-sync-last',null);
 try{ if(window.supabase&&window.supabase.createClient) SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}}); }catch(e){SB=null;}
 function acStamps(){return lsGet('tareeq-sync-stamps',{});}
@@ -5235,7 +5247,7 @@ function bmRem(a,b,p){return bmClamp(1-(p-a)/(b-a));}
 function bmState(){
   var data=(typeof wtData==='function')?wtData():[], s={};
   var first=data[0], last=data[data.length-1];
-  s.lb0=first?first.lb:195; s.goal=WT_BAND[1];
+  var _st=(typeof wtStart==='function')?wtStart():null;s.lb0=_st?_st.lb:(first?first.lb:195); s.goal=WT_BAND[1];
   s.lb=last?(wtAvg(data,last.d,7)||last.lb):s.lb0;
   var ps=[]; if(s.lb0>s.goal)ps.push((s.lb0-s.lb)/(s.lb0-s.goal));
   var ws=data.filter(function(e){return e.waist;});
