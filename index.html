@@ -7191,7 +7191,11 @@ function fnMigrate3(d){if((d.v||1)>=3)return d;
   var P=d.bal.filter(function(b){return b.k==='pers';})[0];if(P)P.v=32583.31;
   if(d.pen){d.pen.credit=Math.round((7+11/12)*100)/100;d.pen.note='From Online Member Services, Nov 2026: 7 years 11 months total service credit (7 years 5 months regular plus the 6-month waiting period). IAP $32,583.31 as of Nov 27, 2026 (Voya). Final average salary: run the OMS benefit estimator.';}
   d.upd=ymd(new Date());d.v=3;fnSnap(d);lsSet(FN_KEY,d);return d;}
-function fnData(){var d=lsGet(FN_KEY,null);if(!d){d=JSON.parse(JSON.stringify(FN_SEED));lsSet(FN_KEY,d);}return fnMigrate3(fnMigrate(d));}
+function fnMigrate4(d){if((d.v||1)>=4)return d;
+  d.bal.forEach(function(b){if(b.k==='rh'){b.n='Robinhood (brokerage)';b.c='inv';}});
+  (d.out||[]).forEach(function(o){if(/^robinhood$/i.test(o[0]))o[0]='Robinhood brokerage';});
+  d.v=4;lsSet(FN_KEY,d);return d;}
+function fnData(){var d=lsGet(FN_KEY,null);if(!d){d=JSON.parse(JSON.stringify(FN_SEED));lsSet(FN_KEY,d);}return fnMigrate4(fnMigrate3(fnMigrate(d)));}
 function fnSave(d){lsSet(FN_KEY,d);}
 function fn$(v,dec){if(v==null||isNaN(v))return 'n/a';return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}
 function fnK(v){return Math.abs(v)>=1e6?'$'+(v/1e6).toFixed(1)+'M':Math.abs(v)>=1000?'$'+(Math.round(v/100)/10)+'k':'$'+Math.round(v);}
@@ -7308,18 +7312,18 @@ function fnPenSet(k,v){var d=fnData(),x=parseFloat(String(v).replace(/[$,]/g,'')
 /* ---- Forecast, estimate, land fund, Coast FIRE, limits, giving ---- */
 var FN_GT=['Sadaqah','Zakat','Dar Najat','SafJob pledge'];
 function fnFc(d){d.fc=d.fc||{};var F=d.fc;if(F.hysa==null)F.hysa=3.2;if(!F.rates)F.rates=[4,6,8];if(!F.cad)F.cad='monthly';return F;}
-function fnContrib(d){var land=0,roth=0;(d.out||[]).forEach(function(o){if(/hysa|land/i.test(o[0]))land+=+o[1]||0;else if(/roth|robinhood|ira/i.test(o[0]))roth+=+o[1]||0;});
-  var k=(+((d.pay||{}).k401)||0)*26/12;return {land:land,ret:roth+k,roth:roth,k401:k};}
+function fnContrib(d){var land=0,roth=0,inv=0;(d.out||[]).forEach(function(o){if(/hysa|land/i.test(o[0]))land+=+o[1]||0;else if(/roth|\bira\b/i.test(o[0]))roth+=+o[1]||0;else if(/robinhood|brokerage|invest|index fund|etf/i.test(o[0]))inv+=+o[1]||0;});
+  var k=(+((d.pay||{}).k401)||0)*26/12;return {land:land,ret:roth+k,roth:roth,k401:k,inv:inv};}
 function fnBuckets(d){var B={cash:0,land:0,ret:0,inv:0};d.bal.forEach(function(b){var v=+b.v||0;if(b.c==='cash')B.cash+=v;else if(b.c==='land')B.land+=v;else if(b.c==='ret')B.ret+=v;else if(b.c==='inv'||b.c==='cry')B.inv+=v;});return B;}
 function fnProject(d,months,r){var F=fnFc(d),B=fnBuckets(d),C=fnContrib(d),hy=F.hysa/100/12,g=r/100/12,out=[];
   var cash=B.cash,land=B.land,ret=B.ret,inv=B.inv,debt=+d.debt||0;
-  for(var m=1;m<=months;m++){land=land*(1+hy)+C.land;ret=ret*(1+g)+C.ret;inv=inv*(1+g);out.push(cash+land+ret+inv-debt);}return out;}
+  for(var m=1;m<=months;m++){land=land*(1+hy)+C.land;ret=ret*(1+g)+C.ret;inv=inv*(1+g)+(C.inv||0);out.push(cash+land+ret+inv-debt);}return out;}
 function fnEst(d){if(!d.upd)return null;var mo=Math.floor((pd(ymd(new Date()))-pd(d.upd))/(30.44*864e5));if(mo<1)return null;var F=fnFc(d),p=fnProject(d,mo,F.rates[1]);return {mo:mo,v:p[p.length-1]+(fnNW(d).nw-fnNW(d).assets+fnNW(d).assets-(fnBuckets(d).cash+fnBuckets(d).land+fnBuckets(d).ret+fnBuckets(d).inv-(+d.debt||0)))};}
 function fnCadDue(d){var F=fnFc(d),n={monthly:1,quarterly:3,yearly:12}[F.cad]||1;if(!d.upd)return true;var mo=(pd(ymd(new Date()))-pd(d.upd))/(30.44*864e5);return mo>=n;}
 function fnFcRender(){var el=document.getElementById('fn-fc');if(!el)return;var d=fnData(),F=fnFc(d),C=fnContrib(d),H=[10,15,20,25,30],now=new Date(),age0=(typeof CZ_SEED!=='undefined'&&CZ_SEED&&CZ_SEED.date)?now.getFullYear()-+CZ_SEED.date.slice(0,4):null;
   if(!F.base){F.base={d:ymd(now),path:fnProject(d,360,F.rates[1]),nw:fnNW(d).nw};fnSave(d);}
   var P=F.rates.map(function(r){return fnProject(d,360,r);}),cols=['var(--ink3)','var(--repair)','var(--gold)'];
-  var h='<div class="cs">Grows what you have with what you add each month: '+fn$(C.land)+' to land savings at '+F.hysa+'%, and '+fn$(C.ret)+' to retirement ('+fn$(C.k401)+' 401(k) and '+fn$(C.roth)+' Roth) at '+F.rates.join('%, ')+'% a year. Pension, car and future raises are left out. Not adjusted for inflation.</div>';
+  var h='<div class="cs">Grows what you have with what you add each month: '+fn$(C.land)+' to land savings at '+F.hysa+'%; '+fn$(C.ret)+' to retirement ('+fn$(C.k401)+' 401(k) and '+fn$(C.roth)+' Roth)'+(C.inv?' and '+fn$(C.inv)+' to your brokerage':'')+' at '+F.rates.join('%, ')+'% a year. Pension, car and future raises are left out. Not adjusted for inflation.</div>';
   h+='<div id="fn-fch" style="margin-top:8px"></div><div class="ln-leg" style="justify-content:flex-start">'+F.rates.map(function(r,i){return '<span style="--c:'+cols[i]+'">'+r+'% a year</span>';}).join('')+'</div>';
   h+='<table class="fn-tb"><tr><th>Year</th>'+F.rates.map(function(r){return '<th>'+r+'%</th>';}).join('')+'</tr>'+H.map(function(y){return '<tr><td>'+(now.getFullYear()+y)+'<div class="cs" style="font-size:11px">'+y+' yrs'+(age0?' \u00b7 age '+(age0+y):'')+'</div></td>'+P.map(function(p){return '<td>'+fnK(p[y*12-1])+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
   var S=d.snaps||[],last=S[S.length-1],bd=pd(F.base.d),mi=last?Math.round((pd(last.m+'-01')-new Date(bd.getFullYear(),bd.getMonth(),1))/(30.44*864e5)):0;
@@ -7363,8 +7367,8 @@ function fnLim(){var el=document.getElementById('fn-lim');if(!el)return;var d=fn
   var h='<div style="font-size:13px;color:var(--ink2)"><b style="color:var(--ink)">401(k), '+y+'</b> · limit '+(X.k401?fn$(X.k401):'n/a')+'</div>'+bar(X.k401ytd,X.k401,'#2f7fd1')+
     '<div class="fn-row"><div class="n">Contributed so far this year<small>'+(k4on!=null?'On track for '+fn$(k4on)+' with '+left+' paycheck'+(left===1?'':'s')+' left; '+(X.k401?(k4on>X.k401?'<b style="color:var(--fire)">'+fn$(k4on-X.k401)+' over</b>':fn$(X.k401-k4on)+' of room left'):''):'From your 401(k) app')+'</small></div><input class="fn-in" inputmode="decimal" value="'+(X.k401ytd==null?'':X.k401ytd)+'" placeholder="add" onchange="fnLimSet(\'k401ytd\',this.value)"></div>';
   h+='<div style="font-size:13px;color:var(--ink2);margin-top:10px"><b style="color:var(--ink)">IRAs, '+y+'</b> · one limit across all IRAs: '+(X.ira?fn$(X.ira):'n/a')+'</div>'+bar(X.iraytd,X.ira,'#8a5cd6')+
-    '<div class="fn-row"><div class="n">Contributed so far this year<small>Fidelity and Robinhood combined</small></div><input class="fn-in" inputmode="decimal" value="'+(X.iraytd==null?'':X.iraytd)+'" placeholder="add" onchange="fnLimSet(\'iraytd\',this.value)"></div>';
-  if(X.ira&&iraPlan>X.ira)h+='<div class="wbar" style="margin-top:8px"><i class="ti ti-alert-circle"></i><span><strong>Check your Roth contributions.</strong> Your plan adds '+fn$(C.roth)+' a month to Roth accounts, '+fn$(iraPlan)+' a year, above the '+fn$(X.ira)+' limit that covers all your IRAs combined. Money over the limit is taxed 6% for each year it stays in. If Robinhood is a regular brokerage account rather than a Roth IRA, this doesn’t apply. Confirm with Fidelity and Robinhood.</span></div>';
+    '<div class="fn-row"><div class="n">Contributed so far this year<small>Your Roth IRA at Fidelity</small></div><input class="fn-in" inputmode="decimal" value="'+(X.iraytd==null?'':X.iraytd)+'" placeholder="add" onchange="fnLimSet(\'iraytd\',this.value)"></div>';
+  if(X.ira&&iraPlan>X.ira)h+='<div class="wbar" style="margin-top:8px"><i class="ti ti-alert-circle"></i><span><strong>Check your Roth contributions.</strong> Your plan adds '+fn$(C.roth)+' a month to Roth accounts, '+fn$(iraPlan)+' a year, above the '+fn$(X.ira)+' limit that covers all your IRAs combined. Money over the limit is taxed 6% for each year it stays in. Confirm with Fidelity and Robinhood.</span></div>';
   h+='<div class="rk-cite" style="margin-top:6px">2026 limits: IRS news release IR-2025-111. The combined-IRA rule and 6% excess tax: Fidelity, Kiplinger. Next year’s limits are announced each fall; enter them when they’re out.</div>';el.innerHTML=h;}
 function fnLimSet(k,v){var d=fnData(),y=new Date().getFullYear(),x=parseFloat(String(v).replace(/[$,]/g,''));d.lim[y][k]=isNaN(x)?null:x;fnSave(d);fnLim();}
 function fnGive(){var el=document.getElementById('fn-give');if(!el)return;var d=fnData(),G=d.give||[],y=String(new Date().getFullYear()),tot={},sum=0;
@@ -7387,8 +7391,9 @@ function fnAll(){var d=fnData();if(!(d.snaps&&d.snaps.some(function(x){return x.
 
 /* ---- Life tab ---- */
 var LV_KEY='tareeq-life';
-function lvD(){var d=lsGet(LV_KEY,null);if(!d){d={leed:{date:'2027-03-15',exact:false,log:[]},are:{target:'2027-12',div:{}},goals:[],trip:{from:'',to:'',who:['Dad','Zak','Zouhair','Jawhara 38, check on the lot','Visit Mom'].map(function(n){return {n:n,ok:false};}),pack:['Passport, valid 6 months past return','Gifts for family','Adapter, type C/E','Prayer mat','Supplements, travel case','Copies of documents'].map(function(n){return {n:n,ok:false};}),bud:[]},gifts:{}};lsSet(LV_KEY,d);}return d;}
+function lvD(){var d=lsGet(LV_KEY,null);if(!d){d={leed:{date:'2027-03-05',time:'8:00 am',exact:true,log:[]},are:{target:'2027-12',div:{}},goals:[],trip:{from:'',to:'',who:['Dad','Zak','Zouhair','Jawhara 38, check on the lot','Visit Mom'].map(function(n){return {n:n,ok:false};}),pack:['Passport, valid 6 months past return','Gifts for family','Adapter, type C/E','Prayer mat','Supplements, travel case','Copies of documents'].map(function(n){return {n:n,ok:false};}),bud:[]},gifts:{}};lsSet(LV_KEY,d);}return d;}
 function lvS(d){lsSet(LV_KEY,d);}
+(function(){var d=lsGet(LV_KEY,null);if(d&&d.leed&&!d.leed.exact&&d.leed.date==='2027-03-15'){d.leed.date='2027-03-05';d.leed.time='8:00 am';d.leed.exact=true;lsSet(LV_KEY,d);}})();
 function lvEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function lvDays(dt){return Math.round((pd(dt)-pd(ymd(new Date())))/864e5);}
 function lvCd(n,lab,c){return '<div class="lb-cd" style="border-color:'+c+';background:color-mix(in srgb,'+c+' 14%,var(--bg))"><b>'+(n<0?'✓':n)+'</b><span>'+lab+'</span></div>';}
@@ -7399,7 +7404,7 @@ function lvLeedDate(v){var d=lvD();if(v){d.leed.date=v;d.leed.exact=true;}lvS(d)
 function lvLeed(){var el=document.getElementById('lf-leed');if(!el)return;var d=lvD(),L=d.leed,n=lvDays(L.date),tot=L.log.reduce(function(s,x){return s+x.h;},0),wk=0,t=pd(ymd(new Date()));
   L.log.forEach(function(x){if((t-pd(x.d))/864e5<7)wk+=x.h;});var wks=Math.max(1,Math.ceil(n/7));
   var days=[];for(var i=27;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);var k=ymd(dd);days.push(L.log.filter(function(x){return x.d===k;}).reduce(function(s,x){return s+x.h;},0));}
-  el.innerHTML='<div class="lb-next">'+lvCd(n,n===1?'day':'days','#2f9e5b')+'<div style="flex:1"><div class="ct">Exam '+(L.exact?'on '+fmtD(L.date):'in mid-March 2027')+'</div><div class="cs">'+(L.exact?'':'Set the exact day once it’s booked. ')+(n>0?wks+' weeks to go.':'Done.')+'</div></div></div>'+
+  el.innerHTML='<div class="lb-next">'+lvCd(n,n===1?'day':'days','#2f9e5b')+'<div style="flex:1"><div class="ct">Exam '+(L.exact?'on '+fmtD(L.date)+(L.time?' at '+L.time:''):'in mid-March 2027')+'</div><div class="cs">'+(L.exact?'':'Set the exact day once it’s booked. ')+(n>0?wks+' weeks to go.':'Done.')+'</div></div></div>'+
    '<div class="fn-stat" style="grid-template-columns:repeat(3,1fr);margin-top:10px"><div><b>'+tot+' h</b><span>Total</span></div><div><b>'+wk+' h</b><span>7 days</span></div><div><b>'+L.log.length+'</b><span>Logs</span></div></div>'+
    '<div class="wr-sp" style="--c:#2f9e5b;margin-top:10px">'+days.map(function(h){return '<i class="'+(h?'':'z')+'" style="height:'+Math.max(8,Math.min(100,h/2*100))+'%"></i>';}).join('')+'</div><div class="cs">Last 4 weeks</div>'+
    '<div class="in-btns"><button onclick="lvLeedLog(0.5)">+30m</button><button onclick="lvLeedLog(1)">+1 h</button><button onclick="lvLeedLog(2)">+2 h</button><button class="u" onclick="lvLeedUndo()" aria-label="Undo"><i class="ti ti-arrow-left"></i></button></div>'+
