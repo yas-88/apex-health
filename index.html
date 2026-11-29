@@ -3595,6 +3595,8 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       </div>
       <div class="ew">Net worth</div>
       <div class="card" id="fn-wheel"></div>
+      <div class="ew">Pension</div>
+      <div class="card" id="fn-pen"></div>
       <div class="ew">Growth</div>
       <div class="card" id="fn-hist"></div>
       <div class="ew">Monthly cash flow</div>
@@ -7084,7 +7086,18 @@ var FN_SEED={v:1,
  snaps:[],upd:'2026-11-28',
  zk:{basis:'silver',gold:119.68,silver:1.52,px:'Nov 2026',ret:false,date:'2027-02-08'}};
 var FN_KEY='tareeq-fin',FN_CAT={cash:['Cash','#2f9e5b'],land:['Land savings','#c9952b'],ret:['Retirement','#2f7fd1'],inv:['Investments','#8a5cd6'],cry:['Crypto','#e4572e'],oth:['Car and other','#8a8a8a']};
-function fnData(){var d=lsGet(FN_KEY,null);if(!d){d=JSON.parse(JSON.stringify(FN_SEED));lsSet(FN_KEY,d);}return d;}
+
+function fnMigrate(d){if((d.v||1)>=2)return d;
+  var B=function(k){return d.bal.filter(function(b){return b.k===k;})[0];};
+  if(B('k401'))B('k401').v=36143.52;if(B('roth')){B('roth').n='Roth IRA (Fidelity)';B('roth').v=9014.13;}
+  if(B('rh')){B('rh').n='Roth IRA (Robinhood)';B('rh').c='ret';}if(B('pers'))B('pers').n='PERS (IAP)';
+  d.bal=d.bal.filter(function(b){return b.k!=='pen';});
+  d.pay=d.pay||{};d.pay.anchor='2026-12-04';d.pay.k401=916;
+  d.ded=[{n:'TVC network',lim:750,used:0,oop:3000,note:'office visit $15 or $35'},{n:'Regence network',lim:1250,used:0,oop:4000},{n:'Out of network',lim:2000,used:0,oop:6500}];
+  d.bills.forEach(function(b){b.r=/^rent$/i.test(b.n)?'d1':'eom3';b.due=fnNextByRule(b.r);});
+  d.pen={plan:'Oregon PERS, OPSRP pension',vested:true,credit:8,fas:null,born:1988,note:'Estimate: 7 years 8 months on the Dec 2024 statement (PSU since Apr 2017), plus about 4 months in 2025 before VC. Online Member Services has the exact figure.'};
+  d.upd=ymd(new Date());d.v=2;fnSnap(d);lsSet(FN_KEY,d);return d;}
+function fnData(){var d=lsGet(FN_KEY,null);if(!d){d=JSON.parse(JSON.stringify(FN_SEED));lsSet(FN_KEY,d);}return fnMigrate(d);}
 function fnSave(d){lsSet(FN_KEY,d);}
 function fn$(v,dec){if(v==null||isNaN(v))return 'n/a';return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}
 function fnK(v){return Math.abs(v)>=1000?'$'+(Math.round(v/100)/10)+'k':'$'+Math.round(v);}
@@ -7152,11 +7165,11 @@ function fnBills(){var el=document.getElementById('fn-bills');if(!el)return;var 
     '<div class="wt-form" style="margin-top:6px"><input type="date" id="fnn-d" aria-label="Next due date"><button class="btn pr" onclick="fnBillAdd()"><i class="ti ti-plus"></i> Add bill</button></div>';
   el.innerHTML=h;}
 function fnBillDue(i,v){var d=fnData();d.bills[i].due=v;fnSave(d);fnBills();}
-function fnBillPaid(i){var d=fnData(),b=d.bills[i],x=pd(b.due);x.setMonth(x.getMonth()+(+b.e||1));b.due=ymd(x);b.paid=ymd(new Date());fnSave(d);fnBills();}
+function fnBillPaid(i){var d=fnData(),b=d.bills[i],x=pd(b.due);if(b.r){x=fnRuleDate(b.r,x.getFullYear(),x.getMonth()+(+b.e||1));}else x.setMonth(x.getMonth()+(+b.e||1));b.due=ymd(x);b.paid=ymd(new Date());fnSave(d);fnBills();}
 function fnBillDel(i){var d=fnData();d.bills.splice(i,1);fnSave(d);fnBills();}
 function fnBillAdd(){var n=document.getElementById('fnn-n').value.trim(),a=parseFloat(document.getElementById('fnn-a').value);if(!n||isNaN(a))return;var d=fnData();d.bills.push({n:n,a:a,e:+document.getElementById('fnn-e').value,due:document.getElementById('fnn-d').value||''});fnSave(d);fnBills();}
 function fnDed(){var el=document.getElementById('fn-ded');if(!el)return;var d=fnData();
-  el.innerHTML=(d.ded.length?d.ded.map(function(x,i){var u=+x.used||0,p=x.lim?Math.min(1,u/x.lim):0;return '<div style="padding:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="color:var(--ink)">'+x.n+'</b><span class="cs">'+(x.used==null?'Used: not entered':fn$(x.lim-u,2)+' left of '+fn$(x.lim))+'</span></div><div class="fn-bar"><i style="width:'+(p*100)+'%;background:var(--repair)"></i></div>'+
+  el.innerHTML=(d.ded.length?d.ded.map(function(x,i){var u=+x.used||0,p=x.lim?Math.min(1,u/x.lim):0;return '<div style="padding:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b style="color:var(--ink)">'+x.n+'</b><span class="cs">'+(x.used==null?'Used: not entered':fn$(x.lim-u,2)+' left of '+fn$(x.lim))+'</span></div><div class="fn-bar"><i style="width:'+(p*100)+'%;background:var(--repair)"></i></div>'+(x.oop?'<div class="cs" style="margin-bottom:4px">Out-of-pocket max '+fn$(x.oop)+(x.note?' \u00b7 '+x.note:'')+'</div>':'')+
     '<div style="display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink3)">Used so far <input class="fn-in" inputmode="decimal" value="'+(x.used==null?'':x.used)+'" placeholder="TBD" onchange="fnDedU('+i+',this.value)"> of <input class="fn-in" style="width:70px" inputmode="decimal" value="'+x.lim+'" onchange="fnDedL('+i+',this.value)"></div></div>';}).join(''):'<div class="cs">No deductibles added.</div>')+
     '<div class="wt-form" style="margin-top:6px"><input id="fnd-n" placeholder="Plan name"><input id="fnd-l" inputmode="decimal" placeholder="Deductible $" style="width:110px"><button class="btn" onclick="fnDedAdd()">Add</button></div>';}
 function fnDedU(i,v){var d=fnData(),x=parseFloat(String(v).replace(/[$,]/g,''));d.ded[i].used=isNaN(x)?null:x;fnSave(d);fnDed();}
@@ -7174,8 +7187,19 @@ function fnZk(){var el=document.getElementById('fn-zk');if(!el)return;var d=fnDa
   h+='<div class="rk-cite" style="margin-top:8px">Counted: cash, savings, investments and crypto'+(Z.ret?', and retirement':'')+', minus debt. Not counted: your car and personal belongings. Rate and thresholds: IslamQA; Seekers Guidance; Zakat Foundation of America. Metal prices: MetalCharts and MeltValue, Nov 2026.</div>';
   el.innerHTML=h;}
 function fnZkSet(k,v){var d=fnData();if(k==='gold'||k==='silver'){v=parseFloat(v);if(isNaN(v))return;d.zk.px=fmtD(ymd(new Date()));}d.zk[k]=v;fnSave(d);fnZk();}
+
+function fnRuleDate(rule,y,m){if(rule==='d1')return new Date(y,m,1);var last=new Date(y,m+1,0).getDate();return new Date(y,m,last-3);}
+function fnNextByRule(rule){var t=pd(ymd(new Date())),c=fnRuleDate(rule,t.getFullYear(),t.getMonth());if(c<t)c=fnRuleDate(rule,t.getFullYear(),t.getMonth()+1);return ymd(c);}
+function fnPen(){var el=document.getElementById('fn-pen');if(!el)return;var d=fnData(),P=d.pen;if(!P){el.parentNode&&(el.style.display='none');var ew=el.previousElementSibling;if(ew)ew.style.display='none';return;}
+  var yrs=+P.credit||0,fas=+P.fas||0,mo=fas?0.015*yrs*fas/12:null,ra=P.born+65;
+  el.innerHTML='<div class="fn-row"><div class="n">Vested<small>'+P.plan+'</small></div><b>'+(P.vested?'Yes':'Not yet')+'</b></div>'+
+    '<div class="fn-row"><div class="n">Service credit, years<small>'+P.note+'</small></div><input class="fn-in" inputmode="decimal" value="'+yrs+'" onchange="fnPenSet(\'credit\',this.value)"></div>'+
+    '<div class="fn-row"><div class="n">Final average salary, per year<small>From your PERS statement or Online Member Services</small></div><input class="fn-in" inputmode="decimal" value="'+(P.fas||'')+'" placeholder="add" onchange="fnPenSet(\'fas\',this.value)"></div>'+
+    '<div style="margin-top:10px;font-size:13px;color:var(--ink2)">'+(mo!=null?'Estimated pension at 65 ('+ra+'): <b style="color:var(--ink);font-size:16px">'+fn$(mo)+' a month</b>, for life.':'Add your final average salary to see the monthly estimate.')+'</div>'+
+    '<div class="rk-cite" style="margin-top:6px">Formula from your statement: 1.5% × years of service × final average salary. Full benefit at 65, or 58 with 30 years. You can start as early as 55, but the whole benefit is reduced; retiring at 60 cuts it by about 35%. Sources: your 2024 PERS statement; oregon.gov/pers; ORS 238A.160. The pension isn’t counted in net worth because it’s an income stream, not a balance.</div>';}
+function fnPenSet(k,v){var d=fnData(),x=parseFloat(String(v).replace(/[$,]/g,''));d.pen[k]=isNaN(x)?null:x;fnSave(d);fnPen();}
 function fnAll(){var d=fnData();if(!(d.snaps&&d.snaps.some(function(x){return x.m===ymd(new Date()).slice(0,7);}))&&fnNW(d).nw>0){fnSnap(d);fnSave(d);}
-  [fnWheel,fnHist,fnFlow,fnBills,fnDed,fnZk].forEach(function(f){try{f();}catch(e){console.warn('fn',e);}});}
+  [fnWheel,fnPen,fnHist,fnFlow,fnBills,fnDed,fnZk].forEach(function(f){try{f();}catch(e){console.warn('fn',e);}});}
 (function(){var _go=go;go=function(id,btn){_go(id,btn);if(id==='p-wealth')fnAll();};
   if(typeof bbOpen==='function'){var _bo=bbOpen;bbOpen=function(s){_bo(s);if(s==='more'){var g=document.getElementById('sheet-g');if(g&&!g.querySelector('[data-fn]'))g.insertAdjacentHTML('beforeend','<button data-fn="1" onclick="bbGoPanel(\'p-wealth\')"><i class="ti ti-stack-2"></i>Wealth</button>');}};}
   if(typeof SR_P!=='undefined')SR_P.splice(3,0,['p-wealth','Wealth','stack-2','protocol','wealth money net worth savings budget bills renewals subscriptions cash flow paycheck 401k pers roth zakat deductible finance coast fire']);
