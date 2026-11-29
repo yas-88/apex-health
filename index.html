@@ -7781,5 +7781,9 @@ function roFireCalc(){var o=document.getElementById('ro-fout');if(!o)return;var 
   return L;};})();
 
 </script>
+<script>
+/* In-page links to another pillar (Continue to Fuel, Back to Fire, etc.) open at the top. */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a');if(!b||!b.closest('.panel'))return;var oc=b.getAttribute('onclick')||'';if(!/(^|[^a-zA-Z])go\(|bbGoPanel\(|setAppMode\(/.test(oc))return;setTimeout(function(){window.scrollTo({top:0,behavior:'instant'});},0);},false);
+</script>
 </body>
 </html>
