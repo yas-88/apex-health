@@ -662,10 +662,34 @@ html[data-motion="off"] .wr-c,html[data-motion="off"] .wr-sp i{animation:none}
 .fn-mini{border:none;background:none;color:var(--repair);font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:2px 4px}
 .fn-add{display:grid;grid-template-columns:1fr 80px 92px;gap:6px;margin-top:10px}
 .fn-add select,.fn-add input{font:inherit;font-size:13px;padding:7px 8px;border-radius:9px;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);min-width:0}
+.fn-tb{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px;font-variant-numeric:tabular-nums}.fn-tb th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);text-align:right;font-weight:500;padding:4px 2px}.fn-tb th:first-child,.fn-tb th:nth-child(2),.fn-tb td:first-child,.fn-tb td:nth-child(2){text-align:left}
+.fn-tb td{padding:6px 2px;border-top:0.5px solid var(--bdr);text-align:right;color:var(--ink)}
 .fn-zk-big{font-size:28px;font-weight:600;color:var(--ink)}
 .fn-tg{display:flex;gap:6px;margin:6px 0}
 .fn-tg button{flex:1;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink2);border-radius:9px;padding:7px;font:inherit;font-size:12px;cursor:pointer}
 .fn-tg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rm-st{display:flex;gap:10px;padding:9px 0;border-top:0.5px solid var(--bdr);font-size:13px;line-height:1.5;color:var(--ink2);cursor:pointer}
+.rm-st input{flex:0 0 18px;width:18px;height:18px;margin-top:2px;accent-color:var(--gold)}
+.rm-st small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink4)}.rm-st.due small{color:var(--gold)}
+.rm-st b{display:block;color:var(--ink);font-weight:600}.rm-st.done b{text-decoration:line-through;color:var(--ink3)}
+.gr-back{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 10%,var(--bg));border-left:3px solid var(--gold);font-size:13.5px;color:var(--ink);font-family:'DM Serif Display',Georgia,serif}
+.gr-back small{display:block;font-family:Inter,system-ui,sans-serif;font-size:10.5px;color:var(--ink3);margin-bottom:2px}
+#p-p-life .wt-form,#vp-card .wt-form,#ms-card .wt-form{flex-wrap:nowrap}#p-p-life .wt-form input,#p-p-life .wt-form select,#vp-card .wt-form input{flex:1 1 0;width:auto;min-width:0}#p-p-life .wt-form .btn,#ms-card .wt-form .btn{flex:0 0 auto}
+#p-p-life .wt-form select{font:inherit;font-size:13px;padding:9px 6px;border-radius:var(--rmd);border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);flex:0 0 92px}
+.ms-g input{width:100%;box-sizing:border-box;min-width:0}
+.fn-tb td{white-space:nowrap}#fn-fc .fn-tg button{font-size:12px;padding-left:4px;padding-right:4px;overflow-wrap:normal;word-break:normal}.lf-row span{min-width:0;word-break:normal;overflow-wrap:break-word}.lf-bdh b{white-space:nowrap}#lf-gform{flex-wrap:wrap}#lf-gform input{flex:1 1 100%}#lf-gform select{flex:1 1 0}
+.lf-row{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:0.5px solid var(--bdr);background:none;padding:9px 0;font:inherit;font-size:13px;color:var(--ink2);text-align:left;cursor:pointer}
+.lf-row b{display:block;color:var(--ink)}.lf-row span{flex:1}.lf-row em{font-style:normal;font-size:11.5px;font-weight:600;border:0.5px solid;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.lf-g{border-left:3px solid var(--c);padding:8px 0 8px 10px;margin-top:8px}.lf-gt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:600}.lf-gt span{font-size:10.5px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.05em}.lf-gt .fn-x{margin-left:auto}
+.lf-q{display:flex;gap:6px;margin-top:6px}.lf-q button{flex:1;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink3);border-radius:9px;padding:6px 2px;font:inherit;font-size:12px;cursor:pointer}
+.lf-q button.cur{border-color:var(--c)}.lf-q button.part{background:color-mix(in srgb,var(--c) 15%,var(--bg));color:var(--ink)}.lf-q button.done{background:var(--c);color:#fff;border-color:var(--c)}
+.lf-ck{display:flex;align-items:center;border-top:0.5px solid var(--bdr)}.lf-ck>button:first-child{flex:1;display:flex;align-items:center;gap:8px;border:0;background:none;padding:8px 0;font:inherit;font-size:13px;color:var(--ink);text-align:left;cursor:pointer}
+.lf-ck i{color:var(--ink3)}.lf-ck.on>button:first-child{color:var(--ink3);text-decoration:line-through}.lf-ck.on i{color:#2f9e5b}
+.lf-bd{border-top:0.5px solid var(--bdr);padding:9px 0}.lf-bd:first-child{border-top:0}.lf-bdh{display:flex;align-items:baseline;gap:8px;font-size:14px}.lf-bdh b{color:var(--ink)}.lf-bdh span{font-size:12px;color:var(--ink3)}.lf-bdh .fn-x{margin-left:auto}.lf-bd .wt-form{margin-top:6px}.lf-bd.on .lf-bdh b{color:#2f9e5b}
+.in-btns{display:flex;gap:6px;margin-top:6px}.in-btns button{flex:1;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.in-btns button.u{flex:.6;color:var(--ink3);font-weight:500}
+.in-btns button:active{transform:scale(.96)}
+.ms-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ms-g label{display:flex;flex-direction:column;font-size:11.5px;color:var(--ink3);gap:3px}
+.ms-g input{font:inherit;font-size:14px;padding:7px 9px;border-radius:9px;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink)}
 .wd-nav .wd-next{flex:1;margin-top:0;animation:none}
 .wd-stream{animation:wd-dash .6s linear infinite}
 .wd-faint{opacity:.35}
@@ -1722,6 +1746,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <button class="nb" data-pillar="p-salah" onclick="go('p-salah',this)"><span class="nb-dot"></span>Prayer</button>
       <button class="nb" data-pillar="p-roots" onclick="go('p-roots',this)"><span class="nb-dot"></span>Roots</button>
       <button class="nb" data-pillar="p-wealth" onclick="go('p-wealth',this)"><span class="nb-dot"></span>Wealth</button>
+      <button class="nb" data-pillar="p-life" onclick="go('p-life',this)"><span class="nb-dot"></span>Life</button>
       <button class="nb" data-pillar="p-lineage" onclick="go('p-lineage',this)"><span class="nb-dot"></span>Lineage</button>
       <button class="nb" data-pillar="p-cosmos" onclick="go('p-cosmos',this)"><span class="nb-dot"></span>Cosmos</button>
       <button class="nb" data-pillar="p-play" onclick="go('p-play',this)"><span class="nb-dot"></span>Play</button>
@@ -2647,6 +2672,8 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div id="tq-eat"></div>
       <div class="ibar"><i class="ti ti-info-circle"></i><span>Drawn from <span class="charter-link" onclick="setAppMode('charter');go('fuel',document.querySelector('[data-pillar=fuel]'))"><i class="ti ti-soup"></i>Fuel</span> — the timing logic and food energetics live there.</span></div>
 
+      <div class="ew">Today’s protein and water</div>
+      <div class="card" id="in-card"></div>
       <div class="ew">The shape</div>
       <div class="card"><div class="cb">Two meals and a protein snack inside an 18:6 rhythm: 18 hours fasting, 6 hours eating. No counting. Hunger and energy are the gauge. The one real risk in a 6-hour window is undereating protein, so make both meals substantial: eat enough to reach satisfied, not just to stop.</div></div>
 
@@ -3089,6 +3116,8 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <div class="cs" id="lb-msg" style="margin-top:6px">Add new results as they land in MyChart. They sync with your account.</div>
       </div>
       <div id="lb-next"></div>
+      <div class="ew">Next doctor visit</div>
+      <div class="card" id="vp-card"></div>
       <div class="ew">Screening plan to discuss with Dr. Chikere</div>
       <div class="card">
         <div class="sc-item"><b>Why this card exists.</b> Mom had gallbladder or liver cancer, and so did a grandmother. The plan below is a list of questions for your doctor, not a diagnosis or a schedule.</div>
@@ -3243,6 +3272,8 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div class="card" id="wt-due"></div>
       <div class="ew">Week in review</div>
       <div id="wr-w"></div>
+      <div class="ew">Body measurements</div>
+      <div class="card" id="ms-card"></div>
 
       <div class="ew">Monthly benchmarks</div>
       <div class="card">
@@ -3348,6 +3379,11 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div class="card chart"><div id="mh-chart"></div>
         <div class="legend"><span><i class="sw" style="background:var(--repair)"></i>Mood</span><span><i class="sw" style="background:var(--fuel)"></i>Energy</span><span><i class="sw" style="background:var(--ground)"></i>Stress</span></div>
       </div>
+
+      <div class="ew">Patterns</div>
+      <div class="card" id="pt-card"></div>
+      <div class="ew">Gratitude</div>
+      <div class="card" id="gr-card"></div>
 
       <div class="ew">Sleep, last night</div>
       <div class="card">
@@ -3579,6 +3615,12 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div class="card" id="rk-card"></div>
       <div class="ew">Short sūrahs to learn</div>
       <div class="card" id="su-card"></div>
+      <div class="ew">Qurʼān reading</div>
+      <div class="card" id="qr-card"></div>
+      <div class="ew">Duʿās</div>
+      <div class="card" id="du-card"></div>
+      <div class="ew">Getting ready for Ramadan</div>
+      <div class="card" id="rm-card"></div>
       <div class="ew">Build the habit</div>
       <div class="card" id="sl-habit"></div>
       <div class="ew">Tie each prayer to your day</div>
@@ -3592,6 +3634,23 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div class="ew">Settings</div>
       <div class="card"><div class="cs" style="margin-bottom:8px">Adjust a prayer by a few minutes to match your mosque&#8217;s timetable.</div><div class="sl-adj" id="sl-adj"></div></div>
     </div>
+    <div id="p-p-life" class="panel">
+      <div class="pillar-hero fn-hero">
+        <div class="ph-eyebrow"><i class="ti ti-mountain"></i> Life</div>
+        <div class="ph-title" style="font-size:26px">The year ahead</div>
+        <div class="ph-lede" style="margin-top:8px">Exams, goals, the trip home and the people to celebrate. Small check-ins, kept in one place.</div>
+      </div>
+      <div class="ew">LEED AP BD+C</div>
+      <div class="card" id="lf-leed"></div>
+      <div class="ew">ARE 5.0</div>
+      <div class="card" id="lf-are"></div>
+      <div class="ew">2027 goals</div>
+      <div class="card" id="lf-goals"></div>
+      <div class="ew">Trip to Morocco</div>
+      <div class="card" id="lf-trip"></div>
+      <div class="ew">Birthdays and gifts</div>
+      <div class="card" id="lf-gift"></div>
+    </div>
     <div id="p-p-wealth" class="panel">
       <div class="pillar-hero fn-hero">
         <div class="ph-eyebrow"><i class="ti ti-stack-2"></i> Wealth</div>
@@ -3604,6 +3663,14 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div class="card" id="fn-pen"></div>
       <div class="ew">Growth</div>
       <div class="card" id="fn-hist"></div>
+      <div class="ew">Forecast</div>
+      <div class="card" id="fn-fc"></div>
+      <div class="ew">Land fund</div>
+      <div class="card" id="fn-land"></div>
+      <div class="ew">Coast FIRE</div>
+      <div class="card" id="fn-fire"></div>
+      <div class="ew">Retirement limits</div>
+      <div class="card" id="fn-lim"></div>
       <div class="ew">Monthly cash flow</div>
       <div class="card" id="fn-flow"></div>
       <div class="ew">Bills and renewals</div>
@@ -3612,6 +3679,8 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div class="card" id="fn-ded"></div>
       <div class="ew">Zakat</div>
       <div class="card" id="fn-zk"></div>
+      <div class="ew">Giving</div>
+      <div class="card" id="fn-give"></div>
     </div>
 
     <div id="p-p-lineage" class="panel">
@@ -4245,7 +4314,7 @@ function drawChart(el,series,opt){
   var g='';
   for(var i=0;i<=4;i++){var v=y0+(y1-y0)*i/4, y=Y(v);
     g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--bdr);stroke-width:0.5"/>';
-    g+='<text x="'+(L-4)+'" y="'+(y+3)+'" text-anchor="end">'+(opt.intY?Math.round(v):Math.round(v*10)/10)+'</text>';}
+    g+='<text x="'+(L-4)+'" y="'+(y+3)+'" text-anchor="end">'+(opt.yFmt?opt.yFmt(v):opt.intY?Math.round(v):Math.round(v*10)/10)+'</text>';}
   if(opt.band){var bt=Y(Math.min(opt.band[1],y1)),bb=Y(Math.max(opt.band[0],y0));if(bb>bt)g+='<rect x="'+L+'" y="'+bt+'" width="'+(W-L-R)+'" height="'+(bb-bt)+'" style="fill:var(--repair-bg)"/>';}
   (opt.ticks||[]).forEach(function(t){g+='<text x="'+X(+t[0])+'" y="'+(H-6)+'" text-anchor="'+(t[2]||'middle')+'">'+t[1]+'</text>';});
   if(opt.today){var tx=X(+opt.today);if(tx>=L&&tx<=W-R)g+='<line x1="'+tx+'" x2="'+tx+'" y1="'+T+'" y2="'+(H-B)+'" style="stroke:var(--fire);stroke-width:1;stroke-dasharray:2 2"/>';}
@@ -4308,7 +4377,7 @@ function wtDue(data){var el=document.getElementById('wt-due');if(!el)return;
     +row+'Waist, photos + benchmarks</strong><div class="cs">First Sunday of the month, same morning as the weigh-in. Body photos (front, side, back; same light, kept in your Photos app), then the 7 benchmarks below. About 20 minutes. '+tSub+'</div></span>'+pill(tTxt,tDue)+'</div>'
     +'<div class="cb" style="margin-top:8px">Tape at the navel, relaxed, at the end of a normal exhale, snug but not pressing. Take it twice and log the average.</div>';
 }
-function wtRender(){try{wtStartDraw();}catch(e){}try{wrRender();}catch(e){console.warn('wr',e);}if(typeof nuRender==='function')nuRender();if(typeof bnRender==='function')setTimeout(bnRender,0);
+function wtRender(){try{wtStartDraw();}catch(e){}try{msRender();}catch(e){}try{wrRender();}catch(e){console.warn('wr',e);}if(typeof nuRender==='function')nuRender();if(typeof bnRender==='function')setTimeout(bnRender,0);
   var data=wtData(), st=document.getElementById('wt-stats'); if(!st)return;
   try{wtDue(data);}catch(e){}
   var di=document.getElementById('wt-date'); if(di&&!di.value)di.value=ymd(new Date());
@@ -4387,7 +4456,7 @@ function mhReflect(){clearTimeout(mhT);mhT=setTimeout(function(){var all=lsGet(M
   all[k]={a:document.getElementById('mh-r1').value,b:document.getElementById('mh-r2').value,c:document.getElementById('mh-r3').value,t:Date.now()};
   lsSet(MH_R,all);document.getElementById('mh-rmsg').textContent='Saved.';},500);}
 function mhConn(id,el){var all=lsGet(MH_C,{}),k=weekKey(new Date());all[k]=all[k]||{};all[k][id]=el.checked;lsSet(MH_C,all);el.parentNode.classList.toggle('done',el.checked);}
-function mhRender(){
+function mhRender(){try{grRender();ptRender();}catch(e){}
   var box=document.getElementById('mh-chart'); if(!box)return;
   var all=lsGet(MH_KEY,{}), today=all[ymd(new Date())]||{};
   if(typeof mhTip==='function')mhTip(today);
@@ -4475,7 +4544,7 @@ function lbnRender(){var el=document.getElementById('lb-next');if(!el)return;var
   el.innerHTML='<div class="card"><div class="lb-next"><div class="lb-cd"><b>'+(days<0?'!':days)+'</b><span>'+(days<0?'overdue':days===1?'day':'days')+'</span></div><div style="flex:1"><div class="ct">Next lab draw</div><div class="cs">'+fmtD(n.d)+(n.auto?' (set to 3 months after your last draw; change it to match the order)':'')+'</div></div></div>'+
     '<div class="wt-form" style="margin-top:10px"><input type="date" id="lbn-d" value="'+n.d+'" aria-label="Next draw date"><button class="btn" onclick="lbnSave()">Set date</button></div>'+
     '<div class="cs" style="margin-top:8px">Ask to repeat: '+due.join(', ')+'. Add anything your doctor orders.</div></div>';}
-lbRender();try{lbnRender();}catch(e){}
+lbRender();try{lbnRender();}catch(e){}try{setTimeout(vpRender,0);}catch(e){}
 
 /* ---------- Brain: Neurogen study ---------- */
 var BR_KEY='tareeq-brain', BRN_KEY='tareeq-brain-notes';
@@ -4720,7 +4789,7 @@ tvRender();
 window.addEventListener('DOMContentLoaded',function(){
 /* ---------- Cloud sync (Supabase, owner-only table) ---------- */
 var SB_URL='https://nvacylouzxbahpnwqcrc.supabase.co', SB_KEY='sb_publishable_lXCUQY2DzL0UhY8Pm-n3YQ_-WO6KS0E';
-var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
+var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-quran','tareeq-ram27','tareeq-gratitude','tareeq-intake','tareeq-measure','tareeq-visit','tareeq-life','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
 var SB=null, SB_USER=null, acQ={}, acT=null, acLast=lsGet('tareeq-sync-last',null);
 try{ if(window.supabase&&window.supabase.createClient) SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}}); }catch(e){SB=null;}
 function acStamps(){return lsGet('tareeq-sync-stamps',{});}
@@ -6395,6 +6464,7 @@ function drSummary(){var t=new Date(),m=inV(),wt=(typeof wtData==='function')?wt
     '<h3>Lab results</h3>'+(lr?'<table><tr><th>Test</th><th>Latest</th><th>Date</th><th>Previous</th><th>Lab range</th></tr>'+lr+'</table>':'<p class="dr-n">No lab results entered.</p>')+
     '<h3>Body</h3><table><tr><td>Weight, last 3 months</td><td>'+(wf?drFmt(wf.lb,'lb')+' ('+drD(wf.d)+') to '+drFmt(wl.lb,'lb')+' ('+drD(wl.d)+')':'–')+'</td></tr><tr><td>Waist, latest</td><td>'+(wsl?drFmt(wsl.waist,'in')+' ('+drD(wsl.d)+')':'–')+'</td></tr></table>'+
     '<h3>From Apple Watch</h3><table><tr><th></th><th>Last 4 weeks</th><th>Last 3 months</th></tr>'+row('Resting heart rate','rhr','bpm',0)+row('HRV','hrv','ms',0)+row('Sleep','sleep_h','h',1)+row('Steps a day','steps','',0)+'</table><p class="dr-n">Training days in the last 4 weeks: '+tr+'.</p>'+
+    (function(){var ci=lsGet('tareeq-checkin',{}),a=[],b=[];for(var i=0;i<28;i++){var e=ci[inDay(-i)];if(e){if(e.mood)a.push(e.mood);if(e.stress)b.push(e.stress);}}var av=function(x){return x.length?(x.reduce(function(s,y){return s+y;},0)/x.length).toFixed(1):'\u2013';};var ms=lsGet('tareeq-measure',[]),ml=ms[ms.length-1];return '<h3>Mood and stress, last 4 weeks</h3><table><tr><td>Mood, 1 to 5</td><td>'+av(a)+' <span class="dr-n">('+a.length+' days)</span></td></tr><tr><td>Stress, 1 to 5</td><td>'+av(b)+'</td></tr></table>'+(ml?'<h3>Measurements, '+drD(ml.d)+'</h3><table><tr><td>Chest / arm / thigh / hips, in</td><td>'+[ml.chest,ml.arm,ml.thigh,ml.hip].map(function(x){return x==null?'\u2013':x;}).join(' / ')+'</td></tr></table>':'');})()+
     '<h3>Supplements, daily</h3><table>'+stk+'</table>'+
     '<h3>My questions</h3><textarea id="dr-q" class="dr-q" placeholder="Type questions for the visit. They print with the summary." oninput="lsSet(\'tareeq-dr-q\',this.value)">'+String(q).replace(/</g,'&lt;')+'</textarea><div class="dr-qp">'+String(q).replace(/</g,'&lt;').replace(/\n/g,'<br>')+'</div>'+
     '<p class="dr-foot">Self-tracked with an Apple Watch and entered by hand; not a medical record. Lab ranges are the lab’s own.</p>');
@@ -6868,6 +6938,7 @@ function lnSaveP(kind,i){var d=lnData(),F=kind==='p'?LN_F:LN_KF,o=kind==='p'?(d.
   lnSave(d);lnClose();lnAll();}
 function lnClear(kind,i){var d=lnData();if(kind==='p')delete d.p[i];else d.kin.splice(i,1);lnSave(d);lnClose();lnAll();}
 function lnAll(){[lnFan,lnProg,lnGens,lnDna,lnKin,lnQs].forEach(function(f){try{f();}catch(e){console.warn('lineage',e);}});}
+(function(){var _g3=go;go=function(id,btn){_g3(id,btn);try{if(id==='p-nutrition')inRender();if(id==='p-baseline')vpRender();if(id==='p-weight')msRender();if(id==='p-mind'){grRender();ptRender();}}catch(e){}};window.addEventListener('load',function(){setTimeout(function(){try{inRender();vpRender();msRender();grRender();ptRender();}catch(e){}},700);});})();
 (function(){var _g2=go;go=function(id,btn){_g2(id,btn);if(id==='p-protocol')try{wrRender();}catch(e){}};window.addEventListener('load',function(){setTimeout(function(){try{wrRender();}catch(e){}},600);});})();
 (function(){var _go=go;go=function(id,btn){_go(id,btn);if(id==='p-lineage')lnAll();};
   if(typeof bbOpen==='function'){var _bo=bbOpen;bbOpen=function(s){_bo(s);if(s==='more'){var g=document.getElementById('sheet-g');if(g&&!g.querySelector('[data-ln]'))g.insertAdjacentHTML('beforeend','<button data-ln="1" onclick="bbGoPanel(\'p-lineage\')"><i class="ti ti-leaf"></i>Lineage</button>');}};}
@@ -7105,7 +7176,7 @@ function fnMigrate(d){if((d.v||1)>=2)return d;
 function fnData(){var d=lsGet(FN_KEY,null);if(!d){d=JSON.parse(JSON.stringify(FN_SEED));lsSet(FN_KEY,d);}return fnMigrate(d);}
 function fnSave(d){lsSet(FN_KEY,d);}
 function fn$(v,dec){if(v==null||isNaN(v))return 'n/a';return (v<0?'-':'')+'$'+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}
-function fnK(v){return Math.abs(v)>=1000?'$'+(Math.round(v/100)/10)+'k':'$'+Math.round(v);}
+function fnK(v){return Math.abs(v)>=1e6?'$'+(v/1e6).toFixed(1)+'M':Math.abs(v)>=1000?'$'+(Math.round(v/100)/10)+'k':'$'+Math.round(v);}
 function fnNW(d){var a=d.bal.reduce(function(x,b){return x+(+b.v||0);},0);return {assets:a,nw:a-(+d.debt||0)};}
 function fnSnap(d){var m=ymd(new Date()).slice(0,7),t=fnNW(d),bc={};d.bal.forEach(function(b){bc[b.c]=(bc[b.c]||0)+(+b.v||0);});
   d.snaps=(d.snaps||[]).filter(function(x){return x.m!==m;});d.snaps.push({m:m,nw:t.nw,c:bc});d.snaps.sort(function(a,b){return a.m<b.m?-1:1;});}
@@ -7215,13 +7286,250 @@ function fnPen(){var el=document.getElementById('fn-pen');if(!el)return;var d=fn
     '<div style="margin-top:10px;font-size:13px;color:var(--ink2)">'+(mo!=null?'Estimated pension at 65 ('+ra+'): <b style="color:var(--ink);font-size:16px">'+fn$(mo)+' a month</b>, for life.':'Add your final average salary to see the monthly estimate.')+'</div>'+
     '<div class="rk-cite" style="margin-top:6px">Formula from your statement: 1.5% × years of service × final average salary. Full benefit at 65, or 58 with 30 years. You can start as early as 55, but the whole benefit is reduced; retiring at 60 cuts it by about 35%. Sources: your 2024 PERS statement; oregon.gov/pers; ORS 238A.160. The pension isn’t counted in net worth because it’s an income stream, not a balance.</div>';}
 function fnPenSet(k,v){var d=fnData(),x=parseFloat(String(v).replace(/[$,]/g,''));d.pen[k]=isNaN(x)?null:x;fnSave(d);fnPen();}
-function fnAll(){var d=fnData();if(!(d.snaps&&d.snaps.some(function(x){return x.m===ymd(new Date()).slice(0,7);}))&&fnNW(d).nw>0){fnSnap(d);fnSave(d);}
-  [fnWheel,fnPen,fnHist,fnFlow,fnBills,fnDed,fnZk].forEach(function(f){try{f();}catch(e){console.warn('fn',e);}});}
+
+/* ---- Forecast, estimate, land fund, Coast FIRE, limits, giving ---- */
+var FN_GT=['Sadaqah','Zakat','Dar Najat','SafJob pledge'];
+function fnFc(d){d.fc=d.fc||{};var F=d.fc;if(F.hysa==null)F.hysa=3.2;if(!F.rates)F.rates=[4,6,8];if(!F.cad)F.cad='monthly';return F;}
+function fnContrib(d){var land=0,roth=0;(d.out||[]).forEach(function(o){if(/hysa|land/i.test(o[0]))land+=+o[1]||0;else if(/roth|robinhood|ira/i.test(o[0]))roth+=+o[1]||0;});
+  var k=(+((d.pay||{}).k401)||0)*26/12;return {land:land,ret:roth+k,roth:roth,k401:k};}
+function fnBuckets(d){var B={cash:0,land:0,ret:0,inv:0};d.bal.forEach(function(b){var v=+b.v||0;if(b.c==='cash')B.cash+=v;else if(b.c==='land')B.land+=v;else if(b.c==='ret')B.ret+=v;else if(b.c==='inv'||b.c==='cry')B.inv+=v;});return B;}
+function fnProject(d,months,r){var F=fnFc(d),B=fnBuckets(d),C=fnContrib(d),hy=F.hysa/100/12,g=r/100/12,out=[];
+  var cash=B.cash,land=B.land,ret=B.ret,inv=B.inv,debt=+d.debt||0;
+  for(var m=1;m<=months;m++){land=land*(1+hy)+C.land;ret=ret*(1+g)+C.ret;inv=inv*(1+g);out.push(cash+land+ret+inv-debt);}return out;}
+function fnEst(d){if(!d.upd)return null;var mo=Math.floor((pd(ymd(new Date()))-pd(d.upd))/(30.44*864e5));if(mo<1)return null;var F=fnFc(d),p=fnProject(d,mo,F.rates[1]);return {mo:mo,v:p[p.length-1]+(fnNW(d).nw-fnNW(d).assets+fnNW(d).assets-(fnBuckets(d).cash+fnBuckets(d).land+fnBuckets(d).ret+fnBuckets(d).inv-(+d.debt||0)))};}
+function fnCadDue(d){var F=fnFc(d),n={monthly:1,quarterly:3,yearly:12}[F.cad]||1;if(!d.upd)return true;var mo=(pd(ymd(new Date()))-pd(d.upd))/(30.44*864e5);return mo>=n;}
+function fnFcRender(){var el=document.getElementById('fn-fc');if(!el)return;var d=fnData(),F=fnFc(d),C=fnContrib(d),H=[10,15,20,25,30],now=new Date(),age0=(typeof CZ_SEED!=='undefined'&&CZ_SEED&&CZ_SEED.date)?now.getFullYear()-+CZ_SEED.date.slice(0,4):null;
+  if(!F.base){F.base={d:ymd(now),path:fnProject(d,360,F.rates[1]),nw:fnNW(d).nw};fnSave(d);}
+  var P=F.rates.map(function(r){return fnProject(d,360,r);}),cols=['var(--ink3)','var(--repair)','var(--gold)'];
+  var h='<div class="cs">Grows what you have with what you add each month: '+fn$(C.land)+' to land savings at '+F.hysa+'%, and '+fn$(C.ret)+' to retirement ('+fn$(C.k401)+' 401(k) and '+fn$(C.roth)+' Roth) at '+F.rates.join('%, ')+'% a year. Pension, car and future raises are left out. Not adjusted for inflation.</div>';
+  h+='<div id="fn-fch" style="margin-top:8px"></div><div class="ln-leg" style="justify-content:flex-start">'+F.rates.map(function(r,i){return '<span style="--c:'+cols[i]+'">'+r+'% a year</span>';}).join('')+'</div>';
+  h+='<table class="fn-tb"><tr><th>Year</th>'+F.rates.map(function(r){return '<th>'+r+'%</th>';}).join('')+'</tr>'+H.map(function(y){return '<tr><td>'+(now.getFullYear()+y)+'<div class="cs" style="font-size:11px">'+y+' yrs'+(age0?' \u00b7 age '+(age0+y):'')+'</div></td>'+P.map(function(p){return '<td>'+fnK(p[y*12-1])+'</td>';}).join('')+'</tr>';}).join('')+'</table>';
+  var S=d.snaps||[],last=S[S.length-1],bd=pd(F.base.d),mi=last?Math.round((pd(last.m+'-01')-new Date(bd.getFullYear(),bd.getMonth(),1))/(30.44*864e5)):0;
+  h+='<div class="ew" style="margin:14px 0 4px;font-size:10px">Cross-check</div>';
+  if(last&&mi>=1){var exp=F.base.path[mi-1],dif=last.nw-exp;h+='<div class="cs">Forecast saved '+fmtD(F.base.d)+' expected <b style="color:var(--ink)">'+fn$(exp)+'</b> by '+last.m+'. Actual: <b style="color:var(--ink)">'+fn$(last.nw)+'</b>, '+(dif>=0?'<b style="color:var(--repair)">'+fn$(dif)+' ahead</b>':'<b style="color:var(--fire)">'+fn$(-dif)+' behind</b>')+(last.est?' (estimated)':'')+'.</div>';}
+  else h+='<div class="cs">Forecast saved '+fmtD(F.base.d)+' at '+fn$(F.base.nw)+'. Each monthly snapshot is compared against it here, so you can see whether you’re ahead of or behind the plan.</div>';
+  h+='<button class="fn-mini" style="padding-left:0" onclick="fnFcReset()">Save a fresh forecast from today</button>';
+  h+='<div class="ew" style="margin:14px 0 4px;font-size:10px">Update rhythm</div><div class="fn-tg" style="font-size:12.5px">'+['monthly','quarterly','yearly'].map(function(c){return '<button class="'+(F.cad===c?'on':'')+'" onclick="fnFcSet(\'cad\',\''+c+'\')">'+c.charAt(0).toUpperCase()+c.slice(1)+'</button>';}).join('')+'</div>';
+  var E=fnEst(d);h+='<div class="cs">'+(E?'Estimated now: <b style="color:var(--ink)">'+fn$(E.v)+'</b>, '+E.mo+' month'+(E.mo>1?'s':'')+' of saving and 6% growth since your last update. ':'')+(fnCadDue(d)?'<b style="color:var(--fire)">Balances are due for an update.</b> Months you skip are saved as estimates.':'Next update due '+({monthly:'next month',quarterly:'next quarter',yearly:'next year'}[F.cad])+'. Months in between are saved as estimates.')+'</div>';
+  h+='<div class="fn-row" style="margin-top:6px"><div class="n">Land savings rate (APY)</div><input class="fn-in" inputmode="decimal" value="'+F.hysa+'" onchange="fnFcSet(\'hysa\',this.value)"></div>';
+  el.innerHTML=h;var mx=P[2][359]/1000,yrs=[];for(var i=0;i<=30;i++)yrs.push(i);
+  drawChart(document.getElementById('fn-fch'),P.map(function(p,i){return {pts:yrs.map(function(y){return [new Date(now.getFullYear()+y,now.getMonth(),1),(y?p[y*12-1]:fnNW(d).nw)/1000];}),color:cols[i],w:i===1?2.4:1.6};}),{y0:0,intY:true,ticks:[[now,String(now.getFullYear()),'start'],[new Date(now.getFullYear()+30,now.getMonth(),1),String(now.getFullYear()+30),'end']],label:'Net worth forecast, thousands',yFmt:function(v){return v>=1000?'$'+(Math.round(v/100)/10)+'M':'$'+Math.round(v)+'k';}});}
+function fnFcSet(k,v){var d=fnData(),F=fnFc(d);F[k]=k==='hysa'?parseFloat(v)||0:v;fnSave(d);fnAll();}
+function fnFcReset(){var d=fnData(),F=fnFc(d);F.base=null;fnSave(d);fnFcRender();}
+function fnLand(){var el=document.getElementById('fn-land');if(!el)return;var d=fnData(),F=fnFc(d),C=fnContrib(d),bal=fnBuckets(d).land,g=d.land||{},now=new Date(),hy=F.hysa/100/12;
+  var at=function(mo){var v=bal;for(var i=0;i<mo;i++)v=v*(1+hy)+C.land;return v;},ye=function(y){return (y-now.getFullYear())*12+(11-now.getMonth());};
+  var h='<div class="fn-zk-big">'+fn$(bal)+'</div><div class="cs">Adding '+fn$(C.land)+' a month at '+F.hysa+'% APY, which earns about '+fn$(bal*F.hysa/100)+' a year in interest at today’s balance.</div>';
+  h+='<div class="fn-stat">'+[now.getFullYear()+1,now.getFullYear()+2,now.getFullYear()+4].map(function(y){return '<div><b>'+fnK(at(ye(y)))+'</b><span>End of '+y+'</span></div>';}).join('')+'</div>';
+  if(g.amt){var mo=0,v=bal;while(v<g.amt&&mo<600){v=v*(1+hy)+C.land;mo++;}var dt=new Date(now.getFullYear(),now.getMonth()+mo,1);h+='<div class="cs" style="margin-top:8px">Goal '+fn$(g.amt)+': reached around <b style="color:var(--ink)">'+MON[dt.getMonth()]+' '+dt.getFullYear()+'</b> at this pace.</div><div class="fn-bar"><i style="width:'+Math.min(100,bal/g.amt*100)+'%;background:#c9952b"></i></div>';}
+  else h+='<div class="cs" style="margin-top:8px">No fixed goal yet. Add one when you have a number and the app shows when you’ll reach it.</div>';
+  h+='<div class="fn-row"><div class="n">Goal amount (optional)</div><input class="fn-in" inputmode="decimal" value="'+(g.amt||'')+'" placeholder="add" onchange="fnLandSet(this.value)"></div>';
+  el.innerHTML=h;}
+function fnLandSet(v){var d=fnData(),x=parseFloat(String(v).replace(/[$,]/g,''));d.land={amt:isNaN(x)?null:x};fnSave(d);fnLand();}
+function fnFireCfg(d){d.fire=d.fire||{};var c=d.fire;if(typeof roFireGet==='function'){var r=roFireGet();['spend','age','ret','wr'].forEach(function(k){if(c[k]==null&&r[k]!=='')c[k]=r[k];});}
+  if(c.age==null)c.age=60;if(c.ret==null)c.ret=5;if(c.wr==null)c.wr=4;return c;}
+function fnFire(){var el=document.getElementById('fn-fire');if(!el)return;var d=fnData(),c=fnFireCfg(d),B=fnBuckets(d),inv=B.ret+B.inv,C=fnContrib(d),now=new Date(),age=(typeof CZ_SEED!=='undefined'&&CZ_SEED&&CZ_SEED.date)?(now-pd(CZ_SEED.date))/(365.2425*864e5):null;
+  if(typeof RO_FIRE!=='undefined'){var r=lsGet(RO_FIRE,{});r.inv=Math.round(inv);r.add=Math.round(C.ret);lsSet(RO_FIRE,r);}
+  var f=function(k,l,ph){return '<div class="fn-row"><div class="n">'+l+'</div><input class="fn-in" inputmode="decimal" value="'+(c[k]==null?'':c[k])+'" placeholder="'+ph+'" onchange="fnFireSet(\''+k+'\',this.value)"></div>';};
+  var h='<div class="cs">Coast FIRE is the point where what you’ve already invested grows into enough by your retirement age, with no more contributions. Invested now (retirement and investments): <b style="color:var(--ink)">'+fn$(inv)+'</b>.</div>';
+  h+=f('spend','Yearly spending in retirement, today’s dollars','e.g. 60000')+f('age','Retire at age','60')+f('ret','Growth after inflation, % a year','5')+f('wr','Withdrawal rate, %','4');
+  if(c.spend&&age){var fi=c.spend/(c.wr/100),yrs=Math.max(0,c.age-age),coast=fi/Math.pow(1+c.ret/100,yrs),p=inv/coast;
+    h+='<div style="margin-top:10px;font-size:13px;color:var(--ink2)">You’d need <b style="color:var(--ink)">'+fnK(fi)+'</b> at '+c.age+'. Your Coast number today: <b style="color:var(--ink)">'+fnK(coast)+'</b>.</div><div class="fn-bar"><i style="width:'+Math.min(100,p*100)+'%;background:var(--repair)"></i></div><div class="cs">'+(p>=1?'<b style="color:var(--repair)">You’ve reached Coast FIRE.</b> Growth alone gets you there.':Math.round(p*100)+'% of the way. The gap is '+fn$(coast-inv)+'.')+'</div>';}
+  else h+='<div class="cs" style="margin-top:8px">Add your expected yearly spending to see your Coast number.</div>';
+  h+='<div class="rk-cite" style="margin-top:6px">The 4% withdrawal rate and 5% after-inflation growth are common planning assumptions, not guarantees. '+(typeof RO_FIRE!=='undefined'?'The calculator in Roots now reads these live balances too.':'')+'</div>';el.innerHTML=h;}
+function fnFireSet(k,v){var d=fnData(),c=fnFireCfg(d),x=parseFloat(String(v).replace(/[$,]/g,''));c[k]=isNaN(x)?null:x;fnSave(d);if(typeof roFireSet==='function'&&!isNaN(x))try{roFireSet(k,x);}catch(e){}fnFire();}
+function fnLim(){var el=document.getElementById('fn-lim');if(!el)return;var d=fnData(),y=new Date().getFullYear(),L=(d.lim=d.lim||{}),C=fnContrib(d),P=d.pay||{};
+  if(!L[y])L[y]={k401:y===2026?24500:null,ira:y===2026?7500:null,k401ytd:null,iraytd:null};var X=L[y];
+  var left=0;if(P.anchor){var p=pd(P.anchor),t=pd(ymd(new Date()));while(p.getFullYear()<=y){if(p>=t&&p.getFullYear()===y)left++;p=new Date(p.getTime()+14*864e5);}}
+  var k4on=X.k401ytd!=null?X.k401ytd+left*(+P.k401||0):null,iraPlan=C.roth*12;
+  var bar=function(v,lim,c){return lim?'<div class="fn-bar"><i style="width:'+Math.min(100,(v||0)/lim*100)+'%;background:'+c+'"></i></div>':'';};
+  var h='<div style="font-size:13px;color:var(--ink2)"><b style="color:var(--ink)">401(k), '+y+'</b> · limit '+(X.k401?fn$(X.k401):'n/a')+'</div>'+bar(X.k401ytd,X.k401,'#2f7fd1')+
+    '<div class="fn-row"><div class="n">Contributed so far this year<small>'+(k4on!=null?'On track for '+fn$(k4on)+' with '+left+' paycheck'+(left===1?'':'s')+' left; '+(X.k401?(k4on>X.k401?'<b style="color:var(--fire)">'+fn$(k4on-X.k401)+' over</b>':fn$(X.k401-k4on)+' of room left'):''):'From your 401(k) app')+'</small></div><input class="fn-in" inputmode="decimal" value="'+(X.k401ytd==null?'':X.k401ytd)+'" placeholder="add" onchange="fnLimSet(\'k401ytd\',this.value)"></div>';
+  h+='<div style="font-size:13px;color:var(--ink2);margin-top:10px"><b style="color:var(--ink)">IRAs, '+y+'</b> · one limit across all IRAs: '+(X.ira?fn$(X.ira):'n/a')+'</div>'+bar(X.iraytd,X.ira,'#8a5cd6')+
+    '<div class="fn-row"><div class="n">Contributed so far this year<small>Fidelity and Robinhood combined</small></div><input class="fn-in" inputmode="decimal" value="'+(X.iraytd==null?'':X.iraytd)+'" placeholder="add" onchange="fnLimSet(\'iraytd\',this.value)"></div>';
+  if(X.ira&&iraPlan>X.ira)h+='<div class="wbar" style="margin-top:8px"><i class="ti ti-alert-circle"></i><span><strong>Check your Roth contributions.</strong> Your plan adds '+fn$(C.roth)+' a month to Roth accounts, '+fn$(iraPlan)+' a year, above the '+fn$(X.ira)+' limit that covers all your IRAs combined. Money over the limit is taxed 6% for each year it stays in. If Robinhood is a regular brokerage account rather than a Roth IRA, this doesn’t apply. Confirm with Fidelity and Robinhood.</span></div>';
+  h+='<div class="rk-cite" style="margin-top:6px">2026 limits: IRS news release IR-2025-111. The combined-IRA rule and 6% excess tax: Fidelity, Kiplinger. Next year’s limits are announced each fall; enter them when they’re out.</div>';el.innerHTML=h;}
+function fnLimSet(k,v){var d=fnData(),y=new Date().getFullYear(),x=parseFloat(String(v).replace(/[$,]/g,''));d.lim[y][k]=isNaN(x)?null:x;fnSave(d);fnLim();}
+function fnGive(){var el=document.getElementById('fn-give');if(!el)return;var d=fnData(),G=d.give||[],y=String(new Date().getFullYear()),tot={},sum=0;
+  G.forEach(function(g){if(g.d.slice(0,4)===y){tot[g.k]=(tot[g.k]||0)+g.a;sum+=g.a;}});
+  var h='<div class="fn-zk-big">'+fn$(sum)+'</div><div class="cs">Given in '+y+'.</div><div class="fn-stat" style="grid-template-columns:repeat(2,1fr)">'+FN_GT.map(function(k){return '<div><b>'+fn$(tot[k]||0)+'</b><span>'+k+'</span></div>';}).join('')+'</div>';
+  if(FN_GT.indexOf('SafJob pledge')>=0){var rev=+((d.pledge||{}).rev)||0,owed=rev*0.1,gv=tot['SafJob pledge']||0;h+='<div class="fn-row" style="margin-top:6px"><div class="n">SafJob revenue this year<small>10% pledged: '+fn$(owed)+(rev?', '+(gv>=owed?'fulfilled':fn$(owed-gv)+' left'):'')+'</small></div><input class="fn-in" inputmode="decimal" value="'+(rev||'')+'" placeholder="0" onchange="fnPledge(this.value)"></div>';}
+  h+='<div class="fn-add" style="grid-template-columns:1fr 80px"><select id="fng-k">'+FN_GT.map(function(k){return '<option>'+k+'</option>';}).join('')+'</select><input id="fng-a" inputmode="decimal" placeholder="$"></div><div class="wt-form" style="margin-top:6px"><input id="fng-t" placeholder="Note (who or where)"><button class="btn pr" onclick="fnGiveAdd()"><i class="ti ti-plus"></i> Log</button></div>';
+  h+=G.slice().reverse().slice(0,8).map(function(g){var i=G.indexOf(g);return '<div class="fn-row"><div class="n">'+g.k+(g.t?' · '+g.t:'')+'<small>'+fmtD(g.d)+'</small></div><b>'+fn$(g.a)+'</b><button class="fn-mini" style="color:var(--ink3)" onclick="fnGiveDel('+i+')" aria-label="Remove">✕</button></div>';}).join('');
+  el.innerHTML=h;}
+function fnGiveAdd(){var a=parseFloat(document.getElementById('fng-a').value);if(isNaN(a))return;var d=fnData();d.give=d.give||[];d.give.push({d:ymd(new Date()),a:a,k:document.getElementById('fng-k').value,t:document.getElementById('fng-t').value.trim()});fnSave(d);fnGive();}
+function fnGiveDel(i){var d=fnData();d.give.splice(i,1);fnSave(d);fnGive();}
+function fnPledge(v){var d=fnData();d.pledge={rev:parseFloat(String(v).replace(/[$,]/g,''))||0};fnSave(d);fnGive();}
+function fnAll(){var d=fnData();if(!(d.snaps&&d.snaps.some(function(x){return x.m===ymd(new Date()).slice(0,7);}))&&fnNW(d).nw>0){var E=fnEst(d);if(E){d.snaps=d.snaps||[];d.snaps.push({m:ymd(new Date()).slice(0,7),nw:Math.round(E.v),est:true});}else fnSnap(d);fnSave(d);}
+  [fnWheel,fnPen,fnHist,fnFcRender,fnLand,fnFire,fnLim,fnFlow,fnBills,fnDed,fnZk,fnGive].forEach(function(f){try{f();}catch(e){console.warn('fn',e);}});}
 (function(){var _go=go;go=function(id,btn){_go(id,btn);if(id==='p-wealth')fnAll();};
   if(typeof bbOpen==='function'){var _bo=bbOpen;bbOpen=function(s){_bo(s);if(s==='more'){var g=document.getElementById('sheet-g');if(g&&!g.querySelector('[data-fn]'))g.insertAdjacentHTML('beforeend','<button data-fn="1" onclick="bbGoPanel(\'p-wealth\')"><i class="ti ti-stack-2"></i>Wealth</button>');}};}
   if(typeof SR_P!=='undefined')SR_P.splice(3,0,['p-wealth','Wealth','stack-2','protocol','wealth money net worth savings budget bills renewals subscriptions cash flow paycheck 401k pers roth zakat deductible finance coast fire']);
   if(typeof mvProgress==='function'){var _mp=mvProgress;mvProgress=function(now){var L=_mp(now)||[];try{var d=lsGet(FN_KEY,null);if(d){(d.bills||[]).forEach(function(b){var dd=fnDueDays(b);if(dd!=null&&dd>=0&&dd<=3)L.push([b.n+' is due '+(dd===0?'today':dd===1?'tomorrow':'in '+dd+' days')+'.',fn$(+b.a,b.a%1?2:0)+'. Tap Paid in Wealth once it’s done.','calm']);});
-    var S=d.snaps||[];if(S.length>1){var a=fnMs(S[S.length-2].nw),b=S[S.length-1].nw;if(b>=a.next)L.push(['Net worth passed '+fnK(a.next)+'.','Steady saving, compounding. That is the plan.','confetti']);}}}catch(e){}return L;};}})();
+    if(fnCadDue(d)&&new Date().getDate()<=7)L.push(['Time to update your balances.','A few numbers in Wealth keeps the forecast honest.','calm']);var S=d.snaps||[];if(S.length>1){var a=fnMs(S[S.length-2].nw),b=S[S.length-1].nw;if(b>=a.next)L.push(['Net worth passed '+fnK(a.next)+'.','Steady saving, compounding. That is the plan.','confetti']);}}}catch(e){}return L;};}})();
+
+/* ---- Life tab ---- */
+var LV_KEY='tareeq-life';
+function lvD(){var d=lsGet(LV_KEY,null);if(!d){d={leed:{date:'2027-03-15',exact:false,log:[]},are:{target:'2027-12',div:{}},goals:[],trip:{from:'',to:'',who:['Dad','Zak','Zouhair','Jawhara 38, check on the lot','Visit Mom'].map(function(n){return {n:n,ok:false};}),pack:['Passport, valid 6 months past return','Gifts for family','Adapter, type C/E','Prayer mat','Supplements, travel case','Copies of documents'].map(function(n){return {n:n,ok:false};}),bud:[]},gifts:{}};lsSet(LV_KEY,d);}return d;}
+function lvS(d){lsSet(LV_KEY,d);}
+function lvEsc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function lvDays(dt){return Math.round((pd(dt)-pd(ymd(new Date())))/864e5);}
+function lvCd(n,lab,c){return '<div class="lb-cd" style="border-color:'+c+';background:color-mix(in srgb,'+c+' 14%,var(--bg))"><b>'+(n<0?'✓':n)+'</b><span>'+lab+'</span></div>';}
+/* LEED */
+function lvLeedLog(h){var d=lvD();d.leed.log.push({d:ymd(new Date()),h:h});lvS(d);lvLeed();try{tqBuzz(8);}catch(e){}}
+function lvLeedUndo(){var d=lvD();d.leed.log.pop();lvS(d);lvLeed();}
+function lvLeedDate(v){var d=lvD();if(v){d.leed.date=v;d.leed.exact=true;}lvS(d);lvLeed();}
+function lvLeed(){var el=document.getElementById('lf-leed');if(!el)return;var d=lvD(),L=d.leed,n=lvDays(L.date),tot=L.log.reduce(function(s,x){return s+x.h;},0),wk=0,t=pd(ymd(new Date()));
+  L.log.forEach(function(x){if((t-pd(x.d))/864e5<7)wk+=x.h;});var wks=Math.max(1,Math.ceil(n/7));
+  var days=[];for(var i=27;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);var k=ymd(dd);days.push(L.log.filter(function(x){return x.d===k;}).reduce(function(s,x){return s+x.h;},0));}
+  el.innerHTML='<div class="lb-next">'+lvCd(n,n===1?'day':'days','#2f9e5b')+'<div style="flex:1"><div class="ct">Exam '+(L.exact?'on '+fmtD(L.date):'in mid-March 2027')+'</div><div class="cs">'+(L.exact?'':'Set the exact day once it’s booked. ')+(n>0?wks+' weeks to go.':'Done.')+'</div></div></div>'+
+   '<div class="fn-stat" style="grid-template-columns:repeat(3,1fr);margin-top:10px"><div><b>'+tot+' h</b><span>Total</span></div><div><b>'+wk+' h</b><span>7 days</span></div><div><b>'+L.log.length+'</b><span>Logs</span></div></div>'+
+   '<div class="wr-sp" style="--c:#2f9e5b;margin-top:10px">'+days.map(function(h){return '<i class="'+(h?'':'z')+'" style="height:'+Math.max(8,Math.min(100,h/2*100))+'%"></i>';}).join('')+'</div><div class="cs">Last 4 weeks</div>'+
+   '<div class="in-btns"><button onclick="lvLeedLog(0.5)">+30m</button><button onclick="lvLeedLog(1)">+1 h</button><button onclick="lvLeedLog(2)">+2 h</button><button class="u" onclick="lvLeedUndo()" aria-label="Undo"><i class="ti ti-arrow-left"></i></button></div>'+
+   '<div class="wt-form" style="margin-top:10px"><input type="date" value="'+L.date+'" onchange="lvLeedDate(this.value)" aria-label="Exam date"></div>'+
+   '<div class="rk-cite" style="margin-top:6px">Check the current exam version, length and handbook on usgbc.org before you book. Your judgment call on pace: a steady few hours a week beats cramming.</div>';}
+/* ARE */
+var LV_ARE=[['PcM','Practice Management'],['PjM','Project Management'],['PA','Programming & Analysis'],['PPD','Project Planning & Design'],['PDD','Project Development & Documentation'],['CE','Construction & Evaluation']],LV_ST=['Not started','Studying','Scheduled','Passed'],LV_SC=['var(--ink3)','#2f7fd1','#e09a1f','#2f9e5b'];
+function lvAreSt(k){var d=lvD(),x=d.are.div[k]||{s:0};x.s=(x.s+1)%4;if(x.s===3&&!x.d)x.d=ymd(new Date());if(x.s<3)delete x.d;d.are.div[k]=x;lvS(d);lvAre();}
+function lvAreT(v){var d=lvD();d.are.target=v;lvS(d);lvAre();}
+function lvAre(){var el=document.getElementById('lf-are');if(!el)return;var d=lvD(),A=d.are,np=0;LV_ARE.forEach(function(a){if((A.div[a[0]]||{}).s===3)np++;});
+  el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:baseline"><div class="ct">'+np+' of 6 passed</div><div class="cs">Target '+(A.target?MON[+A.target.slice(5)-1]+' '+A.target.slice(0,4):'not set')+'</div></div><div class="fn-bar" style="height:10px;margin:6px 0 10px"><i style="width:'+np/6*100+'%;background:#2f9e5b"></i></div>'+
+   LV_ARE.map(function(a){var x=A.div[a[0]]||{s:0};return '<button class="lf-row" onclick="lvAreSt(\''+a[0]+'\')"><span><b>'+a[0]+'</b>'+a[1]+'</span><em style="color:'+LV_SC[x.s]+';border-color:'+LV_SC[x.s]+'">'+LV_ST[x.s]+(x.d?' '+fmtD(x.d):'')+'</em></button>';}).join('')+
+   '<div class="wt-form" style="margin-top:8px"><input type="month" value="'+(A.target||'')+'" onchange="lvAreT(this.value)" aria-label="Target month"></div><div class="cs" style="margin-top:6px">Tap a division to move it along. Tracking only for now, so there is no study plan attached.</div>';}
+/* Goals */
+var LV_AR=[['Health','#e4572e'],['Wealth','#c9952b'],['Soul','#8a5cd6'],['Work','#2f7fd1'],['Family','#c4577e']];
+function lvGoalAdd(){var t=document.getElementById('lf-gt').value.trim(),a=document.getElementById('lf-ga').value;if(!t)return;var d=lvD();d.goals.push({t:t,a:a,q:[0,0,0,0]});lvS(d);lvGoals();}
+function lvGoalQ(i,q){var d=lvD(),g=d.goals[i];g.q[q]=(g.q[q]+1)%3;lvS(d);lvGoals();}
+function lvGoalDel(i){var d=lvD();d.goals.splice(i,1);lvS(d);lvGoals();}
+function lvGoals(){var el=document.getElementById('lf-goals');if(!el)return;var d=lvD(),now=new Date(),cq=now.getFullYear()<2027?-1:now.getFullYear()>2027?4:Math.floor(now.getMonth()/3),qc=['','◐','✓'];
+  var h='<div class="cs">One line per goal. At the end of each quarter, tap that quarter: once for partly, twice for done.</div>';
+  if(d.goals.length)h+=d.goals.map(function(g,i){var c=(LV_AR.filter(function(x){return x[0]===g.a;})[0]||LV_AR[0])[1];return '<div class="lf-g" style="--c:'+c+'"><div class="lf-gt"><span>'+lvEsc(g.a)+'</span>'+lvEsc(g.t)+'<button class="fn-x" onclick="lvGoalDel('+i+')" aria-label="Remove"><i class="ti ti-x"></i></button></div><div class="lf-q">'+[0,1,2,3].map(function(q){return '<button class="'+(q===cq?'cur ':'')+(g.q[q]===2?'done':g.q[q]===1?'part':'')+'" onclick="lvGoalQ('+i+','+q+')">Q'+(q+1)+' '+qc[g.q[q]]+'</button>';}).join('')+'</div></div>';}).join('');
+  else h+='<div class="cs" style="margin-top:8px">No goals yet. Three to five is plenty.</div>';
+  h+='<div class="wt-form" id="lf-gform" style="margin-top:10px"><select id="lf-ga">'+LV_AR.map(function(x){return '<option>'+x[0]+'</option>';}).join('')+'</select><button class="btn pr" onclick="lvGoalAdd()"><i class="ti ti-plus"></i> Add goal</button><input id="lf-gt" placeholder="e.g. Pass LEED AP" style="order:-1"></div>';el.innerHTML=h;}
+/* Trip */
+function lvTripSet(k,v){var d=lvD();d.trip[k]=v;lvS(d);lvTrip();}
+function lvTripTick(l,i){var d=lvD();d.trip[l][i].ok=!d.trip[l][i].ok;lvS(d);lvTrip();}
+function lvTripAdd(l){var e=document.getElementById('lf-t'+l),v=e.value.trim();if(!v)return;var d=lvD();if(l==='bud'){var m=v.match(/^(.*?)[\s,:]+\$?([\d,.]+)$/);if(!m)return;d.trip.bud.push({n:m[1].trim(),a:parseFloat(m[2].replace(/,/g,''))});}else d.trip[l].push({n:v,ok:false});lvS(d);lvTrip();}
+function lvTripDel(l,i){var d=lvD();d.trip[l].splice(i,1);lvS(d);lvTrip();}
+function lvTrip(){var el=document.getElementById('lf-trip');if(!el)return;var T=lvD().trip,n=T.from?lvDays(T.from):null,bt=T.bud.reduce(function(s,x){return s+x.a;},0);
+  var list=function(l,lab){var k=T[l].filter(function(x){return x.ok;}).length;return '<div class="ct" style="margin-top:12px;font-size:14px">'+lab+' <span class="cs">'+k+' of '+T[l].length+'</span></div>'+T[l].map(function(x,i){return '<div class="lf-ck'+(x.ok?' on':'')+'"><button onclick="lvTripTick(\''+l+'\','+i+')"><i class="ti ti-'+(x.ok?'circle-check':'plus')+'"></i>'+lvEsc(x.n)+'</button><button class="fn-x" onclick="lvTripDel(\''+l+'\','+i+')" aria-label="Remove"><i class="ti ti-x"></i></button></div>';}).join('')+'<div class="wt-form" style="margin-top:4px"><input id="lf-t'+l+'" placeholder="Add"><button class="btn" onclick="lvTripAdd(\''+l+'\')"><i class="ti ti-plus"></i></button></div>';};
+  el.innerHTML='<div class="lb-next">'+lvCd(n==null?'?':n,n==null?'no date':n===1?'day':'days','#c9952b')+'<div style="flex:1"><div class="ct">'+(T.from?fmtD(T.from)+(T.to?' to '+fmtD(T.to):''):'Pick your dates')+'</div><div class="cs">'+(T.from&&T.to?lvDays(T.to)-lvDays(T.from)+' days away from work':'Set them once flights are booked.')+'</div></div></div>'+
+   '<div class="wt-form" style="margin-top:10px"><input type="date" value="'+T.from+'" onchange="lvTripSet(\'from\',this.value)" aria-label="Leave"><input type="date" value="'+T.to+'" onchange="lvTripSet(\'to\',this.value)" aria-label="Return"></div>'+
+   list('who','People and places')+list('pack','Packing')+
+   '<div class="ct" style="margin-top:12px;font-size:14px">Budget <span class="cs">$'+bt.toLocaleString()+'</span></div>'+T.bud.map(function(x,i){return '<div class="lf-ck"><button style="cursor:default"><span style="flex:1">'+lvEsc(x.n)+'</span><b>$'+x.a.toLocaleString()+'</b></button><button class="fn-x" onclick="lvTripDel(\'bud\','+i+')" aria-label="Remove"><i class="ti ti-x"></i></button></div>';}).join('')+
+   '<div class="wt-form" style="margin-top:4px"><input id="lf-tbud" placeholder="Flights 1400"><button class="btn" onclick="lvTripAdd(\'bud\')"><i class="ti ti-plus"></i></button></div>'+
+   '<div class="rk-cite" style="margin-top:8px">Fasting and training while away: the Travel tab has the routine. Check passport validity rules with the airline before booking.</div>';}
+/* Birthdays and gifts */
+function lvFam(){return MV_FAM.filter(function(f){return f[3]!=='mem';}).map(function(f){return [f[0],f[1]];});}
+function lvNext(){var t=pd(ymd(new Date())),y=new Date().getFullYear();return lvFam().map(function(f,i){var p=f[1].split('-'),g=new Date(y,+p[0]-1,+p[1]);if(g<t)g=new Date(y+1,+p[0]-1,+p[1]);return {n:f[0],i:i,d:ymd(g),dd:Math.round((g-t)/864e5),k:f[0]+'-'+g.getFullYear()};}).sort(function(a,b){return a.dd-b.dd;});}
+function lvGiftSet(k,f,v){var d=lvD();d.gifts[k]=d.gifts[k]||{};d.gifts[k][f]=v;lvS(d);if(f==='ok')lvGift();}
+function lvGift(){var el=document.getElementById('lf-gift');if(!el)return;var d=lvD(),N=lvNext();
+  var h=N.length?N.map(function(x){var G=d.gifts[x.k]||{};return '<div class="lf-bd'+(G.ok?' on':'')+'"><div class="lf-bdh"><b>'+lvEsc(x.n)+'</b><span>'+fmtD(x.d)+' · '+(x.dd===0?'today':x.dd===1?'tomorrow':'in '+x.dd+' days')+'</span>'+(false?'<button class="fn-x" onclick="lvBdDel('+x.i+')" aria-label="Remove"><i class="ti ti-x"></i></button>':'')+'</div>'+
+    (x.dd<=60?'<div class="wt-form"><input placeholder="Gift idea" value="'+lvEsc(G.idea)+'" onchange="lvGiftSet(\''+lvEsc(x.k)+'\',\'idea\',this.value)"><button class="btn'+(G.ok?' pr':'')+'" onclick="lvGiftSet(\''+lvEsc(x.k)+'\',\'ok\','+(!G.ok)+')"><i class="ti ti-'+(G.ok?'circle-check':'check')+'"></i> '+(G.ok?'Ready':'Got it')+'</button></div>':'')+'</div>';}).join(''):'<div class="cs">No birthdays yet.</div>';
+  
+  h+='<div class="cs" style="margin-top:8px">Gift ideas open 60 days out. A reminder shows on Home 7 days before if the gift isn’t ready.</div>';el.innerHTML=h;}
+function lvAll(){[lvLeed,lvAre,lvGoals,lvTrip,lvGift].forEach(function(f){try{f();}catch(e){console.warn('lf',e);}});}
+(function(){var _go=go;go=function(id,btn){_go(id,btn);if(id==='p-life')lvAll();};
+  if(typeof bbOpen==='function'){var _bo=bbOpen;bbOpen=function(s){_bo(s);if(s==='more'){var g=document.getElementById('sheet-g');if(g&&!g.querySelector('[data-lf]'))g.insertAdjacentHTML('beforeend','<button data-lf="1" onclick="bbGoPanel(\'p-life\')"><i class="ti ti-mountain"></i>Life</button>');}};}
+  if(typeof SR_P!=='undefined')SR_P.splice(4,0,['p-life','Life','mountain','protocol','life goals 2027 leed ap bd+c exam are 5.0 architecture license study morocco trip travel packing birthday gift family']);
+  if(typeof mvProgress==='function'){var _mp=mvProgress;mvProgress=function(now){var L=_mp(now)||[];try{var d=lsGet(LV_KEY,null);if(d){lvNext().forEach(function(x){var G=(d.gifts||{})[x.k]||{};if(x.dd>0&&x.dd<=7&&!G.ok)L.push([x.n+'’s birthday is in '+x.dd+' day'+(x.dd===1?'':'s')+'.',G.idea?'Gift idea: '+G.idea+'. Mark it ready in Life.':'Add a gift idea in Life.','calm']);});
+    var n=lvDays(d.leed.date);if(n>0&&n<=30&&n%7===0)L.push([n+' days to LEED AP.','Log your study hours in Life.','calm']);}}catch(e){}return L;};}})();
+var DU_DATA=[{"c":"Worry","w":"When anxiety or worry builds","ar":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْجُبْنِ وَالْبُخْلِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ","tr":"Allāhumma innī aʿūdhu bika minal-hammi wal-ḥazan, wal-ʿajzi wal-kasal, wal-jubni wal-bukhl, wa ḍalaʿid-dayni wa ghalabatir-rijāl.","ref":"Sahih al-Bukhari 6369","m":"O God, I seek refuge in You from worry and grief, from helplessness and laziness, from cowardice and stinginess, from the weight of debt and from being overpowered by others."},{"c":"Distress","w":"In a hard moment","ar":"لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ","tr":"Lā ilāha illallāhul-ʿaẓīmul-ḥalīm, lā ilāha illallāhu rabbul-ʿarshil-ʿaẓīm, lā ilāha illallāhu rabbus-samāwāti wa rabbul-arḍi wa rabbul-ʿarshil-karīm.","ref":"Sahih al-Bukhari 6346","m":"There is no god but God, the Great, the Patient. There is no god but God, Lord of the mighty Throne. There is no god but God, Lord of the heavens, Lord of the earth, and Lord of the noble Throne."},{"c":"Distress","w":"Stuck, or after a mistake","ar":"وَذَا ٱلنُّونِ إِذ ذَّهَبَ مُغَٰضِبٗا فَظَنَّ أَن لَّن نَّقۡدِرَ عَلَيۡهِ فَنَادَىٰ فِي ٱلظُّلُمَٰتِ أَن لَّآ إِلَٰهَ إِلَّآ أَنتَ سُبۡحَٰنَكَ إِنِّي كُنتُ مِنَ ٱلظَّـٰلِمِينَ","tr":"Watha alnnooni ith thahaba mughadiban fathanna an lan naqdira ʿalayhi fanada fee alththulumati an la ilaha illa anta subhanaka innee kuntu mina alththalimeena","ref":"Qurʼān 21:87","m":"The prayer of Yūnus in the darkness: there is no god but You, glory be to You; I have been among the wrongdoers."},{"c":"Sleep","w":"Lying down to sleep","ar":"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا","tr":"Bismika Allāhumma amūtu wa aḥyā.","ref":"Sahih al-Bukhari 6324","m":"In Your name, O God, I die and I live."},{"c":"Sleep","w":"On waking","ar":"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ","tr":"Al-ḥamdu lillāhil-ladhī aḥyānā baʿda mā amātanā, wa ilayhin-nushūr.","ref":"Sahih al-Bukhari 6324","m":"Praise be to God, who gave us life after He caused us to die, and to Him is the return."},{"c":"Parents","w":"For Mom and Dad","ar":"وَٱخۡفِضۡ لَهُمَا جَنَاحَ ٱلذُّلِّ مِنَ ٱلرَّحۡمَةِ وَقُل رَّبِّ ٱرۡحَمۡهُمَا كَمَا رَبَّيَانِي صَغِيرٗا","tr":"Waikhfid lahuma janaha alththulli mina alrrahmati waqul rabbi irhamhuma kama rabbayanee sagheeran","ref":"Qurʼān 17:24","m":"Lower to them the wing of humility out of mercy, and say: My Lord, have mercy on them as they raised me when I was small."},{"c":"Parents","w":"For parents and all believers","ar":"رَبَّنَا ٱغۡفِرۡ لِي وَلِوَٰلِدَيَّ وَلِلۡمُؤۡمِنِينَ يَوۡمَ يَقُومُ ٱلۡحِسَابُ","tr":"Rabbana ighfir lee waliwalidayya walilmumineena yawma yaqoomu alhisabu","ref":"Qurʼān 14:41","m":"Our Lord, forgive me, my parents and the believers on the Day the reckoning is set."},{"c":"Work","w":"Before hard work, a talk or an exam","ar":"قَالَ رَبِّ ٱشۡرَحۡ لِي صَدۡرِي وَيَسِّرۡ لِيٓ أَمۡرِي وَٱحۡلُلۡ عُقۡدَةٗ مِّن لِّسَانِي يَفۡقَهُواْ قَوۡلِي","tr":"Qala rabbi ishrah lee sadree Wayassir lee amree Waohlul ʿuqdatan min lisanee Yafqahoo qawlee","ref":"Qurʼān 20:25–28","m":"My Lord, open my chest for me, make my task easy for me, and untie the knot from my tongue so they understand my words."},{"c":"Guidance","w":"To stay steady","ar":"رَبَّنَا لَا تُزِغۡ قُلُوبَنَا بَعۡدَ إِذۡ هَدَيۡتَنَا وَهَبۡ لَنَا مِن لَّدُنكَ رَحۡمَةًۚ إِنَّكَ أَنتَ ٱلۡوَهَّابُ","tr":"Rabbana la tuzigh quloobana baʿda ith hadaytana wahab lana min ladunka rahmatan innaka anta alwahhabu","ref":"Qurʼān 3:8","m":"Our Lord, do not let our hearts swerve after You have guided us, and grant us mercy from Yourself. You are the Giver."},{"c":"Guidance","w":"When the path is unclear","ar":"إِذۡ أَوَى ٱلۡفِتۡيَةُ إِلَى ٱلۡكَهۡفِ فَقَالُواْ رَبَّنَآ ءَاتِنَا مِن لَّدُنكَ رَحۡمَةٗ وَهَيِّئۡ لَنَا مِنۡ أَمۡرِنَا رَشَدٗا","tr":"Ith awa alfityatu ila alkahfi faqaloo rabbana atina min ladunka rahmatan wahayyi lana min amrina rashadan","ref":"Qurʼān 18:10","m":"Our Lord, give us mercy from Yourself and set our affair right for us."},{"c":"Family","w":"For your partner and family","ar":"وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبۡ لَنَا مِنۡ أَزۡوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعۡيُنٖ وَٱجۡعَلۡنَا لِلۡمُتَّقِينَ إِمَامًا","tr":"Waallatheena yaqooloona rabbana hab lana min azwajina wathurriyyatina qurrata aʿyunin waijʿalna lilmuttaqeena imaman","ref":"Qurʼān 25:74","m":"Our Lord, give us in our spouses and children the coolness of our eyes, and make us an example for the mindful."},{"c":"Both worlds","w":"Any time","ar":"وَمِنۡهُم مَّن يَقُولُ رَبَّنَآ ءَاتِنَا فِي ٱلدُّنۡيَا حَسَنَةٗ وَفِي ٱلۡأٓخِرَةِ حَسَنَةٗ وَقِنَا عَذَابَ ٱلنَّارِ","tr":"Waminhum man yaqoolu rabbana atina fee alddunya hasanatan wafee alakhirati hasanatan waqina ʿathaba alnnari","ref":"Qurʼān 2:201","m":"Our Lord, give us good in this world and good in the next, and protect us from the punishment of the Fire."}];
+
+/* ---- Qur'an reading ---- */
+var QR_RD='tareeq-quran';
+function qnGet(){var q=lsGet(QR_RD,null);if(!q){q={page:0,goal:1,total:604,log:{}};lsSet(QR_RD,q);}return q;}
+function qnAdd(n){var q=qnGet(),k=ymd(new Date());q.page=Math.min(q.total,(+q.page||0)+n);q.log[k]=(q.log[k]||0)+n;if(q.page>=q.total){q.done=(q.done||0)+1;q.page=0;}lsSet(QR_RD,q);qnRender();}
+function qnSet(k,v){var q=qnGet(),x=parseInt(v,10);if(!isNaN(x)){if(k==='page'){var dlt=x-(+q.page||0),t=ymd(new Date());if(dlt>0)q.log[t]=(q.log[t]||0)+dlt;}q[k]=x;}lsSet(QR_RD,q);qnRender();}
+function qnStreak(q){var n=0,t=new Date();for(var i=0;i<400;i++){var k=ymd(new Date(t.getFullYear(),t.getMonth(),t.getDate()-i));if((q.log[k]||0)>=q.goal)n++;else if(i>0)break;}return n;}
+function qnRender(){var el=document.getElementById('qr-card');if(!el)return;var q=qnGet(),p=(+q.page||0)/q.total,C=2*Math.PI*30,left=q.total-q.page,days=Math.ceil(left/Math.max(1,q.goal)),fin=new Date();fin.setDate(fin.getDate()+days);
+  var today=q.log[ymd(new Date())]||0,juz=Math.min(30,Math.floor((+q.page||0)/20.13)+1),wk=0;for(var i=0;i<7;i++){var t=new Date();t.setDate(t.getDate()-i);wk+=q.log[ymd(t)]||0;}
+  el.innerHTML='<div class="su-top"><svg class="su-ring" viewBox="0 0 70 70" style="width:70px;height:70px;flex-basis:70px"><circle class="t" cx="35" cy="35" r="30"/><circle class="a" cx="35" cy="35" r="30" transform="rotate(-90 35 35)" style="stroke:var(--gold);stroke-dasharray:'+(p*C).toFixed(1)+' '+C.toFixed(1)+'"/><text x="35" y="33">'+Math.round(p*100)+'%</text><text x="35" y="46" style="font-size:8px;fill:var(--ink3)">juz '+juz+'</text></svg>'+
+    '<div class="rk-sum"><b>Page '+(q.page||0)+' of '+q.total+'.</b> Today: '+today+' of '+q.goal+' page'+(q.goal>1?'s':'')+'. '+qnStreak(q)+'-day streak, '+wk+' pages this week.'+(q.done?' Full readings completed: '+q.done+'.':'')+'</div></div>'+
+    '<div class="su-btns" style="margin-top:0"><button class="cz-btn pri" onclick="qnAdd(1)">+1 page</button><button class="cz-btn" onclick="qnAdd(2)">+2</button><button class="cz-btn" onclick="qnAdd(5)">+5</button><button class="cz-btn" onclick="qnAdd(20)">+1 juz</button></div>'+
+    '<div class="fn-row" style="margin-top:8px"><div class="n">I’m on page</div><input class="fn-in" inputmode="numeric" value="'+(q.page||0)+'" onchange="qnSet(\'page\',this.value)"></div>'+
+    '<div class="fn-row"><div class="n">Pages a day</div><input class="fn-in" inputmode="numeric" value="'+q.goal+'" onchange="qnSet(\'goal\',this.value)"></div>'+
+    '<div class="fn-row"><div class="n">Pages in your muṣḥaf<small>604 in the common Madani print; Moroccan prints can differ</small></div><input class="fn-in" inputmode="numeric" value="'+q.total+'" onchange="qnSet(\'total\',this.value)"></div>'+
+    '<div class="cs" style="margin-top:8px">At '+q.goal+' a day you finish around <b style="color:var(--ink)">'+fmtD(ymd(fin))+'</b>. A full reading during Ramadan takes about 21 pages a day.</div>';}
+/* ---- Ramadan 2027 ---- */
+var RM_START='2027-02-08',RM_PK='tareeq-ram27';
+var RM_STEPS=[['2026-12-14','Plan your Qurʼān pace','Decide on a page goal for Ramadan and start at a lighter pace now.'],['2027-01-04','Add one extra fast a week','Mondays or Thursdays, on top of the weekly 24-hour fast, to get used to the rhythm.'],
+  ['2027-01-11','Settle any missed fasts','Make up any fasts owed from last Ramadan before the new one starts.'],['2027-01-18','Move bedtime earlier','Ten to fifteen minutes a week, so a pre-dawn meal doesn’t cost you sleep.'],
+  ['2027-01-25','Plan suhoor and iftar','Protein and slow carbs at suhoor, water spread through the night, dates and soup to break the fast.'],['2027-02-01','Set the training plan','Lighter sessions after iftar; the app’s Ramadan week switches over on its own.'],['2027-02-05','Pick your zakat date','If you pay zakat in Ramadan, set the date in Wealth.']];
+function rzRender(){var el=document.getElementById('rm-card');if(!el)return;var t=pd(ymd(new Date())),d=Math.round((pd(RM_START)-t)/864e5),done=lsGet(RM_PK,{});
+  if(d<-31){el.parentNode.style.display='none';return;}
+  var h='<div class="lb-next"><div class="lb-cd" style="border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--bg))"><b>'+(d>0?d:'☾')+'</b><span>'+(d>0?'days':'Ramadan')+'</span></div><div style="flex:1"><div class="ct">Ramadan 2027</div><div class="cs">Expected to begin around '+fmtD(RM_START)+', depending on the moon sighting.</div></div></div>';
+  h+=RM_STEPS.map(function(s,i){var on=!!done[i],due=pd(s[0])<=t;return '<label class="rm-st'+(on?' done':'')+(due&&!on?' due':'')+'"><input type="checkbox" '+(on?'checked':'')+' onchange="rzTick('+i+',this.checked)"><div><small>'+(due?'Now':'From '+fmtD(s[0]))+'</small><b>'+s[1]+'</b><span>'+s[2]+'</span></div></label>';}).join('');
+  h+='<div class="rk-cite" style="margin-top:6px">The step dates and suggestions are a plan for you, not religious rulings.</div>';el.innerHTML=h;}
+function rzTick(i,v){var d=lsGet(RM_PK,{});if(v)d[i]=1;else delete d[i];lsSet(RM_PK,d);rzRender();}
+/* ---- Du'as ---- */
+var DU_SEL='All';
+function duRender(){var el=document.getElementById('du-card');if(!el)return;var cats=['All'].concat(DU_DATA.map(function(x){return x.c;}).filter(function(c,i,a){return a.indexOf(c)===i;}));
+  var h='<div class="rk-chips">'+cats.map(function(c){return '<button class="rk-chip'+(c===DU_SEL?' on':'')+'" onclick="DU_SEL=\''+c+'\';duRender()">'+c+'</button>';}).join('')+'</div>';
+  h+=DU_DATA.filter(function(x){return DU_SEL==='All'||x.c===DU_SEL;}).map(function(x){return '<details class="rk-say"><summary>'+x.w+' <small>'+x.c+'</small></summary><div class="rk-ar">'+x.ar+'</div><div class="rk-tr">'+x.tr+'</div><div class="rk-mn">'+x.m+'</div><div class="rk-x">'+x.ref+'</div></details>';}).join('');
+  h+='<div class="rk-cite" style="margin-top:8px">Qurʼān text: The Noble Qurʼān Encyclopedia (quranenc.com); transliteration: Tanzil. Hadith text: sunnah.com. Meanings are plain-language renderings, not formal translations.</div>';el.innerHTML=h;}
+/* ---- Gratitude ---- */
+var GR_KEY='tareeq-gratitude';
+function grSave(v){var g=lsGet(GR_KEY,{}),k=ymd(new Date());if(v.trim())g[k]=v.trim();else delete g[k];lsSet(GR_KEY,g);grRender(true);}
+function grRender(keep){var el=document.getElementById('gr-card');if(!el)return;var g=lsGet(GR_KEY,{}),k=ymd(new Date()),ks=Object.keys(g).sort().reverse(),past=ks.filter(function(x){return x!==k;});
+  var h='<div class="cs" style="margin-bottom:6px">One line, before bed. On a hard day, the app shows you one you wrote before.</div><input id="gr-in" class="fn-in w" style="font-size:14px;padding:9px 10px" placeholder="Today I’m grateful for…" value="'+String(g[k]||'').replace(/"/g,'&quot;')+'" onchange="grSave(this.value)">';
+  h+='<div class="cs" style="margin-top:6px">'+ks.length+' line'+(ks.length===1?'':'s')+' so far.</div>';
+  if(past.length){var r=past[Math.floor(Math.random()*Math.min(past.length,60))];h+='<div class="gr-back"><small>'+fmtD(r)+'</small>'+String(g[r]).replace(/</g,'&lt;')+'</div>';}
+  el.innerHTML=h;}
+
+(function(){if(typeof mvProgress!=='function')return;var _m=mvProgress;mvProgress=function(now){var L=_m(now)||[];try{var ci=lsGet('tareeq-checkin',{})[ymd(now)]||{},g=lsGet(GR_KEY,{}),ks=Object.keys(g).filter(function(k){return k!==ymd(now);});
+  if(ci.mood&&ci.mood<=2&&ks.length){var k=ks[Math.floor(Math.random()*ks.length)];L.push(['You wrote this on '+fmtD(k)+':',String(g[k]).slice(0,90),'calm']);}
+  var d=Math.round((pd(RM_START)-pd(ymd(now)))/864e5);if(d>0&&d<=30)L.push([d+' days to Ramadan.','One small step from the prep list today.','lantern']);
+  var q=qnGet();if((q.log[ymd(now)]||0)<q.goal&&now.getHours()>=19)L.push(['A page before bed.','Qurʼān: page '+(q.page||0)+' of '+q.total+'.','moon']);}catch(e){}return L;};})();
+
+/* ---- Protein and water ---- */
+var IN_KEY='tareeq-intake';
+function inTarget(){var d=lsGet('tareeq-weight',[]).slice().sort(function(a,b){return a.d<b.d?-1:1;}).slice(-7),avg=d.length?d.reduce(function(s,e){return s+e.lb;},0)/d.length:null,mid=(WT_BAND[0]+WT_BAND[1])/2,base=avg&&avg<mid?avg:mid,kg=base/2.2046;return {lo:Math.round(kg*1.4/5)*5,hi:Math.round(kg*2/5)*5};}
+function inAdd(k,v){var a=lsGet(IN_KEY,{}),t=ymd(new Date());a[t]=a[t]||{p:0,w:0};a[t][k]=Math.max(0,(a[t][k]||0)+v);lsSet(IN_KEY,a);inRender();try{tqBuzz(8);}catch(e){}}
+function inRender(){var el=document.getElementById('in-card');if(!el)return;var a=lsGet(IN_KEY,{}),t=ymd(new Date()),e=a[t]||{p:0,w:0},T=inTarget(),W=3000;
+  var bar=function(v,max,c){return '<div class="fn-bar" style="height:10px"><i style="width:'+Math.min(100,v/max*100)+'%;background:'+c+'"></i></div>';};
+  var days=[];for(var i=6;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);days.push(a[ymd(dd)]||{p:0,w:0});}
+  el.innerHTML='<div style="display:flex;justify-content:space-between;font-size:13px"><b style="color:var(--ink)">Protein</b><span class="cs"><b style="color:var(--ink)">'+e.p+' g</b> of '+T.lo+' to '+T.hi+' g</span></div>'+bar(e.p,T.hi,'var(--fire)')+
+    '<div class="in-btns"><button onclick="inAdd(\'p\',10)">+10 g</button><button onclick="inAdd(\'p\',25)">+25 g</button><button onclick="inAdd(\'p\',40)">+40 g</button><button class="u" onclick="inAdd(\'p\',-10)">−10</button></div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:12px"><b style="color:var(--ink)">Water and drinks</b><span class="cs"><b style="color:var(--ink)">'+String(Math.round(e.w/10)/100)+' L</b> of about 3 L</span></div>'+bar(e.w,W,'#2f7fd1')+
+    '<div class="in-btns"><button onclick="inAdd(\'w\',250)">+250 ml</button><button onclick="inAdd(\'w\',500)">+500 ml</button><button onclick="inAdd(\'w\',750)">+750 ml</button><button class="u" onclick="inAdd(\'w\',-250)">−250</button></div>'+
+    '<div class="wr-sp" style="--c:var(--fire);margin-top:10px">'+days.map(function(x){return '<i class="'+(x.p?'':'z')+'" style="height:'+Math.max(8,Math.min(100,x.p/T.hi*100))+'%"></i>';}).join('')+'</div><div class="cs">Protein, last 7 days. A shake is about 25 to 40 g; a palm of meat or fish about 25 to 30 g.</div>'+
+    '<div class="rk-cite" style="margin-top:6px">Water: the National Academies set adequate intake for men at 3.7 L of total water a day, about 3 L of it from drinks (coffee and tea count). More on training and hot days. Protein range: the same one the Fuel page uses.</div>';}
+/* ---- Body measurements ---- */
+var MS_KEY='tareeq-measure',MS_F=[['chest','Chest','#2f7fd1'],['arm','Arm, flexed','#8a5cd6'],['thigh','Thigh','#2f9e5b'],['hip','Hips','#c9952b']];
+function msSave(){var r={d:document.getElementById('ms-d').value||ymd(new Date())},any=0;MS_F.forEach(function(f){var v=parseFloat(document.getElementById('ms-'+f[0]).value);if(v>5&&v<80){r[f[0]]=Math.round(v*4)/4;any=1;}});if(!any)return;
+  var a=lsGet(MS_KEY,[]).filter(function(x){return x.d!==r.d;});a.push(r);a.sort(function(x,y){return x.d<y.d?-1:1;});lsSet(MS_KEY,a);msRender();}
+function msRender(){var el=document.getElementById('ms-card');if(!el)return;var a=lsGet(MS_KEY,[]),wt=wtData().filter(function(e){return e.waist;}),last=a[a.length-1]||{},first=a[0]||{};
+  var h='<div class="cs">Once a month, same morning as the waist check. Tape snug, not tight, relaxed except the arm.</div><div class="ms-g">'+MS_F.map(function(f){return '<label>'+f[1]+'<input id="ms-'+f[0]+'" inputmode="decimal" placeholder="'+(last[f[0]]||'in')+'"></label>';}).join('')+'</div>'+
+    '<div class="wt-form" style="margin-top:6px"><input type="date" id="ms-d" value="'+ymd(new Date())+'"><button class="btn pr" onclick="msSave()"><i class="ti ti-plus"></i> Save</button></div>';
+  if(a.length){h+='<div class="fn-stat" style="grid-template-columns:repeat(4,1fr)">'+MS_F.map(function(f){var dv=(last[f[0]]!=null&&first[f[0]]!=null&&a.length>1)?Math.round((last[f[0]]-first[f[0]])*4)/4:null;return '<div><b>'+(last[f[0]]!=null?last[f[0]]+'″':'n/a')+'</b><span>'+f[1].split(',')[0]+(dv!=null?' '+(dv>0?'+':'')+dv:'')+'</span></div>';}).join('')+'</div>';
+    h+='<div id="ms-ch" style="margin-top:8px"></div><div class="ln-leg" style="justify-content:flex-start">'+MS_F.map(function(f){return '<span style="--c:'+f[2]+'">'+f[1].split(',')[0]+'</span>';}).join('')+'<span style="--c:var(--fire)">Waist</span></div>';}
+  else h+='<div class="cs" style="margin-top:8px">Your first set of numbers starts the chart. Waist already comes from your weigh-ins.</div>';
+  el.innerHTML=h;if(a.length){var S=MS_F.map(function(f){return {pts:a.filter(function(x){return x[f[0]]!=null;}).map(function(x){return [pd(x.d),x[f[0]]];}),color:f[2],dots:true,w:1.8};});S.push({pts:wt.map(function(x){return [pd(x.d),x.waist];}),color:'var(--fire)',dots:true,w:1.8});
+    if(S.some(function(x){return x.pts.length;}))drawChart(document.getElementById('ms-ch'),S.filter(function(x){return x.pts.length;}),{label:'Measurements, inches'});}}
+/* ---- Patterns: mood vs training, sleep, prayer ---- */
+function ptRender(){var el=document.getElementById('pt-card');if(!el)return;var ci=lsGet('tareeq-checkin',{}),tq=lsGet('tareeq-daily',{}),sl=lsGet('tareeq-salah',{}),vt=lsGet('tareeq-vitals',[]),sv={};vt.forEach(function(x){if(x.metric==='sleep_h')sv[x.d]=+x.value;});
+  var ks=Object.keys(ci).filter(function(k){return ci[k].mood||ci[k].stress;}).sort().slice(-90);
+  if(ks.length<10){el.innerHTML='<div class="cs">After 10 days of check-ins, this compares your mood and stress on training days vs rest days, after full vs short sleep, and on days with all five prayers vs fewer. You have '+ks.length+' so far.</div>';return;}
+  var grp=function(test){var A=[],B=[];ks.forEach(function(k){var r=test(k);if(r===true)A.push(ci[k]);else if(r===false)B.push(ci[k]);});return [A,B];},avg=function(L,q){var x=L.filter(function(e){return e[q];});return x.length?x.reduce(function(s,e){return s+e[q];},0)/x.length:null;};
+  var rows=[['Training days','Rest days',grp(function(k){var e=tq[k];return !!(e&&((e.s&&Object.keys(e.s).length)||(e.d&&e.d.train)));})],
+    ['Slept 7 h or more','Under 7 h',grp(function(k){var h=ci[k].sleepH||sv[k];return h==null?null:h>=7;})],
+    ['All five prayers','Fewer',grp(function(k){var e=sl[k];if(!e)return false;return ['fajr','dhuhr','asr','maghrib','isha'].every(function(p){return e[p];});})]];
+  var f=function(v){return v==null?'n/a':v.toFixed(1);};
+  var h='<div class="cs">Your own check-ins over the last '+ks.length+' days, 1 to 5. Patterns in your data, not proof of cause.</div><table class="fn-tb"><tr><th></th><th>Days</th><th>Mood</th><th>Stress</th></tr>';
+  rows.forEach(function(r){var A=r[2][0],B=r[2][1];h+='<tr><td>'+r[0]+'</td><td>'+A.length+'</td><td>'+f(avg(A,'mood'))+'</td><td>'+f(avg(A,'stress'))+'</td></tr><tr><td style="color:var(--ink3)">'+r[1]+'</td><td>'+B.length+'</td><td>'+f(avg(B,'mood'))+'</td><td>'+f(avg(B,'stress'))+'</td></tr>';});
+  h+='</table>';var best=null;rows.forEach(function(r){var a=avg(r[2][0],'mood'),b=avg(r[2][1],'mood');if(a!=null&&b!=null&&r[2][0].length>=4&&r[2][1].length>=4){var g=a-b;if(!best||g>best[1])best=[r[0],g];}});
+  if(best&&best[1]>=0.3)h+='<div class="cs" style="margin-top:8px"><b style="color:var(--ink)">Biggest lift so far:</b> mood runs '+best[1].toFixed(1)+' points higher on '+best[0].toLowerCase()+'.</div>';
+  el.innerHTML=h;}
+/* ---- Next doctor visit ---- */
+var VP_KEY='tareeq-visit';
+var VP_SCREEN=['Which cancer did Mom and my grandmother have exactly, and does it change any screening for me?','Should I have a one-time ultrasound to check for gallstones or gallbladder polyps?','Is my weekly 24-hour fast fine given that family history?','Can we test for hepatitis B and hepatitis C, and add iron studies to the next draw?','Would genetic counseling make sense for our family history?'];
+function vpAddQs(){var q=lsGet('tareeq-dr-q',''),add=VP_SCREEN.filter(function(x){return q.indexOf(x)<0;});if(add.length)lsSet('tareeq-dr-q',(q?q.replace(/\s+$/,'')+'\n':'')+add.join('\n'));vpRender();}
+function vpRender(){var el=document.getElementById('vp-card');if(!el)return;var v=lsGet(VP_KEY,{}),days=v.d?Math.round((pd(v.d)-pd(ymd(new Date())))/864e5):null,q=lsGet('tareeq-dr-q',''),nq=q?q.split(/\n+/).filter(function(x){return x.trim();}).length:0;
+  var h='<div class="lb-next"><div class="lb-cd" style="border-color:var(--ground);background:color-mix(in srgb,var(--ground) 14%,var(--bg))"><b>'+(days==null?'?':days<0?'✓':days)+'</b><span>'+(days==null?'no date':days<0?'past':days===1?'day':'days')+'</span></div><div style="flex:1"><div class="ct">'+(v.w||'Next appointment')+'</div><div class="cs">'+(v.d?fmtD(v.d):'Add the date when it’s booked.')+' · '+nq+' question'+(nq===1?'':'s')+' ready</div></div></div>';
+  h+='<div class="wt-form" style="margin-top:10px"><input type="date" value="'+(v.d||'')+'" onchange="vpSet(\'d\',this.value)"><input placeholder="With whom" value="'+String(v.w||'').replace(/"/g,'&quot;')+'" onchange="vpSet(\'w\',this.value)"></div>';
+  h+='<div class="su-btns">'+(true?'<button class="cz-btn" onclick="vpAddQs()"><i class="ti ti-plus"></i> Add the screening questions</button>':'')+(typeof drSummary==='function'?'<button class="cz-btn pri" onclick="drSummary()"><i class="ti ti-clipboard-list"></i> Open the printable summary</button>':'')+'</div>';
+  h+='<div class="cs" style="margin-top:8px">The summary pulls in your labs, weight, waist, measurements, Apple Watch averages, mood and stress, supplements and your questions, ready to print or show on your phone.</div>';el.innerHTML=h;}
+function vpSet(k,val){var v=lsGet(VP_KEY,{});v[k]=val;lsSet(VP_KEY,v);vpRender();}
 function slName(k){return SL_N.filter(function(p){return p[0]===k;})[0][1];}
 function slLog(){return lsGet(SL_KEY,{});}
 function slDayKey(now,k){/* Isha prayed after midnight belongs to the day before */var d=new Date(now);if(k==='isha'&&d.getHours()<5)d.setDate(d.getDate()-1);return ymd(d);}
@@ -7259,6 +7567,7 @@ function slRender(){var el=document.getElementById('sl-body');if(!el)return;var 
   var dk2=document.getElementById('sl-dhikr');if(dk2)slDhikrDraw();
   try{rkCard();}catch(e){console.warn('rk',e);}
   try{suRender();}catch(e){console.warn('su',e);}
+  try{qnRender();duRender();rzRender();}catch(e){console.warn('soul',e);}
   var ad=document.getElementById('sl-adj');if(ad&&!ad.innerHTML){var c=slCfg();ad.innerHTML=SL_N.map(function(p){return '<label>'+p[1]+'<input type="number" step="1" value="'+(+c.adj[p[0]]||0)+'" onchange="slAdj(\''+p[0]+'\',this.value)"></label>';}).join('');}}
 function slAdj(k,v){var c=lsGet(SL_CFG,{});c.adj=c.adj||{};c.adj[k]=Math.max(-30,Math.min(30,+v||0));lsSet(SL_CFG,c);SL_C={};slRender();slStrip();}
 

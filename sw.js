@@ -3,7 +3,7 @@
    the fresh copy keeps downloading in the background, and the next open uses it. Offline, the saved copy opens.
    Fonts, icons, libraries: kept in a separate cache that survives app updates, so an update only re-downloads the page.
    Bump VERSION for every app update. Bump STATIC only when a font, icon or vendor file changes. */
-var VERSION = 'tareeq-v49';
+var VERSION = 'tareeq-v50';
 var STATIC = 'tareeq-static-1';
 var PAGE = ['./', 'index.html', 'manifest.webmanifest'];
 var ASSETS = ['fonts/fonts.css',
