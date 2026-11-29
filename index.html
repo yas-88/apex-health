@@ -342,6 +342,32 @@ nav.pillar-nav::-webkit-scrollbar{display:none}
 .exfig svg *{fill:none;stroke:var(--ink2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .exfig svg .eq{stroke:var(--fire)}
 .exfig svg .dot{fill:var(--fire);stroke:none}
+.wkc.wk-push,.tq-days .wk-push,.tq-ses.wk-push{--wk:#e4572e}.wkc.wk-pull,.tq-days .wk-pull,.tq-ses.wk-pull{--wk:#2f7fd1}.wkc.wk-lower,.tq-days .wk-lower,.tq-ses.wk-lower{--wk:#2f9e5b}
+.wkc.wk-full,.tq-days .wk-full,.tq-ses.wk-full{--wk:#8a5cd6}.wkc.wk-out,.tq-days .wk-out{--wk:#e09a1f}.wkc.wk-long,.tq-days .wk-long{--wk:#1aa0a6}.wkc.wk-reset,.tq-days .wk-reset{--wk:#c4577e}
+.wkc{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--wk) 9%,var(--bg2)),var(--bg2) 55%)}
+.wkc:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--wk),color-mix(in srgb,var(--wk) 40%,transparent))}
+.wkc .ci{background:color-mix(in srgb,var(--wk) 16%,var(--bg))!important}.wkc .ci i{color:var(--wk)!important}
+.wkc .ct{color:color-mix(in srgb,var(--wk) 55%,var(--ink))}
+.wkc .exd summary i{color:var(--wk)}
+.wkc .exfig{background:linear-gradient(135deg,color-mix(in srgb,var(--wk) 18%,var(--bg3)),color-mix(in srgb,var(--wk) 5%,var(--bg3)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wk) 22%,transparent)}
+.wkc .exfig svg .eq{stroke:var(--wk)}
+.wkc .exfig svg .dot{fill:var(--wk)}
+.exfig svg .gr{animation:exrep 1.8s ease-in-out infinite alternate}
+.exfig svg .ar{animation:exnudge 1.8s ease-in-out infinite alternate}
+@keyframes exrep{from{transform:translate(0,0)}to{transform:translate(var(--gx),var(--gy))}}
+@keyframes exnudge{from{transform:translate(0,0);opacity:.45}to{transform:translate(var(--ax),var(--ay));opacity:1}}
+.exd[open] .exfig svg .bd{stroke-dasharray:1 1;stroke-dashoffset:1;animation:exdraw .9s cubic-bezier(.4,0,.2,1) forwards}
+.exd[open] .exgi:nth-child(3) .bd{animation-delay:.08s}.exd[open] .exgi:nth-child(4) .bd{animation-delay:.16s}.exd[open] .exgi:nth-child(5) .bd{animation-delay:.24s}.exd[open] .exgi:nth-child(n+6) .bd{animation-delay:.32s}
+@keyframes exdraw{to{stroke-dashoffset:0}}
+.exd[open] .exgi{animation:exin .45s ease both}
+@keyframes exin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tq-days button[class*="wk-"] b{color:var(--wk)}
+.tq-days button[class*="wk-"].on{background:color-mix(in srgb,var(--wk) 16%,var(--bg));border-color:var(--wk);box-shadow:0 0 0 1px var(--wk) inset}
+.tq-ses[class*="wk-"]{border-top:3px solid var(--wk)}
+.tq-ses[class*="wk-"] .tq-bar i{background:linear-gradient(90deg,color-mix(in srgb,var(--wk) 60%,#fff),var(--wk))}
+html[data-motion="calm"] .exfig svg .gr,html[data-motion="calm"] .exfig svg .ar{animation-duration:4s}
+html[data-motion="off"] .exfig svg .gr,html[data-motion="off"] .exfig svg .ar,html[data-motion="off"] .exd[open] .exfig svg .bd,html[data-motion="off"] .exd[open] .exgi{animation:none;stroke-dasharray:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.exfig svg .gr,.exfig svg .ar,.exd[open] .exfig svg .bd,.exd[open] .exgi{animation:none!important;stroke-dasharray:none!important}}
 .exgn{font-size:12.5px;font-weight:600;color:var(--ink)}
 .exgs{font-size:10.5px;font-weight:500;color:var(--ink3);margin-left:7px}
 .exgt{font-size:11.5px;color:var(--ink2);line-height:1.55;margin-top:3px}
@@ -549,6 +575,47 @@ html[data-motion="calm"] .mv-glow{animation-duration:40s}
 .wt-st{margin-top:8px;padding-top:8px;border-top:0.5px solid var(--bdr);font-size:12.5px;color:var(--ink2)}
 .wt-st b{color:var(--ink)}
 .wt-stb{border:none;background:none;color:var(--repair);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;padding:0 2px}
+.wr{border-radius:var(--rlg,18px);padding:16px;background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--repair) 14%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--gold) 8%,var(--bg2)),var(--bg2));border:0.5px solid var(--bdr)}
+.wr-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.wr-t{font-family:'DM Serif Display',Georgia,serif;font-size:21px;color:var(--ink)}
+.wr-d{font-size:11.5px;color:var(--ink3)}
+.wr-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.wr-c{background:var(--bg);border:0.5px solid var(--bdr);border-radius:14px;padding:10px 11px;animation:wr-in .5s ease both}
+.wr-c.w2{grid-column:1/-1}
+.wr-c .l{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);display:flex;align-items:center;gap:5px}
+.wr-c .l i{font-size:13px;color:var(--c)}
+.wr-c .v{font-size:22px;font-weight:600;color:var(--ink);margin-top:3px;font-variant-numeric:tabular-nums}
+.wr-c .v small{font-size:12px;font-weight:500;color:var(--ink3);margin-left:3px}
+.wr-c .s{font-size:11.5px;color:var(--ink2);margin-top:1px}
+.wr-sp{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:7px}
+.wr-sp i{flex:1;border-radius:3px 3px 1px 1px;background:var(--c);opacity:.85;min-height:2px;transform-origin:bottom;animation:wr-grow .7s ease both}
+.wr-sp i.z{background:var(--bdr2);opacity:.6}
+.wr-f{margin-top:12px;font-size:13px;line-height:1.55;color:var(--ink2)}
+.wr-f b{color:var(--ink)}
+@keyframes wr-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wr-grow{from{transform:scaleY(0)}to{transform:none}}
+html[data-motion="off"] .wr-c,html[data-motion="off"] .wr-sp i{animation:none}
+.su-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.su-ring{width:54px;height:54px;flex:0 0 54px}
+.su-ring circle{fill:none;stroke-width:6}
+.su-ring .t{stroke:var(--bdr)}.su-ring .a{stroke:var(--repair);stroke-linecap:round;transition:stroke-dasharray .9s ease}
+.su-ring text{font:600 13px Inter,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:middle}
+.su-list{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.su-ch{border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink2);border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px}
+.su-ch.on{outline:2px solid var(--ink);outline-offset:1px}
+.su-ch.known{background:color-mix(in srgb,var(--repair) 18%,var(--bg));border-color:var(--repair);color:var(--ink)}
+.su-ch.learning{background:color-mix(in srgb,var(--gold) 20%,var(--bg));border-color:var(--gold);color:var(--ink)}
+.su-ch .ti{font-size:12px}
+.su-v{padding:8px 0;border-top:0.5px solid var(--bdr)}
+.su-v .rk-ar{margin:2px 0}
+.su-n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--bdr2);font-size:10px;color:var(--ink3);margin-left:6px;vertical-align:middle}
+.su-hide .rk-ar,.su-hide .rk-tr{filter:blur(7px);opacity:.5;transition:filter .3s ease,opacity .3s ease;cursor:pointer}
+.su-hide .su-v.show .rk-ar,.su-hide .su-v.show .rk-tr{filter:none;opacity:1}
+.su-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.bk-row{display:flex;gap:6px;padding:2px 4px 6px}
+.bk-row button{flex:1;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 6px;font:inherit;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px}
+.bk-msg{font-size:11.5px;color:var(--ink3);padding:0 6px 6px;line-height:1.45}
+.exd summary{color:var(--wk,var(--fire-dk))}
 .wd-nav .wd-next{flex:1;margin-top:0;animation:none}
 .wd-stream{animation:wd-dash .6s linear infinite}
 .wd-faint{opacity:.35}
@@ -1563,6 +1630,10 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
               <button class="sm-opt" data-sc="fw" role="menuitemradio" onclick="setScheme('fw')"><span class="sm-sw"><span style="background:#A8431F"></span><span style="background:#4A3F8C"></span><span style="background:#A86A12"></span><span style="background:#2F6E5C"></span></span><span><div class="sm-t">Fall/Winter</div><div class="sm-s">Ember and pine, all year</div></span><i class="ti ti-check"></i></button>
               <div class="sm-div"></div><div class="sm-lbl">Motion</div>
               <div class="sm-mo" role="group" aria-label="Motion"><button data-mo="full" onclick="tqMotion('full')">Full</button><button data-mo="calm" onclick="tqMotion('calm')">Calm</button><button data-mo="off" onclick="tqMotion('off')">Off</button></div>
+              <div class="sm-div"></div><div class="sm-lbl">Your data</div>
+              <div class="bk-row"><button onclick="bkExport()"><i class="ti ti-arrow-down"></i> Back up</button><button onclick="document.getElementById('bk-file').click()"><i class="ti ti-arrow-up"></i> Restore</button></div>
+              <input type="file" id="bk-file" accept="application/json,.json" style="display:none" onchange="bkPick(this)">
+              <div class="bk-msg" id="bk-msg">Saves everything on this phone to one file.</div>
             </div>
           </div>
           <button class="tt-btn" id="search-btn" onclick="srOpen()" title="Search" aria-label="Search Tareeq"><svg class="sr-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
@@ -1739,7 +1810,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         </div>
       </div>
 
-      <div class="card">
+      <div class="card wkc wk-push">
         <div class="ch"><div class="ci" style="background:var(--fire-bg)"><i class="ti ti-arrow-up" style="color:var(--fire-dk)"></i></div><div><div class="ct">Monday — push</div><div class="cs">Chest, shoulders, triceps</div></div><span class="tag tag-fire" style="margin-left:auto">45 min</span></div>
         <div class="ex"><span class="exn">DB floor press</span><span class="exs">3–4 × 10, 60–90 sec</span></div>
         <div class="ex"><span class="exn">DB shoulder press</span><span class="exs">3–4 × 10, 60–90 sec</span></div>
@@ -1747,7 +1818,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <div class="ex"><span class="exn">Overhead tricep extension</span><span class="exs">3 × 12, 45 sec</span></div>
         <div class="ex"><span class="exn">Push-up finisher</span><span class="exs">1 × max</span></div>
       </div>
-      <div class="card">
+      <div class="card wkc wk-pull">
         <div class="ch"><div class="ci" style="background:var(--fire-bg)"><i class="ti ti-arrow-down" style="color:var(--fire-dk)"></i></div><div><div class="ct">Tuesday — pull</div><div class="cs">Back, biceps, rear delts</div></div><span class="tag tag-fire" style="margin-left:auto">45 min</span></div>
         <div class="ex"><span class="exn">DB bent-over row</span><span class="exs">3–4 × 10, 90 sec</span></div>
         <div class="ex"><span class="exn">Single-arm DB row</span><span class="exs">3–4 × 10 each, 90 sec</span></div>
@@ -1755,7 +1826,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <div class="ex"><span class="exn">Incline DB curl</span><span class="exs">3 × 10–12, 45 sec</span></div>
         <div class="ex"><span class="exn">DB shrug</span><span class="exs">2 × 15, 30 sec</span></div>
       </div>
-      <div class="card">
+      <div class="card wkc wk-lower">
         <div class="ch"><div class="ci" style="background:var(--fire-bg)"><i class="ti ti-run" style="color:var(--fire-dk)"></i></div><div><div class="ct">Wednesday — lower (legs + core)</div><div class="cs">Quads, hamstrings, glutes, core</div></div><span class="tag tag-fire" style="margin-left:auto">45 min</span></div>
         <div class="ex"><span class="exn">DB goblet squat</span><span class="exs">3–4 × 12, 90 sec</span></div>
         <div class="ex"><span class="exn">Romanian deadlift</span><span class="exs">3–4 × 10, 90 sec</span></div>
@@ -1763,7 +1834,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <div class="ex"><span class="exn">Single-leg calf raise</span><span class="exs">3 × 15 each</span></div>
         <div class="ex"><span class="exn">Plank → ab wheel rollout</span><span class="exs">3 × 45 sec → 3 × 8</span></div>
       </div>
-      <div class="card">
+      <div class="card wkc wk-full">
         <div class="ch"><div class="ci" style="background:var(--fire-bg)"><i class="ti ti-stack-2" style="color:var(--fire-dk)"></i></div><div><div class="ct">Thursday — full body + bag</div><div class="cs">Compound emphasis, metabolic finish</div></div><span class="tag tag-fire" style="margin-left:auto">45 min</span></div>
         <div class="ex"><span class="exn">DB clean + press</span><span class="exs">3–4 × 6–8, 90 sec</span></div>
         <div class="ex"><span class="exn">Renegade row</span><span class="exs">3–4 × 8 each, 90 sec</span></div>
@@ -2271,39 +2342,39 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div class="ibar"><i class="ti ti-info-circle"></i><span>Drawn from <span class="charter-link" onclick="setAppMode('charter');go('fire',document.querySelector('[data-pillar=fire]'))"><i class="ti ti-flame"></i>Fire</span> — the full reasoning lives there. This is how the week actually runs.</span></div>
 
       <div class="ew">The training week</div>
-      <div class="card">
+      <div class="card wkc wk-push">
         <div class="ch"><div class="ci" style="background:var(--fire-bg)"><i class="ti ti-arrow-up" style="color:var(--fire-dk)"></i></div><div><div class="ct">Mon — Push</div><div class="cs">Chest, shoulders, triceps</div></div><span class="tag tag-fire" style="margin-left:auto">Weights</span></div>
         <div class="cb">DB floor or incline press, shoulder press, floor flyes, overhead triceps, lateral raises. Push-ups to failure to finish. 3 to 4 sets, 8 to 15 reps.</div>
         <div class="cb" style="margin-top:6px"><strong>Finisher, ~5 min:</strong> neck flexion and extension on the bench. No grip or pulling work today.</div>
         <details class="exd">
           <summary><i class="ti ti-chevron-right"></i> Exercise guide — 6 movements</summary>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M8 42 H64"/><circle cx="14" cy="38" r="3.5"/><path d="M19 39 L38 39"/><path d="M38 39 L46 28 L52 42"/><path d="M25 39 L25 22"/><path class="eq" d="M19 22 H31 M19 19.5 V24.5 M31 19.5 V24.5"/><path class="eq" d="M38 21 V12 M35 15 L38 12 L41 15"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M8 42 H64"/><circle class="bd" pathLength="1" cx="14" cy="38" r="3.5"/><path class="bd" pathLength="1" d="M19 39 L38 39"/><path class="bd" pathLength="1" d="M38 39 L46 28 L52 42"/><path class="bd" pathLength="1" d="M25 39 L25 22"/><path class="eq gr" style="--gx:0.00px;--gy:-3.00px" d="M19 22 H31 M19 19.5 V24.5 M31 19.5 V24.5"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M38 21 V12 M35 15 L38 12 L41 15"/></svg></div>
             <div><div class="exgn">DB floor or incline press <span class="exgs">3–4 × 8–12</span></div>
             <div class="exgt">Lie back, knees bent, dumbbells over the chest with wrists stacked above elbows. Lower slowly until the upper arms touch the floor, pause a beat, press back up. Keep the elbows at roughly 45° from the body, not flared wide.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="36" cy="12" r="3.5"/><path d="M36 16 V30"/><path d="M36 30 L30 44 M36 30 L42 44"/><path d="M36 18 L29 9 M36 18 L43 9"/><path class="eq" d="M24 9 H34 M38 9 H48"/><path class="eq" d="M60 16 V8 M57 11 L60 8 L63 11"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="36" cy="12" r="3.5"/><path class="bd" pathLength="1" d="M36 16 V30"/><path class="bd" pathLength="1" d="M36 30 L30 44 M36 30 L42 44"/><path class="bd" pathLength="1" d="M36 18 L29 9 M36 18 L43 9"/><path class="eq gr" style="--gx:0.00px;--gy:-3.00px" d="M24 9 H34 M38 9 H48"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M60 16 V8 M57 11 L60 8 L63 11"/></svg></div>
             <div><div class="exgn">DB shoulder press <span class="exgs">3–4 × 8–12</span></div>
             <div class="exgt">Dumbbells at shoulder height, ribs pulled down, glutes squeezed. Press straight up until the arms are long, then lower with control back to the ears. If the lower back arches, the weight is doing the leaning for you — lighten it.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M8 42 H64"/><circle cx="14" cy="38" r="3.5"/><path d="M19 39 L38 39"/><path d="M38 39 L46 28 L52 42"/><path d="M25 39 L14 26 M25 39 L36 26"/><circle class="dot" cx="13" cy="24.5" r="2.2"/><circle class="dot" cx="37" cy="24.5" r="2.2"/><path class="eq" d="M18 20 Q25 13 32 20"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M8 42 H64"/><circle class="bd" pathLength="1" cx="14" cy="38" r="3.5"/><path class="bd" pathLength="1" d="M19 39 L38 39"/><path class="bd" pathLength="1" d="M38 39 L46 28 L52 42"/><path class="bd" pathLength="1" d="M25 39 L14 26 M25 39 L36 26"/><circle class="dot" cx="13" cy="24.5" r="2.2"/><circle class="dot" cx="37" cy="24.5" r="2.2"/><path class="eq ar" style="--ax:2.00px;--ay:0.00px" d="M18 20 Q25 13 32 20"/></svg></div>
             <div><div class="exgn">Floor flyes <span class="exgs">3 × 10–15</span></div>
             <div class="exgt">Arms above the chest with a slight elbow bend that never changes. Open in a wide arc until the upper arms rest on the floor, then draw the same arc back together — like hugging a barrel. The floor protects the shoulders at the bottom.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="34" cy="12" r="3.5"/><path d="M34 16 V32"/><path d="M34 32 L28 44 M34 32 L40 44"/><path d="M34 18 L41 8 L33 3"/><circle class="dot" cx="31.5" cy="2.8" r="2.4"/><path class="eq" d="M46 12 Q53 8 48 3"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="34" cy="12" r="3.5"/><path class="bd" pathLength="1" d="M34 16 V32"/><path class="bd" pathLength="1" d="M34 32 L28 44 M34 32 L40 44"/><path class="bd" pathLength="1" d="M34 18 L41 8 L33 3"/><circle class="dot" cx="31.5" cy="2.8" r="2.4"/><path class="eq ar" style="--ax:0.43px;--ay:-1.95px" d="M46 12 Q53 8 48 3"/></svg></div>
             <div><div class="exgn">Overhead triceps extension <span class="exgs">3 × 10–15</span></div>
             <div class="exgt">One dumbbell held in both hands overhead. Elbows stay narrow and pointed at the ceiling while the weight lowers behind the head, then straighten. Only the forearms move — if the elbows drift wide, the shoulders have taken over.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="36" cy="11" r="3.5"/><path d="M36 15 V31"/><path d="M36 31 L30 44 M36 31 L42 44"/><path d="M36 18 L20 16 M36 18 L52 16"/><circle class="dot" cx="18" cy="16" r="2.4"/><circle class="dot" cx="54" cy="16" r="2.4"/><path class="eq" d="M54 12 V7 M51.5 9.5 L54 7 L56.5 9.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="36" cy="11" r="3.5"/><path class="bd" pathLength="1" d="M36 15 V31"/><path class="bd" pathLength="1" d="M36 31 L30 44 M36 31 L42 44"/><path class="bd" pathLength="1" d="M36 18 L20 16 M36 18 L52 16"/><circle class="dot" cx="18" cy="16" r="2.4"/><circle class="dot" cx="54" cy="16" r="2.4"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M54 12 V7 M51.5 9.5 L54 7 L56.5 9.5"/></svg></div>
             <div><div class="exgn">Lateral raise <span class="exgs">3 × 12–15</span></div>
             <div class="exgt">Slight forward lean, soft elbows. Raise to shoulder height leading with the elbows, pause, then lower slower than you lifted. No swinging — if momentum starts the rep, the delts didn't.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M6 44 H66"/><circle cx="15" cy="24" r="3.5"/><path d="M20 27 L54 35 L58 43"/><path d="M24 28 L24 43"/><path class="eq" d="M12 32 V42 M9.5 34.5 L12 32 L14.5 34.5 M9.5 39.5 L12 42 L14.5 39.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M6 44 H66"/><circle class="bd" pathLength="1" cx="15" cy="24" r="3.5"/><path class="bd" pathLength="1" d="M20 27 L54 35 L58 43"/><path class="bd" pathLength="1" d="M24 28 L24 43"/><path class="eq ar" style="--ax:0.00px;--ay:2.00px" d="M12 32 V42 M9.5 34.5 L12 32 L14.5 34.5 M9.5 39.5 L12 42 L14.5 39.5"/></svg></div>
             <div><div class="exgn">Push-ups to failure <span class="exgs">1 × max</span></div>
             <div class="exgt">Hands under the shoulders, body one line from head to heels. Chest to the floor, press the ground away. The set ends when the hips sag or the head reaches first — that rep didn't count.</div></div>
           </div>
@@ -2311,55 +2382,55 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <details class="exd">
           <summary><i class="ti ti-chevron-right"></i> Finisher: neck, 2 movements</summary>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M10 30 H46 M14 30 V43 M42 30 V43"/><circle cx="8" cy="26" r="3.5"/><path d="M12 28 H42"/><path d="M42 28 L50 20 L56 42"/><path class="eq" d="M2 18 Q5 13 11 16 M8.5 13 L11 16 L7.5 18"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M10 30 H46 M14 30 V43 M42 30 V43"/><circle class="bd" pathLength="1" cx="8" cy="26" r="3.5"/><path class="bd" pathLength="1" d="M12 28 H42"/><path class="bd" pathLength="1" d="M42 28 L50 20 L56 42"/><path class="eq ar" style="--ax:1.95px;--ay:-0.43px" d="M2 18 Q5 13 11 16 M8.5 13 L11 16 L7.5 18"/></svg></div>
             <div><div class="exgn">Neck flexion <span class="exgs">2 × 15–20, 2–3 RIR</span></div>
             <div class="exgt">On your back on the bench, head off the end. Lower the head to a comfortable stretch, then tuck the chin toward the chest. Head weight only for 2 weeks, then a towel-wrapped 5 lb dumbbell held on the forehead.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M14 30 H50 M18 30 V43 M46 30 V43"/><circle cx="9" cy="31" r="3.5"/><path d="M14 28 H52 L60 42"/><path d="M22 29 L20 38"/><path class="eq" d="M3 24 Q6 18 12 21 M9.5 18 L12 21 L8.5 23"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M14 30 H50 M18 30 V43 M46 30 V43"/><circle class="bd" pathLength="1" cx="9" cy="31" r="3.5"/><path class="bd" pathLength="1" d="M14 28 H52 L60 42"/><path class="bd" pathLength="1" d="M22 29 L20 38"/><path class="eq ar" style="--ax:1.90px;--ay:-0.63px" d="M3 24 Q6 18 12 21 M9.5 18 L12 21 L8.5 23"/></svg></div>
             <div><div class="exgn">Neck extension <span class="exgs">2 × 15–20, 2–3 RIR</span></div>
             <div class="exgt">Face down on the bench, chest supported, head off the end. Lower the chin, then look up to lift the head, pause, lower slow. Head weight only for 2 weeks, then a 5 lb dumbbell held against the back of the head.</div></div>
           </div>
         </details>
       </div>
-      <div class="card">
+      <div class="card wkc wk-pull">
         <div class="ch"><div class="ci" style="background:var(--fire-bg)"><i class="ti ti-arrow-down" style="color:var(--fire-dk)"></i></div><div><div class="ct">Tue — Pull + Mobility</div><div class="cs">Back, biceps, core</div></div><span class="tag tag-fire" style="margin-left:auto">Weights</span></div>
         <div class="cb">Single-arm rows with the 30, bent-over rows, curls, then core: planks, hollow holds. Close with a sun salutation flow and roller work. Mobility is the theme today.</div>
         <div class="cb" style="margin-top:6px"><strong>Finisher, ~10 min, before the flow:</strong> shrugs, hammer curls, behind-the-back wrist curls. Traps and forearms are pulling muscles, so they train and rest with the back.</div>
         <details class="exd">
           <summary><i class="ti ti-chevron-right"></i> Exercise guide — 7 movements</summary>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M8 43 H64"/><path d="M14 34 H30 M16 34 V43 M28 34 V43"/><circle cx="28" cy="16" r="3.5"/><path d="M52 24 L32 18"/><path d="M52 24 L58 42 M52 24 L46 42"/><path d="M36 19 L28 33"/><path d="M42 21 L44 31"/><path class="eq" d="M39 32 H49 M39 29.5 V34.5 M49 29.5 V34.5"/><path class="eq" d="M58 30 V22 M55.5 24.5 L58 22 L60.5 24.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M8 43 H64"/><path class="bd" pathLength="1" d="M14 34 H30 M16 34 V43 M28 34 V43"/><circle class="bd" pathLength="1" cx="28" cy="16" r="3.5"/><path class="bd" pathLength="1" d="M52 24 L32 18"/><path class="bd" pathLength="1" d="M52 24 L58 42 M52 24 L46 42"/><path class="bd" pathLength="1" d="M36 19 L28 33"/><path class="bd" pathLength="1" d="M42 21 L44 31"/><path class="eq gr" style="--gx:0.00px;--gy:-3.00px" d="M39 32 H49 M39 29.5 V34.5 M49 29.5 V34.5"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M58 30 V22 M55.5 24.5 L58 22 L60.5 24.5"/></svg></div>
             <div><div class="exgn">Single-arm row — the 30 <span class="exgs">3–4 × 8–12 each</span></div>
             <div class="exgt">Hinge over with one hand braced on a bench or your knee, back flat. Pull the dumbbell to the hip pocket, not the armpit, letting the shoulder blade slide. Keep the torso square — twisting to lift the weight is the common cheat.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M8 43 H64"/><circle cx="22" cy="14" r="3.5"/><path d="M46 24 L26 16"/><path d="M46 24 L52 43 M46 24 L42 43"/><path d="M36 19 L38 31"/><path class="eq" d="M33 31 H43 M33 28.5 V33.5 M43 28.5 V33.5"/><path class="eq" d="M54 32 V25 M51.5 27.5 L54 25 L56.5 27.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M8 43 H64"/><circle class="bd" pathLength="1" cx="22" cy="14" r="3.5"/><path class="bd" pathLength="1" d="M46 24 L26 16"/><path class="bd" pathLength="1" d="M46 24 L52 43 M46 24 L42 43"/><path class="bd" pathLength="1" d="M36 19 L38 31"/><path class="eq gr" style="--gx:0.00px;--gy:-3.00px" d="M33 31 H43 M33 28.5 V33.5 M43 28.5 V33.5"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M54 32 V25 M51.5 27.5 L54 25 L56.5 27.5"/></svg></div>
             <div><div class="exgn">Bent-over row <span class="exgs">3 × 8–12</span></div>
             <div class="exgt">Hinge to about 45°, back flat, dumbbells hanging under the shoulders. Row both elbows past the ribs, squeeze between the shoulder blades, lower slow. If the torso bounces to move the weight, go lighter.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="34" cy="11" r="3.5"/><path d="M34 15 V31"/><path d="M34 31 L28 44 M34 31 L40 44"/><path d="M34 19 L36 28 L44 20"/><circle class="dot" cx="45.5" cy="18.5" r="2.4"/><path class="eq" d="M52 30 Q59 24 52 17"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="34" cy="11" r="3.5"/><path class="bd" pathLength="1" d="M34 15 V31"/><path class="bd" pathLength="1" d="M34 31 L28 44 M34 31 L40 44"/><path class="bd" pathLength="1" d="M34 19 L36 28 L44 20"/><circle class="dot" cx="45.5" cy="18.5" r="2.4"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M52 30 Q59 24 52 17"/></svg></div>
             <div><div class="exgn">Curl <span class="exgs">3 × 10–12</span></div>
             <div class="exgt">Elbows pinned to the ribs. Curl up without swinging, then lower on a slow three-count — the lowering is where the growth lives. The elbow drifting forward means the shoulder is stealing the work.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M6 44 H66"/><circle cx="15" cy="25" r="3.5"/><path d="M20 27 L54 35 L58 43"/><path d="M24 28 L24 40 H31"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M6 44 H66"/><circle class="bd" pathLength="1" cx="15" cy="25" r="3.5"/><path class="bd" pathLength="1" d="M20 27 L54 35 L58 43"/><path class="bd" pathLength="1" d="M24 28 L24 40 H31"/></svg></div>
             <div><div class="exgn">Plank <span class="exgs">3 × 30–45 sec</span></div>
             <div class="exgt">Forearms down, glutes squeezed, ribs pulled in, floor pushed away so the upper back rounds slightly. One line from head to heels. When the hips sag, the set is over — time only counts while form holds.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M8 43 H64"/><circle cx="16" cy="31" r="3.5"/><path d="M18 34 C26 41 42 41 52 32"/><path d="M20 34 L10 27"/><path d="M52 32 L62 26"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M8 43 H64"/><circle class="bd" pathLength="1" cx="16" cy="31" r="3.5"/><path class="bd" pathLength="1" d="M18 34 C26 41 42 41 52 32"/><path class="bd" pathLength="1" d="M20 34 L10 27"/><path class="bd" pathLength="1" d="M52 32 L62 26"/></svg></div>
             <div><div class="exgn">Hollow hold <span class="exgs">3 × 20–30 sec</span></div>
             <div class="exgt">On your back, lower spine pressed into the floor, arms and legs lifted long into a shallow banana. If the lower back peels off the floor, shorten the lever — bend the knees or bring the arms forward.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M6 44 H66"/><path d="M16 43 L36 18 L56 43"/><circle cx="17" cy="37" r="3.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M6 44 H66"/><path class="bd" pathLength="1" d="M16 43 L36 18 L56 43"/><circle class="bd" pathLength="1" cx="17" cy="37" r="3.5"/></svg></div>
             <div><div class="exgn">Sun salutation flow <span class="exgs">3–5 slow rounds</span></div>
             <div class="exgt">One breath per movement: reach up, fold, half-lift, step back, down dog, cobra, and back to standing. This is the day's mobility work — the slower it goes, the more it gives. Heels reach for the floor in down dog; they don't need to arrive.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M8 43 H64"/><circle cx="13" cy="27" r="3.5"/><path d="M17 30 L38 34 L52 35"/><path d="M19 31 L14 41"/><circle class="eq" cx="46" cy="39" r="4"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M8 43 H64"/><circle class="bd" pathLength="1" cx="13" cy="27" r="3.5"/><path class="bd" pathLength="1" d="M17 30 L38 34 L52 35"/><path class="bd" pathLength="1" d="M19 31 L14 41"/><circle class="eq" cx="46" cy="39" r="4"/></svg></div>
             <div><div class="exgn">Roller work <span class="exgs">~5 min</span></div>
             <div class="exgt">Slow passes over quads, calves, and lats. When you find a tender spot, pause on it and breathe for a few cycles rather than sawing back and forth. Discomfort is fine; wincing is too much.</div></div>
           </div>
@@ -2367,55 +2438,55 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <details class="exd">
           <summary><i class="ti ti-chevron-right"></i> Finisher: traps + forearms, 3 movements</summary>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="36" cy="9" r="3.5"/><path d="M36 13 V30"/><path d="M36 30 L30 44 M36 30 L42 44"/><path d="M36 15 L30 32 M36 15 L42 32"/><path class="eq" d="M27 33 H33 M39 33 H45"/><path class="eq" d="M18 22 V12 M15.5 14.5 L18 12 L20.5 14.5 M54 22 V12 M51.5 14.5 L54 12 L56.5 14.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="36" cy="9" r="3.5"/><path class="bd" pathLength="1" d="M36 13 V30"/><path class="bd" pathLength="1" d="M36 30 L30 44 M36 30 L42 44"/><path class="bd" pathLength="1" d="M36 15 L30 32 M36 15 L42 32"/><path class="eq gr" style="--gx:0.00px;--gy:-3.00px" d="M27 33 H33 M39 33 H45"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M18 22 V12 M15.5 14.5 L18 12 L20.5 14.5 M54 22 V12 M51.5 14.5 L54 12 L56.5 14.5"/></svg></div>
             <div><div class="exgn">DB shrug <span class="exgs">3 × 12–15, 2 RIR</span></div>
             <div class="exgt">Dumbbells at your sides. Lift the shoulders straight up toward the ears, hold 1 second, lower slow. No rolling. Start with the 20s; when 15 feel easy, go single-arm with the 30.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="34" cy="11" r="3.5"/><path d="M34 15 V31"/><path d="M34 31 L28 44 M34 31 L40 44"/><path d="M34 19 L36 28 L43 20"/><path class="eq" d="M43 14 V26 M40.5 14 H45.5 M40.5 26 H45.5"/><path class="eq" d="M54 30 Q61 24 54 17"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="34" cy="11" r="3.5"/><path class="bd" pathLength="1" d="M34 15 V31"/><path class="bd" pathLength="1" d="M34 31 L28 44 M34 31 L40 44"/><path class="bd" pathLength="1" d="M34 19 L36 28 L43 20"/><path class="eq gr" style="--gx:0.00px;--gy:-3.00px" d="M43 14 V26 M40.5 14 H45.5 M40.5 26 H45.5"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M54 30 Q61 24 54 17"/></svg></div>
             <div><div class="exgn">Hammer curl <span class="exgs">3 × 10–12, 2 RIR</span></div>
             <div class="exgt">Palms facing in, elbows pinned to the ribs. Curl without swinging, lower on a 3-count. This works the top of the forearm.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="36" cy="9" r="3.5"/><path d="M36 13 V30"/><path d="M36 30 L31 44 M36 30 L41 44"/><path d="M36 16 L30 33"/><path class="eq" d="M25 35 H33 M25 32.5 V37.5 M33 32.5 V37.5"/><path class="eq" d="M20 38 Q16 32 21 27 M18 28.5 L21 27 L21.5 30.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="36" cy="9" r="3.5"/><path class="bd" pathLength="1" d="M36 13 V30"/><path class="bd" pathLength="1" d="M36 30 L31 44 M36 30 L41 44"/><path class="bd" pathLength="1" d="M36 16 L30 33"/><path class="eq gr" style="--gx:0.27px;--gy:-2.99px" d="M25 35 H33 M25 32.5 V37.5 M33 32.5 V37.5"/><path class="eq ar" style="--ax:0.18px;--ay:-1.99px" d="M20 38 Q16 32 21 27 M18 28.5 L21 27 L21.5 30.5"/></svg></div>
             <div><div class="exgn">Behind-the-back wrist curl <span class="exgs">3 × 12–15, 2 RIR</span></div>
             <div class="exgt">Dumbbells behind the hips, palms facing back. Let them roll to the fingertips, close the hand, curl the wrist up. Only the wrists move.</div></div>
           </div>
         </details>
       </div>
-      <div class="card">
+      <div class="card wkc wk-lower">
         <div class="ch"><div class="ci" style="background:var(--fire-bg)"><i class="ti ti-run" style="color:var(--fire-dk)"></i></div><div><div class="ct">Wed — Lower</div><div class="cs">Quads, hamstrings, glutes, calves</div></div><span class="tag tag-fire" style="margin-left:auto">Weights</span></div>
         <div class="cb">Goblet squats with the 30, Bulgarian split squats, single-leg RDLs, walking lunges, glute bridges, calves. 12 to 20 reps, slow lowering, pause at the bottom. Single-leg work carries this day.</div>
         <div class="cb" style="margin-top:6px"><strong>Finisher, ~5 min:</strong> neck flexion and extension on the bench, 48 hours after Monday. The upper body stays out of today.</div>
         <details class="exd">
           <summary><i class="ti ti-chevron-right"></i> Exercise guide — 6 movements</summary>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M22 43 H52"/><circle cx="34" cy="10" r="3.5"/><path d="M34 14 L32 26"/><path d="M32 26 L44 28 L44 43"/><path d="M34 17 L40 20"/><circle class="dot" cx="41.5" cy="21" r="2.6"/><path class="eq" d="M56 18 V30 M53.5 20.5 L56 18 L58.5 20.5 M53.5 27.5 L56 30 L58.5 27.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M22 43 H52"/><circle class="bd" pathLength="1" cx="34" cy="10" r="3.5"/><path class="bd" pathLength="1" d="M34 14 L32 26"/><path class="bd" pathLength="1" d="M32 26 L44 28 L44 43"/><path class="bd" pathLength="1" d="M34 17 L40 20"/><circle class="dot" cx="41.5" cy="21" r="2.6"/><path class="eq ar" style="--ax:0.00px;--ay:2.00px" d="M56 18 V30 M53.5 20.5 L56 18 L58.5 20.5 M53.5 27.5 L56 30 L58.5 27.5"/></svg></div>
             <div><div class="exgn">Goblet squat — the 30 <span class="exgs">3–4 × 12–15</span></div>
             <div class="exgt">Dumbbell held at the chest like a cup, elbows tucked. Sit down between the heels, chest tall, pause a full beat at the bottom, then drive up. The slow lowering is the exercise — the weight is just the excuse.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M6 43 H50"/><path d="M52 36 H64 M52 36 V43 M64 36 V43"/><circle cx="28" cy="9" r="3.5"/><path d="M28 13 V26"/><path d="M28 26 L20 32 L20 43"/><path d="M28 26 L44 32 L52 35"/><path d="M28 17 L24 26"/><circle class="dot" cx="23.5" cy="27.5" r="2.2"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M6 43 H50"/><path class="bd" pathLength="1" d="M52 36 H64 M52 36 V43 M64 36 V43"/><circle class="bd" pathLength="1" cx="28" cy="9" r="3.5"/><path class="bd" pathLength="1" d="M28 13 V26"/><path class="bd" pathLength="1" d="M28 26 L20 32 L20 43"/><path class="bd" pathLength="1" d="M28 26 L44 32 L52 35"/><path class="bd" pathLength="1" d="M28 17 L24 26"/><circle class="dot" cx="23.5" cy="27.5" r="2.2"/></svg></div>
             <div><div class="exgn">Bulgarian split squat <span class="exgs">3 × 8–12 each</span></div>
             <div class="exgt">Rear foot up on a chair or couch, front shin vertical. Drop the back knee straight down rather than lunging forward; the front heel stays planted. Bodyweight first — this one humbles people.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M8 43 H64"/><circle cx="14" cy="19" r="3.5"/><path d="M36 26 L18 21"/><path d="M36 26 V43"/><path d="M36 26 L56 20"/><path d="M26 23 V33"/><path class="eq" d="M21 33 H31 M21 30.5 V35.5 M31 30.5 V35.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M8 43 H64"/><circle class="bd" pathLength="1" cx="14" cy="19" r="3.5"/><path class="bd" pathLength="1" d="M36 26 L18 21"/><path class="bd" pathLength="1" d="M36 26 V43"/><path class="bd" pathLength="1" d="M36 26 L56 20"/><path class="bd" pathLength="1" d="M26 23 V33"/><path class="eq" d="M21 33 H31 M21 30.5 V35.5 M31 30.5 V35.5"/></svg></div>
             <div><div class="exgn">Single-leg RDL <span class="exgs">3 × 8–10 each</span></div>
             <div class="exgt">Hinge at the hip while the free leg reaches long behind — a drinking bird, back flat the whole way. Go only as deep as the hamstring allows without the spine rounding, then stand tall by squeezing the glute.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M6 43 H66"/><circle cx="34" cy="8" r="3.5"/><path d="M34 12 V26"/><path d="M34 26 L24 31 L24 43"/><path d="M34 26 L46 34 L52 43"/><path d="M34 15 L29 25 M34 15 L40 25"/><circle class="dot" cx="28.5" cy="26.5" r="2.2"/><circle class="dot" cx="41" cy="26.5" r="2.2"/><path class="eq" d="M56 14 H64 M61 11 L64 14 L61 17"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M6 43 H66"/><circle class="bd" pathLength="1" cx="34" cy="8" r="3.5"/><path class="bd" pathLength="1" d="M34 12 V26"/><path class="bd" pathLength="1" d="M34 26 L24 31 L24 43"/><path class="bd" pathLength="1" d="M34 26 L46 34 L52 43"/><path class="bd" pathLength="1" d="M34 15 L29 25 M34 15 L40 25"/><circle class="dot" cx="28.5" cy="26.5" r="2.2"/><circle class="dot" cx="41" cy="26.5" r="2.2"/><path class="eq ar" style="--ax:2.00px;--ay:0.00px" d="M56 14 H64 M61 11 L64 14 L61 17"/></svg></div>
             <div><div class="exgn">Walking lunge <span class="exgs">3 × 10–12 each</span></div>
             <div class="exgt">Long step, both knees bending to about 90°, torso proud. Push through the front heel to travel forward into the next step. Add the dumbbells at your sides once bodyweight stops asking questions.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M8 43 H64"/><circle cx="13" cy="39" r="3.5"/><path d="M18 41 L34 29 L42 29 L44 43"/><path class="eq" d="M34 23 V15 M31.5 17.5 L34 15 L36.5 17.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M8 43 H64"/><circle class="bd" pathLength="1" cx="13" cy="39" r="3.5"/><path class="bd" pathLength="1" d="M18 41 L34 29 L42 29 L44 43"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M34 23 V15 M31.5 17.5 L34 15 L36.5 17.5"/></svg></div>
             <div><div class="exgn">Glute bridge <span class="exgs">3 × 15–20</span></div>
             <div class="exgt">Heels close to the hips. Drive up until knees, hips, and shoulders make one line, and hold the squeeze a full second at the top. Ribs stay down — height from the lower back doesn't count.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M40 38 H64 M40 38 V44"/><circle cx="46" cy="7" r="3.5"/><path d="M46 11 V22"/><path d="M46 22 V36"/><path d="M46 37 L41 33"/><path class="eq" d="M34 34 V26 M31.5 28.5 L34 26 L36.5 28.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M40 38 H64 M40 38 V44"/><circle class="bd" pathLength="1" cx="46" cy="7" r="3.5"/><path class="bd" pathLength="1" d="M46 11 V22"/><path class="bd" pathLength="1" d="M46 22 V36"/><path class="bd" pathLength="1" d="M46 37 L41 33"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M34 34 V26 M31.5 28.5 L34 26 L36.5 28.5"/></svg></div>
             <div><div class="exgn">Single-leg calf raise <span class="exgs">3 × 12–15 each</span></div>
             <div class="exgt">Ball of the foot on a step edge, heel dropping to a full stretch at the bottom, full pause at the top. Slow beats bouncy — the tendon loves the stretch more than the spring.</div></div>
           </div>
@@ -2423,18 +2494,18 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <details class="exd">
           <summary><i class="ti ti-chevron-right"></i> Finisher: neck, 2 movements</summary>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M10 30 H46 M14 30 V43 M42 30 V43"/><circle cx="8" cy="26" r="3.5"/><path d="M12 28 H42"/><path d="M42 28 L50 20 L56 42"/><path class="eq" d="M2 18 Q5 13 11 16 M8.5 13 L11 16 L7.5 18"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M10 30 H46 M14 30 V43 M42 30 V43"/><circle class="bd" pathLength="1" cx="8" cy="26" r="3.5"/><path class="bd" pathLength="1" d="M12 28 H42"/><path class="bd" pathLength="1" d="M42 28 L50 20 L56 42"/><path class="eq ar" style="--ax:1.95px;--ay:-0.43px" d="M2 18 Q5 13 11 16 M8.5 13 L11 16 L7.5 18"/></svg></div>
             <div><div class="exgn">Neck flexion <span class="exgs">2 × 15–20, 2–3 RIR</span></div>
             <div class="exgt">On your back on the bench, head off the end. Lower the head to a comfortable stretch, then tuck the chin toward the chest. Head weight only for 2 weeks, then a towel-wrapped 5 lb dumbbell held on the forehead.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M14 30 H50 M18 30 V43 M46 30 V43"/><circle cx="9" cy="31" r="3.5"/><path d="M14 28 H52 L60 42"/><path d="M22 29 L20 38"/><path class="eq" d="M3 24 Q6 18 12 21 M9.5 18 L12 21 L8.5 23"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M14 30 H50 M18 30 V43 M46 30 V43"/><circle class="bd" pathLength="1" cx="9" cy="31" r="3.5"/><path class="bd" pathLength="1" d="M14 28 H52 L60 42"/><path class="bd" pathLength="1" d="M22 29 L20 38"/><path class="eq ar" style="--ax:1.90px;--ay:-0.63px" d="M3 24 Q6 18 12 21 M9.5 18 L12 21 L8.5 23"/></svg></div>
             <div><div class="exgn">Neck extension <span class="exgs">2 × 15–20, 2–3 RIR</span></div>
             <div class="exgt">Face down on the bench, chest supported, head off the end. Lower the chin, then look up to lift the head, pause, lower slow. Head weight only for 2 weeks, then a 5 lb dumbbell held against the back of the head.</div></div>
           </div>
         </details>
       </div>
-      <div class="card">
+      <div class="card wkc wk-full">
         <div class="ch"><div class="ci" style="background:var(--fire-bg)"><i class="ti ti-stack-2" style="color:var(--fire-dk)"></i></div><div><div class="ct">Thu — Full body + bag</div><div class="cs">Compounds, then conditioning</div></div><span class="tag tag-fire" style="margin-left:auto">Weights</span></div>
         <div class="cb">Thrusters, clean-to-press, renegade rows, push-ups, then the punching bag in rounds. The short sweaty one. Cardio and stress release both.</div>
         <div class="cb" style="margin-top:6px"><strong>Push-ups, added Nov 21:</strong> chest&#8217;s second touch of the week. 2 sets, stop 2 reps before failure, so Monday&#8217;s max set stays fresh.</div>
@@ -2442,27 +2513,27 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <details class="exd">
           <summary><i class="ti ti-chevron-right"></i> Exercise guide — 5 movements</summary>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M22 43 H52"/><circle cx="32" cy="12" r="3.5"/><path d="M32 16 L30 27"/><path d="M30 27 L42 29 L42 43"/><path d="M32 18 L36 15"/><circle class="dot" cx="37.5" cy="14" r="2.4"/><path class="eq" d="M56 26 V10 M52.5 13.5 L56 10 L59.5 13.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M22 43 H52"/><circle class="bd" pathLength="1" cx="32" cy="12" r="3.5"/><path class="bd" pathLength="1" d="M32 16 L30 27"/><path class="bd" pathLength="1" d="M30 27 L42 29 L42 43"/><path class="bd" pathLength="1" d="M32 18 L36 15"/><circle class="dot" cx="37.5" cy="14" r="2.4"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M56 26 V10 M52.5 13.5 L56 10 L59.5 13.5"/></svg></div>
             <div><div class="exgn">Thruster <span class="exgs">3 × 10</span></div>
             <div class="exgt">Dumbbells resting at the shoulders. Squat deep, then drive up hard enough that the legs throw the weight overhead in one continuous motion — no pause at the top of the squat. Exhale as the arms lock out.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="34" cy="10" r="3.5"/><path d="M34 14 V30"/><path d="M34 30 L28 44 M34 30 L40 44"/><path d="M34 17 L40 27"/><path class="eq" d="M36 28 H46 M36 25.5 V30.5 M46 25.5 V30.5"/><path class="eq" d="M50 24 Q58 14 46 6 M50 8 L46 6 L50 3.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="34" cy="10" r="3.5"/><path class="bd" pathLength="1" d="M34 14 V30"/><path class="bd" pathLength="1" d="M34 30 L28 44 M34 30 L40 44"/><path class="bd" pathLength="1" d="M34 17 L40 27"/><path class="eq gr" style="--gx:-0.65px;--gy:-2.93px" d="M36 28 H46 M36 25.5 V30.5 M46 25.5 V30.5"/><path class="eq ar" style="--ax:-0.43px;--ay:-1.95px" d="M50 24 Q58 14 46 6 M50 8 L46 6 L50 3.5"/></svg></div>
             <div><div class="exgn">Clean to press <span class="exgs">3–4 × 6–8</span></div>
             <div class="exgt">Dumbbells from the floor: the hips snap them up to the shoulders, brief catch, then press overhead. The power comes from the hip drive, not the arms — if the biceps are pulling, it's a curl, not a clean.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M6 44 H66"/><circle cx="15" cy="24" r="3.5"/><path d="M20 26 L54 33 L58 43"/><path d="M24 27 L24 40"/><path class="eq" d="M20 41 H28"/><path d="M30 28 L36 20"/><circle class="dot" cx="37.5" cy="19" r="2.2"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M6 44 H66"/><circle class="bd" pathLength="1" cx="15" cy="24" r="3.5"/><path class="bd" pathLength="1" d="M20 26 L54 33 L58 43"/><path class="bd" pathLength="1" d="M24 27 L24 40"/><path class="eq" d="M20 41 H28"/><path class="bd" pathLength="1" d="M30 28 L36 20"/><circle class="dot" cx="37.5" cy="19" r="2.2"/></svg></div>
             <div><div class="exgn">Renegade row <span class="exgs">3–4 × 8 each</span></div>
             <div class="exgt">Plank with hands on the dumbbells, feet wide for a stable base. Row one dumbbell to the ribs while the hips stay level as a tabletop — the fight against rotation is the exercise. Slow and quiet beats fast and rocking.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path d="M6 44 H66"/><circle cx="15" cy="24" r="3.5"/><path d="M20 27 L54 35 L58 43"/><path d="M24 28 L24 43"/><path class="eq" d="M12 32 V42 M9.5 34.5 L12 32 L14.5 34.5 M9.5 39.5 L12 42 L14.5 39.5"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="bd" pathLength="1" d="M6 44 H66"/><circle class="bd" pathLength="1" cx="15" cy="24" r="3.5"/><path class="bd" pathLength="1" d="M20 27 L54 35 L58 43"/><path class="bd" pathLength="1" d="M24 28 L24 43"/><path class="eq ar" style="--ax:0.00px;--ay:2.00px" d="M12 32 V42 M9.5 34.5 L12 32 L14.5 34.5 M9.5 39.5 L12 42 L14.5 39.5"/></svg></div>
             <div><div class="exgn">Push-ups <span class="exgs">2 × 2 short of failure</span></div>
             <div class="exgt">Same form as Monday: hands under the shoulders, one line from head to heels, chest to the floor. Stop each set when 2 clean reps are still in the tank. If they get easy, slow the lowering to 3 seconds or elevate the feet on the bench.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><path class="eq" d="M52 4 V10"/><path class="eq" d="M46 12 Q46 10 48 10 H56 Q58 10 58 12 V30 Q58 32 56 32 H48 Q46 32 46 30 Z"/><circle cx="20" cy="14" r="3.5"/><path d="M20 18 V32"/><path d="M20 32 L14 44 M20 32 L27 44"/><path d="M20 20 L44 18"/><path d="M20 21 L26 15"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><path class="eq" d="M52 4 V10"/><path class="eq" d="M46 12 Q46 10 48 10 H56 Q58 10 58 12 V30 Q58 32 56 32 H48 Q46 32 46 30 Z"/><circle class="bd" pathLength="1" cx="20" cy="14" r="3.5"/><path class="bd" pathLength="1" d="M20 18 V32"/><path class="bd" pathLength="1" d="M20 32 L14 44 M20 32 L27 44"/><path class="bd" pathLength="1" d="M20 20 L44 18"/><path class="bd" pathLength="1" d="M20 21 L26 15"/></svg></div>
             <div><div class="exgn">Punching bag — rounds <span class="exgs">3–5 × 2–3 min</span></div>
             <div class="exgt">Work in rounds with a minute of rest between. Light on the feet, exhale sharply on every strike, and keep the guard up even when tired — especially when tired. Cardio and stress release in the same twenty minutes.</div></div>
           </div>
@@ -2470,29 +2541,29 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <details class="exd">
           <summary><i class="ti ti-chevron-right"></i> Finisher: forearms + grip, 2 movements</summary>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="34" cy="11" r="3.5"/><path d="M34 15 V31"/><path d="M34 31 L28 44 M34 31 L40 44"/><path d="M34 19 L36 28 L43 20"/><path class="eq" d="M39 18 H49 M39 15.5 V20.5 M49 15.5 V20.5"/><path class="eq" d="M55 31 Q62 25 55 18"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="34" cy="11" r="3.5"/><path class="bd" pathLength="1" d="M34 15 V31"/><path class="bd" pathLength="1" d="M34 31 L28 44 M34 31 L40 44"/><path class="bd" pathLength="1" d="M34 19 L36 28 L43 20"/><path class="eq gr" style="--gx:0.00px;--gy:-3.00px" d="M39 18 H49 M39 15.5 V20.5 M49 15.5 V20.5"/><path class="eq ar" style="--ax:0.00px;--ay:-2.00px" d="M55 31 Q62 25 55 18"/></svg></div>
             <div><div class="exgn">Reverse curl <span class="exgs">3 × 10–12, 2 RIR</span></div>
             <div class="exgt">Palms facing down, wrists locked flat. Curl smoothly, lower on a 3-count. Expect to use a lighter pair than your regular curl.</div></div>
           </div>
           <div class="exgi">
-            <div class="exfig"><svg viewBox="0 0 72 48"><circle cx="30" cy="9" r="3.5"/><path d="M30 13 V30"/><path d="M30 30 L25 44 M30 30 L35 44"/><path d="M30 16 L24 32 M30 16 L36 32"/><path class="eq" d="M24 30 V36 M36 30 V36 M21.5 30 H26.5 M21.5 36 H26.5 M33.5 30 H38.5 M33.5 36 H38.5"/><circle class="eq" cx="54" cy="22" r="7"/><path class="eq" d="M54 22 V17.5 M54 22 L57 24 M54 12 V14"/></svg></div>
+            <div class="exfig"><svg viewBox="0 0 72 48"><circle class="bd" pathLength="1" cx="30" cy="9" r="3.5"/><path class="bd" pathLength="1" d="M30 13 V30"/><path class="bd" pathLength="1" d="M30 30 L25 44 M30 30 L35 44"/><path class="bd" pathLength="1" d="M30 16 L24 32 M30 16 L36 32"/><path class="eq" d="M24 30 V36 M36 30 V36 M21.5 30 H26.5 M21.5 36 H26.5 M33.5 30 H38.5 M33.5 36 H38.5"/><circle class="eq" cx="54" cy="22" r="7"/><path class="eq" d="M54 22 V17.5 M54 22 L57 24 M54 12 V14"/></svg></div>
             <div><div class="exgn">Static hold <span class="exgs">3 × 30–45 sec</span></div>
             <div class="exgt">Heaviest dumbbells at your sides, shoulders back, crush the handles. Do the 20s as a pair, or the 30 one hand at a time. Add time before you add weight.</div></div>
           </div>
         </details>
       </div>
-      <div class="card">
+      <div class="card wkc wk-out">
         <div class="ch"><div class="ci" style="background:var(--bg3)"><i class="ti ti-bike" style="color:var(--ink3)"></i></div><div><div class="ct">Fri — Outdoors</div><div class="cs">Nothing structured</div></div><span class="tag tag-n" style="margin-left:auto">Play</span></div>
         <div class="cb">Longboard, bike, tennis, or a walk. Roller and stretch if the legs need it.</div>
       </div>
-      <div class="card">
+      <div class="card wkc wk-long">
         <div class="ch"><div class="ci" style="background:var(--ground-bg)"><i class="ti ti-mountain" style="color:var(--ground-dk)"></i></div><div><div class="ct">Sat — Long session</div><div class="cs">Soccer in season, walk, hike or swim off season</div></div><span class="tag tag-ground" style="margin-left:auto">Cardio</span></div>
         <div class="cb"><strong>November to spring:</strong> a long walk, a hike, a short run, a bike ride, or laps at the pool, 45 to 90 minutes at a pace you could talk through. Swimming is the one to work toward. The fields are cold, wet and slippery, so soccer waits.</div>
         <div class="cb" style="margin-top:6px"><strong>When the fields dry out (usually mid to late spring):</strong> full match with friends. Already handled, no need to stack conditioning on top.</div>
         <div class="cb" style="margin-top:6px"><strong>Mobility, ~10 min, after:</strong> hip flexor lunge stretch and hamstring stretch (45 sec a side), open-book thoracic rotations (8 a side), a 60-second deep squat hold, calf stretch on a step.</div>
         <div class="cb" style="margin-top:6px"><strong>Steam, optional:</strong> the garage enclosure, 10 to 15 minutes. A big glass of water before and after, no alcohol beforehand, and out right away if you feel dizzy. Saturday only; Sunday is the fast day.</div>
       </div>
-      <div class="card">
+      <div class="card wkc wk-reset">
         <div class="ch"><div class="ci" style="background:var(--bg3)"><i class="ti ti-mountain" style="color:var(--ink3)"></i></div><div><div class="ct">Sun — Outdoors + reset</div><div class="cs">Hike or an easy day</div></div><span class="tag tag-n" style="margin-left:auto">Play</span></div>
         <div class="cb">A hike or an easy day outside. The weekly 24-hour fast lands here. Water, salt, electrolytes maintained.</div>
         <div class="cb" style="margin-top:6px"><strong>Mobility, ~10 min:</strong> the same short sequence as Saturday. No steam while fasting; heat plus no food or fluids is the wrong mix.</div>
@@ -3109,6 +3180,8 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 
       <div class="ew">Check-ins</div>
       <div class="card" id="wt-due"></div>
+      <div class="ew">Week in review</div>
+      <div id="wr-w"></div>
 
       <div class="ew">Monthly benchmarks</div>
       <div class="card">
@@ -3443,6 +3516,8 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div class="card" id="sl-body"></div>
       <div class="ew">How to pray</div>
       <div class="card" id="rk-card"></div>
+      <div class="ew">Short sūrahs to learn</div>
+      <div class="card" id="su-card"></div>
       <div class="ew">Build the habit</div>
       <div class="card" id="sl-habit"></div>
       <div class="ew">Tie each prayer to your day</div>
@@ -4150,7 +4225,7 @@ function wtDue(data){var el=document.getElementById('wt-due');if(!el)return;
     +row+'Waist, photos + benchmarks</strong><div class="cs">First Sunday of the month, same morning as the weigh-in. Body photos (front, side, back; same light, kept in your Photos app), then the 7 benchmarks below. About 20 minutes. '+tSub+'</div></span>'+pill(tTxt,tDue)+'</div>'
     +'<div class="cb" style="margin-top:8px">Tape at the navel, relaxed, at the end of a normal exhale, snug but not pressing. Take it twice and log the average.</div>';
 }
-function wtRender(){try{wtStartDraw();}catch(e){}if(typeof nuRender==='function')nuRender();if(typeof bnRender==='function')setTimeout(bnRender,0);
+function wtRender(){try{wtStartDraw();}catch(e){}try{wrRender();}catch(e){console.warn('wr',e);}if(typeof nuRender==='function')nuRender();if(typeof bnRender==='function')setTimeout(bnRender,0);
   var data=wtData(), st=document.getElementById('wt-stats'); if(!st)return;
   try{wtDue(data);}catch(e){}
   var di=document.getElementById('wt-date'); if(di&&!di.value)di.value=ymd(new Date());
@@ -4551,7 +4626,7 @@ tvRender();
 window.addEventListener('DOMContentLoaded',function(){
 /* ---------- Cloud sync (Supabase, owner-only table) ---------- */
 var SB_URL='https://nvacylouzxbahpnwqcrc.supabase.co', SB_KEY='sb_publishable_lXCUQY2DzL0UhY8Pm-n3YQ_-WO6KS0E';
-var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
+var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
 var SB=null, SB_USER=null, acQ={}, acT=null, acLast=lsGet('tareeq-sync-last',null);
 try{ if(window.supabase&&window.supabase.createClient) SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}}); }catch(e){SB=null;}
 function acStamps(){return lsGet('tareeq-sync-stamps',{});}
@@ -4783,6 +4858,7 @@ function tqWeek(){
 /* Train: session mode */
 var tqDow=null;
 function tqWeekDate(dow){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate()+(((dow+6)%7)-((n.getDay()+6)%7)));}
+var TQ_WK={1:'push',2:'pull',3:'lower',4:'full',5:'out',6:'long',0:'reset'};
 function tqSesDay(d){tqDow=d;tqSes();}
 function tqSes(){
   var el=document.getElementById('tq-ses');if(!el)return;
@@ -4790,13 +4866,13 @@ function tqSes(){
   var d=tqDow,date=tqWeekDate(d),day=ymd(date),E=tqGet(day),fut=day>tqToday(),s=TQ_SES[d];
   var when=d===real?'Today':date.toLocaleDateString([], {weekday:'short',month:'short',day:'numeric'});
   var h='<div class="ew">Session</div><div class="tq-days" role="group" aria-label="Day of the week">'+[1,2,3,4,5,6,0].map(function(x){
-    return '<button class="'+(x===d?'on ':'')+(x===real?'tq-today':'')+'" onclick="tqSesDay('+x+')" aria-pressed="'+(x===d)+'"><b>'+TQ_DN[x].toUpperCase()+'</b>'+(TQ_SES[x]?TQ_SES[x].c:TQ_OFF[x][1])+'</button>';}).join('')+'</div>';
+    return '<button class="wk-'+TQ_WK[x]+' '+(x===d?'on ':'')+(x===real?'tq-today':'')+'" onclick="tqSesDay('+x+')" aria-pressed="'+(x===d)+'"><b>'+TQ_DN[x].toUpperCase()+'</b>'+(TQ_SES[x]?TQ_SES[x].c:TQ_OFF[x][1])+'</button>';}).join('')+'</div>';
   if(s){var si=tqSetInfo(d,E),fin=si.got>=si.req;
     var rows=function(list,off){return list.map(function(e,j){var i=j+off,b='',c=0;
       for(var k=0;k<e[2]+e[3];k++){var on=!!E.s[i+':'+k];if(on&&k<e[2])c++;
         b+='<button class="tq-set'+(k>=e[2]?' opt':'')+(on?' on':'')+'"'+(fut?' disabled':'')+' onclick="tqSet('+i+','+k+',this)" aria-pressed="'+on+'" aria-label="'+e[0]+', set '+(k+1)+(k>=e[2]?', optional':'')+'">'+(k+1)+'</button>';}
       return '<div class="tq-exr'+(c>=e[2]?' full':'')+'" data-req="'+e[2]+'"><div class="tq-exn">'+e[0]+'<span>'+e[1]+'</span></div><div class="tq-sets">'+b+'</div></div>';}).join('');};
-    h+='<div class="card tq-ses'+(fin?' isdone':'')+'" id="tq-sescard"><div class="tq-h2">'+TQ_DN[d]+' · '+s.n+'</div><div class="cs">'+s.s+' · '+when+'</div>'+
+    h+='<div class="card tq-ses wk-'+TQ_WK[d]+(fin?' isdone':'')+'" id="tq-sescard"><div class="tq-h2">'+TQ_DN[d]+' · '+s.n+'</div><div class="cs">'+s.s+' · '+when+'</div>'+
       '<div class="tq-bar"><i id="tq-sesbar" style="width:'+(si.got/si.req*100)+'%"></i></div><div class="tq-count" id="tq-sescount">'+si.got+' of '+si.req+' sets</div>'+
       rows(s.ex,0)+'<div class="tq-fin">'+s.f+'</div>'+rows(s.fx,s.ex.length)+
       '<div class="tq-sesdone"><b>Session done.</b>'+si.req+' sets logged for '+TQ_DF[d]+'.</div>'+
@@ -6682,6 +6758,7 @@ function lnSaveP(kind,i){var d=lnData(),F=kind==='p'?LN_F:LN_KF,o=kind==='p'?(d.
   lnSave(d);lnClose();lnAll();}
 function lnClear(kind,i){var d=lnData();if(kind==='p')delete d.p[i];else d.kin.splice(i,1);lnSave(d);lnClose();lnAll();}
 function lnAll(){[lnFan,lnProg,lnGens,lnDna,lnKin,lnQs].forEach(function(f){try{f();}catch(e){console.warn('lineage',e);}});}
+(function(){var _g2=go;go=function(id,btn){_g2(id,btn);if(id==='p-protocol')try{wrRender();}catch(e){}};window.addEventListener('load',function(){setTimeout(function(){try{wrRender();}catch(e){}},600);});})();
 (function(){var _go=go;go=function(id,btn){_go(id,btn);if(id==='p-lineage')lnAll();};
   if(typeof bbOpen==='function'){var _bo=bbOpen;bbOpen=function(s){_bo(s);if(s==='more'){var g=document.getElementById('sheet-g');if(g&&!g.querySelector('[data-ln]'))g.insertAdjacentHTML('beforeend','<button data-ln="1" onclick="bbGoPanel(\'p-lineage\')"><i class="ti ti-leaf"></i>Lineage</button>');}};}
   if(typeof SR_P!=='undefined')SR_P.splice(3,0,['p-lineage','Lineage','leaf','protocol','lineage ancestry ancestors family tree genealogy grandparents great-grandparents heritage roots origin tribe family name dna records relatives']);
@@ -6827,6 +6904,71 @@ function rkCard(){var el=document.getElementById('rk-card');if(!el)return;
    '<div class="rk-tip"><b>Your Qurʼān may read slightly differently.</b> The Arabic here follows the common printed text. Morocco’s muṣḥaf follows the Warsh reading, and most differences between the two don’t change the meaning.<span class="rk-cite">Source: Wikipedia (Warsh)</span></div>'+
    '<div class="rk-tip"><b>Start small.</b> If the Fātiha plus Al-Ikhlāṣ and Al-Kawthar is all you know right now, that covers every prayer.</div>';
   el.innerHTML=h;}
+var SU_DATA=[{"id":1,"n":"Al-Fatihah","ar":"الفاتحة","ab":"The opening of every rakʿah: praise, then a request for guidance.","v":[["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","Bismi Allahi alrrahmani alrraheemi"],["ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ","Alhamdu lillahi rabbi alʿalameena"],["ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ","Alrrahmani alrraheemi"],["مَٰلِكِ يَوۡمِ ٱلدِّينِ","Maliki yawmi alddeeni"],["إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ","Iyyaka naʿbudu waiyyaka nastaʿeenu"],["ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ","Ihdina alssirata almustaqeema"],["صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ","Sirata allatheena anʿamta ʿalayhim ghayri almaghdoobi ʿalayhim wala alddalleena"]]},{"id":112,"n":"Al-Ikhlas","ar":"الإخلاص","ab":"God is One, depends on no one, and nothing is like Him.","v":[["قُلۡ هُوَ ٱللَّهُ أَحَدٌ","Qul huwa Allahu ahadun"],["ٱللَّهُ ٱلصَّمَدُ","Allahu alssamadu"],["لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ","Lam yalid walam yooladu"],["وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ","Walam yakun lahu kufuwan ahadun"]]},{"id":113,"n":"Al-Falaq","ar":"الفلق","ab":"Seeking refuge in God from harm, darkness, magic and envy.","v":[["قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ","Qul aʿoothu birabbi alfalaqi"],["مِن شَرِّ مَا خَلَقَ","Min sharri ma khalaqa"],["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ","Wamin sharri ghasiqin itha waqaba"],["وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ","Wamin sharri alnnaffathati fee alʿuqadi"],["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","Wamin sharri hasidin itha hasada"]]},{"id":114,"n":"An-Nas","ar":"الناس","ab":"Seeking refuge in the Lord of people from the whisperer within.","v":[["قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ","Qul aʿoothu birabbi alnnasi"],["مَلِكِ ٱلنَّاسِ","Maliki alnnasi"],["إِلَٰهِ ٱلنَّاسِ","Ilahi alnnasi"],["مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ","Min sharri alwaswasi alkhannasi"],["ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ","Allathee yuwaswisu fee sudoori alnnasi"],["مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ","Mina aljinnati wa alnnasm"]]},{"id":108,"n":"Al-Kawthar","ar":"الكوثر","ab":"An abundance has been given; pray and give in return.","v":[["إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ","Inna aʿtaynaka alkawthara"],["فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ","Fasalli lirabbika wainhar"],["إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ","Inna shaniaka huwa alabtaru"]]},{"id":103,"n":"Al-'Asr","ar":"العصر","ab":"People are in loss, except those with faith, good deeds, truth and patience.","v":[["وَٱلۡعَصۡرِ","Waalʿasri"],["إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ","Inna alinsana lafee khusrin"],["إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ","Illa allatheena amanoo waʿamiloo alssalihati watawasaw bialhaqqi watawasaw bialssabri"]]},{"id":110,"n":"An-Nasr","ar":"النصر","ab":"When help and victory come, praise God and ask His forgiveness.","v":[["إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ","Itha jaa nasru Allahi waalfathu"],["وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجٗا","Waraayta alnnasa yadkhuloona fee deeni Allahi afwajan"],["فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا","Fasabbih bihamdi rabbika waistaghfirhu innahu kana tawwaban"]]},{"id":109,"n":"Al-Kafirun","ar":"الكافرون","ab":"A clear line: you have your way, and I have mine.","v":[["قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ","Qul ya ayyuha alkafiroona"],["لَآ أَعۡبُدُ مَا تَعۡبُدُونَ","La aʿbudu ma taʿbudoona"],["وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","Wala antum ʿabidoona ma aʿbudu"],["وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ","Wala ana ʿabidun ma ʿabadtum"],["وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ","Wala antum ʿabidoona ma aʿbudu"],["لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ","Lakum deenukum waliya deeni"]]},{"id":106,"n":"Quraysh","ar":"قريش","ab":"Thank the Lord who fed them in hunger and kept them safe from fear.","v":[["لِإِيلَٰفِ قُرَيۡشٍ","Lieelafi qurayshin"],["إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ","Eelafihim rihlata alshshitai waalssayfi"],["فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ","Falyaʿbudoo rabba hatha albayti"],["ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ","Allathee atʿamahum min jooʿin waamanahum min khawfin"]]},{"id":107,"n":"Al-Ma'un","ar":"الماعون","ab":"Faith shows in sincere prayer and in small kindnesses to others.","v":[["أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ","Araayta allathee yukaththibu bialddeeni"],["فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ","Fathalika allathee yaduʿʿu alyateema"],["وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ","Wala yahuddu ʿala taʿami almiskeeni"],["فَوَيۡلٞ لِّلۡمُصَلِّينَ","Fawaylun lilmusalleena"],["ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ","Allatheena hum ʿan salatihim sahoona"],["ٱلَّذِينَ هُمۡ يُرَآءُونَ","Allatheena hum yuraoona"],["وَيَمۡنَعُونَ ٱلۡمَاعُونَ","Wayamnaʿoona almaʿoona"]]},{"id":105,"n":"Al-Fil","ar":"الفيل","ab":"The army of the elephant that marched on Mecca and was turned back.","v":[["أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ","Alam tara kayfa faʿala rabbuka biashabi alfeeli"],["أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٖ","Alam yajʿal kaydahum fee tadleelin"],["وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ","Waarsala ʿalayhim tayran ababeela"],["تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ","Tarmeehim bihijaratin min sijjeelin"],["فَجَعَلَهُمۡ كَعَصۡفٖ مَّأۡكُولِۭ","Fajaʿalahum kaʿasfin makoolin"]]},{"id":111,"n":"Al-Masad","ar":"المسد","ab":"Wealth and status did not save Abū Lahab.","v":[["تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ","Tabbat yada abee lahabin watabba"],["مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ","Ma aghna ʿanhu maluhu wama kasaba"],["سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ","Sayasla naran thata lahabin"],["وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ","Waimraatuhu hammalata alhatabi"],["فِي جِيدِهَا حَبۡلٞ مِّن مَّسَدِۭ","Fee jeediha hablun min masadin"]]},{"id":104,"n":"Al-Humazah","ar":"الهمزة","ab":"A warning to the slanderer who counts and hoards wealth.","v":[["وَيۡلٞ لِّكُلِّ هُمَزَةٖ لُّمَزَةٍ","Waylun likulli humazatin lumazatin"],["ٱلَّذِي جَمَعَ مَالٗا وَعَدَّدَهُۥ","Allathee jamaʿa malan waʿaddadahu"],["يَحۡسَبُ أَنَّ مَالَهُۥٓ أَخۡلَدَهُۥ","Yahsabu anna malahu akhladahu"],["كَلَّاۖ لَيُنۢبَذَنَّ فِي ٱلۡحُطَمَةِ","Kalla layunbathanna fee alhutamati"],["وَمَآ أَدۡرَىٰكَ مَا ٱلۡحُطَمَةُ","Wama adraka ma alhutamatu"],["نَارُ ٱللَّهِ ٱلۡمُوقَدَةُ","Naru Allahi almooqadatu"],["ٱلَّتِي تَطَّلِعُ عَلَى ٱلۡأَفۡـِٔدَةِ","Allatee tattaliʿu ʿala alafidati"],["إِنَّهَا عَلَيۡهِم مُّؤۡصَدَةٞ","lnnaha ʿalayhim musadatun"],["فِي عَمَدٖ مُّمَدَّدَةِۭ","Fee ʿamadin mumaddadatin"]]},{"id":102,"n":"At-Takathur","ar":"التكاثر","ab":"Chasing more distracts people until the grave.","v":[["أَلۡهَىٰكُمُ ٱلتَّكَاثُرُ","Alhakumu alttakathuru"],["حَتَّىٰ زُرۡتُمُ ٱلۡمَقَابِرَ","Hatta zurtumu almaqabira"],["كَلَّا سَوۡفَ تَعۡلَمُونَ","Kalla sawfa taʿlamoona"],["ثُمَّ كَلَّا سَوۡفَ تَعۡلَمُونَ","Thumma kalla sawfa taʿlamoona"],["كَلَّا لَوۡ تَعۡلَمُونَ عِلۡمَ ٱلۡيَقِينِ","Kalla law taʿlamoona ʿilma alyaqeeni"],["لَتَرَوُنَّ ٱلۡجَحِيمَ","Latarawunna aljaheema"],["ثُمَّ لَتَرَوُنَّهَا عَيۡنَ ٱلۡيَقِينِ","Thumma latarawunnaha ʿayna alyaqeeni"],["ثُمَّ لَتُسۡـَٔلُنَّ يَوۡمَئِذٍ عَنِ ٱلنَّعِيمِ","Thumma latusalunna yawmaithin ʿani alnnaʿeemi"]]},{"id":97,"n":"Al-Qadr","ar":"القدر","ab":"The Night of Decree, better than a thousand months.","v":[["إِنَّآ أَنزَلۡنَٰهُ فِي لَيۡلَةِ ٱلۡقَدۡرِ","Inna anzalnahu fee laylati alqadri"],["وَمَآ أَدۡرَىٰكَ مَا لَيۡلَةُ ٱلۡقَدۡرِ","Wama adraka ma laylatu alqadri"],["لَيۡلَةُ ٱلۡقَدۡرِ خَيۡرٞ مِّنۡ أَلۡفِ شَهۡرٖ","Laylatu alqadri khayrun min alfi shahrin"],["تَنَزَّلُ ٱلۡمَلَـٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذۡنِ رَبِّهِم مِّن كُلِّ أَمۡرٖ","Tanazzalu almalaikatu waalrroohu feeha biithni rabbihim min kulli amrin"],["سَلَٰمٌ هِيَ حَتَّىٰ مَطۡلَعِ ٱلۡفَجۡرِ","Salamun hiya hatta matlaʿi alfajri"]]}];
+
+/* ---- Week in review ---- */
+function wrSum(a){return a.reduce(function(x,y){return x+y;},0);}
+function wrData(end){var days=[];for(var i=6;i>=0;i--){var d=new Date(end);d.setDate(d.getDate()-i);days.push(ymd(d));}
+  var vt=lsGet('tareeq-vitals',[]),pick=function(m){return days.map(function(k){var r=vt.filter(function(x){return x.d===k&&x.metric===m;})[0];return r?+r.value:null;});};
+  var sl=lsGet('tareeq-salah',{}),P=['fajr','dhuhr','asr','maghrib','isha'],pr=days.map(function(k){var e=sl[k]||{};return P.filter(function(p){return e[p];}).length;});
+  var tq=lsGet('tareeq-daily',{}),tr=days.map(function(k){var e=tq[k]||{};return ((e.s&&Object.keys(e.s).length)||(e.d&&e.d.train))?1:0;}),
+      lift=days.filter(function(k,i){var w=pd(k).getDay();return w>=1&&w<=4&&tr[i];}).length;
+  var wd=wtData(),endK=days[6],prevEnd=new Date(end);prevEnd.setDate(prevEnd.getDate()-7);
+  var w1=wtAvg(wd,endK,7),w0=wtAvg(wd,ymd(prevEnd),7),st=(typeof wtStart==='function'&&wtStart())||(wd[0]?{lb:wd[0].lb}:null);
+  return {days:days,sleep:pick('sleep_h'),steps:pick('steps'),pr:pr,tr:tr,lift:lift,w1:w1,w0:w0,st:st};}
+function wrSp(vals,max,c){return '<div class="wr-sp" style="--c:'+c+'">'+vals.map(function(v,i){var h=v?Math.max(8,Math.min(100,v/max*100)):0;return '<i class="'+(v?'':'z')+'" style="height:'+(h||8)+'%;animation-delay:'+(i*0.05)+'s"></i>';}).join('')+'</div>';}
+function wrHTML(lbl,end){var D=wrData(end),f1=function(x){return Math.round(x*10)/10;};
+  var sv=D.sleep.filter(function(x){return x!=null;}),sa=sv.length?wrSum(sv)/sv.length:null,stv=D.steps.filter(function(x){return x!=null;}),sta=stv.length?wrSum(stv)/stv.length:null;
+  var prT=wrSum(D.pr),trT=wrSum(D.tr),h='<div class="wr"><div class="wr-h"><div class="wr-t">'+lbl+'</div><div class="wr-d">'+fmtD(D.days[0])+' to '+fmtD(D.days[6])+'</div></div><div class="wr-g">';
+  var wv=D.w1!=null?f1(D.w1):null,dw=(D.w1!=null&&D.w0!=null)?f1(D.w1-D.w0):null,tot=(D.w1!=null&&D.st)?f1(D.st.lb-D.w1):null;
+  h+='<div class="wr-c w2" style="--c:var(--fire)"><div class="l"><i class="ti ti-scale"></i>Weight, 7-day average</div><div class="v">'+(wv!=null?wv+'<small>lb</small>':'<small>No weigh-ins</small>')+'</div><div class="s">'+
+     (dw!=null?(dw<0?'Down '+(-dw)+' lb from the week before':dw>0?'Up '+dw+' lb from the week before':'Even with the week before'):'Need two weeks of weigh-ins for a trend')+(tot!=null&&tot>0?' · '+tot+' lb since you started':'')+'</div></div>';
+  h+='<div class="wr-c" style="--c:var(--repair);animation-delay:.05s"><div class="l"><i class="ti ti-moon"></i>Prayers</div><div class="v">'+prT+'<small>of 35</small></div>'+wrSp(D.pr,5,'var(--repair)')+'</div>';
+  h+='<div class="wr-c" style="--c:#e4572e;animation-delay:.1s"><div class="l"><i class="ti ti-flame"></i>Training</div><div class="v">'+trT+'<small>of 7 days</small></div><div class="s">'+D.lift+' of 4 lifting</div>'+wrSp(D.tr,1,'#e4572e')+'</div>';
+  h+='<div class="wr-c" style="--c:var(--fuel);animation-delay:.15s"><div class="l"><i class="ti ti-moon-stars"></i>Sleep</div><div class="v">'+(sa!=null?f1(sa)+'<small>h avg</small>':'<small>No data</small>')+'</div>'+wrSp(D.sleep,9,'var(--fuel)')+'</div>';
+  h+='<div class="wr-c" style="--c:var(--ground);animation-delay:.2s"><div class="l"><i class="ti ti-run"></i>Steps</div><div class="v">'+(sta!=null?Math.round(sta).toLocaleString()+'<small>a day</small>':'<small>No data</small>')+'</div>'+wrSp(D.steps,12000,'var(--ground)')+'</div></div>';
+  var sc=[['prayers',prT/35,'Prayer is the gap to close. Pick the one you miss most and anchor it to something you already do.'],['training',trT/7,'Movement dipped. Protect the noon session; on busy days a 20-minute version still counts.'],['sleep',sa!=null?sa/7.5:1,'Sleep ran short. Start the wind-down 30 minutes earlier for the next three nights.']].sort(function(a,b){return a[1]-b[1];});
+  h+='<div class="wr-f">'+(sc[0][1]>=0.9?'<b>A strong week across the board.</b> Same rhythm next week.':'<b>Next week’s focus:</b> '+sc[0][2])+'</div></div>';return h;}
+function wrRender(){var w=document.getElementById('wr-w');if(w)w.innerHTML=wrHTML('Past 7 days',new Date());
+  var now=new Date(),dw=now.getDay(),home=document.getElementById('wr-home');
+  if(dw===0||dw===1){if(!home){var t=document.getElementById('today');if(!t)return;home=document.createElement('div');home.id='wr-home';home.style.margin='12px 0';t.insertAdjacentElement('afterend',home);}
+    var end=new Date(now);if(dw===1)end.setDate(end.getDate()-1);home.innerHTML=wrHTML(dw===0?'Your week':'Last week',end);}
+  else if(home)home.remove();}
+
+/* ---- Short surahs ---- */
+var SU_KEY='tareeq-surahs',SU={sel:null,hide:false};
+function suSt(){return lsGet(SU_KEY,{});}
+function suSet(id,v){var a=suSt();if(a[id]&&a[id].s===v)delete a[id];else a[id]={s:v,d:ymd(new Date())};lsSet(SU_KEY,a);suRender();}
+function suPick(id){SU.sel=id;SU.hide=false;suRender();}
+function suToggleHide(){SU.hide=!SU.hide;suRender();}
+function suReveal(el){el.classList.add('show');}
+function suRender(){var el=document.getElementById('su-card');if(!el)return;var st=suSt(),kn=SU_DATA.filter(function(x){return st[x.id]&&st[x.id].s==='known';}).length,n=SU_DATA.length;
+  if(SU.sel==null){var nx=SU_DATA.filter(function(x){return !(st[x.id]&&st[x.id].s==='known');})[0];SU.sel=nx?nx.id:SU_DATA[0].id;}
+  var cur=SU_DATA.filter(function(x){return x.id===SU.sel;})[0],cs=st[cur.id]&&st[cur.id].s,C=2*Math.PI*22;
+  var h='<div class="su-top"><svg class="su-ring" viewBox="0 0 54 54"><circle class="t" cx="27" cy="27" r="22"/><circle class="a" cx="27" cy="27" r="22" transform="rotate(-90 27 27)" style="stroke-dasharray:'+(kn/n*C).toFixed(1)+' '+C.toFixed(1)+'"/><text x="27" y="28">'+kn+'/'+n+'</text></svg>'+
+    '<div class="rk-sum">'+(kn?'<b>'+kn+' learned.</b> ':'')+'Learn one at a time, shortest first. Each one you add gives you something new to recite in the first two rakʿahs.</div></div>';
+  h+='<div class="su-list">'+SU_DATA.map(function(x){var s2=st[x.id]&&st[x.id].s;return '<button class="su-ch'+(s2?' '+s2:'')+(x.id===SU.sel?' on':'')+'" onclick="suPick('+x.id+')">'+(s2==='known'?'<i class="ti ti-check"></i>':'')+x.n+'</button>';}).join('')+'</div>';
+  h+='<div class="wd-t" style="font-size:19px">'+cur.n+' <span class="rk-ar" style="display:inline;font-size:20px">'+cur.ar+'</span></div><div class="rk-mn" style="margin-top:2px">'+cur.ab+' '+cur.v.length+' verses.</div>';
+  h+='<div class="'+(SU.hide?'su-hide':'')+'" style="margin-top:8px">'+cur.v.map(function(v,i){return '<div class="su-v" onclick="suReveal(this)"><div class="rk-ar">'+v[0]+'<span class="su-n">'+(i+1)+'</span></div><div class="rk-tr">'+v[1]+'</div></div>';}).join('')+'</div>';
+  h+='<div class="su-btns"><button class="cz-btn" onclick="suToggleHide()"><i class="ti ti-'+(SU.hide?'sparkles':'clipboard-list')+'"></i> '+(SU.hide?'Show all':'Practice: hide verses')+'</button>'+
+    '<button class="cz-btn'+(cs==='learning'?' pri':'')+'" onclick="suSet('+cur.id+',\'learning\')">Learning</button><button class="cz-btn'+(cs==='known'?' pri':'')+'" onclick="suSet('+cur.id+',\'known\')"><i class="ti ti-check"></i> Learned</button></div>';
+  if(SU.hide)h+='<div class="rk-x">Recite each verse from memory, then tap it to check.</div>';
+  h+='<div class="rk-cite" style="margin-top:10px">Arabic: The Noble Qurʼān Encyclopedia (quranenc.com), Uthmani script. Transliteration: Tanzil.net. The one-line summaries are plain-language notes, not translations.</div>';
+  el.innerHTML=h;}
+
+/* ---- Backup and restore ---- */
+function bkKeys(){var out=[];try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('tareeq')===0)out.push(k);}}catch(e){}return out.sort();}
+function bkMsg(t){var m=document.getElementById('bk-msg');if(m)m.innerHTML=t;}
+function bkExport(){var data={};bkKeys().forEach(function(k){try{data[k]=localStorage.getItem(k);}catch(e){}});
+  var blob=new Blob([JSON.stringify({app:'tareeq',v:1,at:new Date().toISOString(),data:data})],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='tareeq-backup-'+ymd(new Date())+'.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1000);
+  bkMsg('Saved '+Object.keys(data).length+' sections. Keep the file in iCloud Drive or Files.');}
+var BK_PENDING=null;
+function bkPick(inp){var f=inp.files&&inp.files[0];inp.value='';if(!f)return;var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(j.app!=='tareeq'||!j.data)throw 0;BK_PENDING=j;
+    bkMsg('Backup from '+new Date(j.at).toLocaleDateString()+', '+Object.keys(j.data).length+' sections. Restoring replaces what’s on this phone. <button class="wt-stb" onclick="bkApply()">Restore now</button> <button class="wt-stb" style="color:var(--ink3)" onclick="BK_PENDING=null;bkMsg(\'Cancelled.\')">Cancel</button>');}
+    catch(e){bkMsg('That file isn’t a Tareeq backup.');}};r.readAsText(f);}
+function bkApply(){if(!BK_PENDING)return;var n=0;Object.keys(BK_PENDING.data).forEach(function(k){if(k.indexOf('tareeq')===0){try{localStorage.setItem(k,BK_PENDING.data[k]);n++;}catch(e){}}});
+  bkMsg('Restored '+n+' sections. Reloading…');setTimeout(function(){location.reload();},700);}
 function slName(k){return SL_N.filter(function(p){return p[0]===k;})[0][1];}
 function slLog(){return lsGet(SL_KEY,{});}
 function slDayKey(now,k){/* Isha prayed after midnight belongs to the day before */var d=new Date(now);if(k==='isha'&&d.getHours()<5)d.setDate(d.getDate()-1);return ymd(d);}
@@ -6863,6 +7005,7 @@ function slRender(){var el=document.getElementById('sl-body');if(!el)return;var 
   var q=document.getElementById('sl-qibla');if(q){var Lc=slLoc(),b=slBearing(Lc.lat,Lc.lon);q.innerHTML='<div class="sl-qb"><svg viewBox="-50 -50 100 100" width="84" height="84"><circle r="40" class="sl-tr" style="stroke-width:1.5"/><text y="-43" text-anchor="middle" font-size="9" class="sl-qn">N</text><line x1="0" y1="-40" x2="0" y2="-34" stroke="var(--ink3)" stroke-width="1.5"/><g transform="rotate('+b.toFixed(1)+')"><path d="M0 -24 L5 2 L0 -3 L-5 2Z" fill="var(--repair)"/><rect x="-4" y="-35" width="8" height="8" rx="1" fill="var(--ink)"/></g><circle r="2.5" fill="var(--ink3)"/></svg><div><div class="cz-h" style="font-size:16px">Qibla '+Math.round(b)+'&#176; from true north</div><div class="cs">Roughly north-northeast from '+Lc.name+'. Along the great circle, the shortest path over the globe, so it points far more north than a flat map suggests. Phone compasses point to magnetic north, which around Vancouver is about 15&#176; east of true north, so subtract that on a compass app that shows magnetic headings.</div></div></div>';}
   var dk2=document.getElementById('sl-dhikr');if(dk2)slDhikrDraw();
   try{rkCard();}catch(e){console.warn('rk',e);}
+  try{suRender();}catch(e){console.warn('su',e);}
   var ad=document.getElementById('sl-adj');if(ad&&!ad.innerHTML){var c=slCfg();ad.innerHTML=SL_N.map(function(p){return '<label>'+p[1]+'<input type="number" step="1" value="'+(+c.adj[p[0]]||0)+'" onchange="slAdj(\''+p[0]+'\',this.value)"></label>';}).join('');}}
 function slAdj(k,v){var c=lsGet(SL_CFG,{});c.adj=c.adj||{};c.adj[k]=Math.max(-30,Math.min(30,+v||0));lsSet(SL_CFG,c);SL_C={};slRender();slStrip();}
 
