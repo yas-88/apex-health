@@ -687,7 +687,17 @@ html[data-motion="off"] .wr-c,html[data-motion="off"] .wr-sp i{animation:none}
 .lf-ck{display:flex;align-items:center;border-top:0.5px solid var(--bdr)}.lf-ck>button:first-child{flex:1;display:flex;align-items:center;gap:8px;border:0;background:none;padding:8px 0;font:inherit;font-size:13px;color:var(--ink);text-align:left;cursor:pointer}
 .lf-ck i{color:var(--ink3)}.lf-ck.on>button:first-child{color:var(--ink3);text-decoration:line-through}.lf-ck.on i{color:#2f9e5b}
 .lf-bd{border-top:0.5px solid var(--bdr);padding:9px 0}.lf-bd:first-child{border-top:0}.lf-bdh{display:flex;align-items:baseline;gap:8px;font-size:14px}.lf-bdh b{color:var(--ink)}.lf-bdh span{font-size:12px;color:var(--ink3)}.lf-bdh .fn-x{margin-left:auto}.lf-bd .wt-form{margin-top:6px}.lf-bd.on .lf-bdh b{color:#2f9e5b}
-.in-btns{display:flex;gap:6px;margin-top:6px}.in-btns button{flex:1;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.in-btns button.u{flex:.6;color:var(--ink3);font-weight:500}
+.pb-m{border-top:0.5px solid var(--bdr);margin-top:8px}.pb-m:first-of-type{margin-top:10px}
+.pb-h{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px 0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
+.pb-t{flex:0 0 54px;font-size:12px;font-weight:600;color:var(--fire-dk)}.pb-n{flex:1;font-size:14px;font-weight:600}.pb-n small{display:block;font-size:12px;font-weight:400;color:var(--ink3);margin-top:1px}
+.pb-h i{color:var(--ink3);font-size:18px;transition:transform .2s}.pb-m.open .pb-h i.ti-chevron-down{transform:rotate(180deg)}.pb-m.done .pb-h i{color:var(--repair-dk)}
+.pb-m.now .pb-t::after{content:attr(data-now);display:block;font-size:10px;font-weight:600;color:var(--repair-dk);text-transform:uppercase;letter-spacing:.05em}
+.pb-o{display:none;padding:0 0 10px}.pb-m.open .pb-o{display:flex;flex-direction:column;gap:6px}
+.pb-opt{border:0.5px solid var(--bdr2);background:var(--bg);border-radius:12px;padding:10px 12px;font:inherit;text-align:left;cursor:pointer;color:var(--ink2)}
+.pb-opt b{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:var(--ink)}.pb-opt em{font-style:normal;color:var(--fire-dk);white-space:nowrap}.pb-opt span{display:block;font-size:12.5px;line-height:1.45;margin-top:3px}
+.pb-opt.on{border-color:var(--repair);box-shadow:0 0 0 1px var(--repair) inset;background:color-mix(in srgb,var(--repair) 8%,var(--bg))}
+.pb-tips{border-top:0.5px solid var(--bdr);margin-top:10px;padding-top:10px}.pb-tips p{font-size:13px;line-height:1.5;color:var(--ink2);margin:6px 0}.pb-tips b{color:var(--ink)}
+.in-btns{display:flex;gap:6px;margin-top:6px}.in-btns button{flex:1;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.in-btns button.u{flex:.8;white-space:nowrap;color:var(--ink3);font-weight:500}
 .in-btns button:active{transform:scale(.96)}
 .ms-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ms-g label{display:flex;flex-direction:column;font-size:11.5px;color:var(--ink3);gap:3px}
 .ms-g input{font:inherit;font-size:14px;padding:7px 9px;border-radius:9px;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink)}
@@ -2675,8 +2685,10 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 
       <div class="ew">Today’s protein and water</div>
       <div class="card" id="in-card"></div>
+      <div class="ew">A 150 g day</div>
+      <div class="card" id="pb-card"></div>
       <div class="ew">The shape</div>
-      <div class="card"><div class="cb">Two meals and a protein snack inside an 18:6 rhythm: 18 hours fasting, 6 hours eating. No counting. Hunger and energy are the gauge. The one real risk in a 6-hour window is undereating protein, so make both meals substantial: eat enough to reach satisfied, not just to stop.</div></div>
+      <div class="card"><div class="cb">Two meals and a protein snack inside an 18:6 rhythm: 18 hours fasting, 6 hours eating. Count one thing, protein; hunger and energy are the gauge for the rest. The one real risk in a 6-hour window is undereating protein, so make both meals substantial: eat enough to reach satisfied, not just to stop.</div></div>
 
       <div class="ew">Fasting window</div>
       <div class="fvis">
@@ -4791,7 +4803,7 @@ tvRender();
 window.addEventListener('DOMContentLoaded',function(){
 /* ---------- Cloud sync (Supabase, owner-only table) ---------- */
 var SB_URL='https://nvacylouzxbahpnwqcrc.supabase.co', SB_KEY='sb_publishable_lXCUQY2DzL0UhY8Pm-n3YQ_-WO6KS0E';
-var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-quran','tareeq-ram27','tareeq-gratitude','tareeq-intake','tareeq-measure','tareeq-visit','tareeq-life','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
+var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-quran','tareeq-ram27','tareeq-gratitude','tareeq-intake','tareeq-protein-goal','tareeq-measure','tareeq-visit','tareeq-life','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
 var SB=null, SB_USER=null, acQ={}, acT=null, acLast=lsGet('tareeq-sync-last',null);
 try{ if(window.supabase&&window.supabase.createClient) SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}}); }catch(e){SB=null;}
 function acStamps(){return lsGet('tareeq-sync-stamps',{});}
@@ -6940,7 +6952,7 @@ function lnSaveP(kind,i){var d=lnData(),F=kind==='p'?LN_F:LN_KF,o=kind==='p'?(d.
   lnSave(d);lnClose();lnAll();}
 function lnClear(kind,i){var d=lnData();if(kind==='p')delete d.p[i];else d.kin.splice(i,1);lnSave(d);lnClose();lnAll();}
 function lnAll(){[lnFan,lnProg,lnGens,lnDna,lnKin,lnQs].forEach(function(f){try{f();}catch(e){console.warn('lineage',e);}});}
-(function(){var _g3=go;go=function(id,btn){_g3(id,btn);try{if(id==='p-nutrition')inRender();if(id==='p-baseline')vpRender();if(id==='p-weight')msRender();if(id==='p-mind'){grRender();ptRender();}}catch(e){}};window.addEventListener('load',function(){setTimeout(function(){try{inRender();vpRender();msRender();grRender();ptRender();}catch(e){}},700);});})();
+(function(){var _g3=go;go=function(id,btn){_g3(id,btn);try{if(id==='p-nutrition'){inRender();pbRender();}if(id==='p-baseline')vpRender();if(id==='p-weight')msRender();if(id==='p-mind'){grRender();ptRender();}}catch(e){}};window.addEventListener('load',function(){setTimeout(function(){try{inRender();pbRender();vpRender();msRender();grRender();ptRender();}catch(e){}},700);});})();
 (function(){var _g2=go;go=function(id,btn){_g2(id,btn);if(id==='p-protocol')try{wrRender();}catch(e){}};window.addEventListener('load',function(){setTimeout(function(){try{wrRender();}catch(e){}},600);});})();
 (function(){var _go=go;go=function(id,btn){_go(id,btn);if(id==='p-lineage')lnAll();};
   if(typeof bbOpen==='function'){var _bo=bbOpen;bbOpen=function(s){_bo(s);if(s==='more'){var g=document.getElementById('sheet-g');if(g&&!g.querySelector('[data-ln]'))g.insertAdjacentHTML('beforeend','<button data-ln="1" onclick="bbGoPanel(\'p-lineage\')"><i class="ti ti-leaf"></i>Lineage</button>');}};}
@@ -7491,15 +7503,15 @@ function grRender(keep){var el=document.getElementById('gr-card');if(!el)return;
 var IN_KEY='tareeq-intake';
 function inTarget(){var d=lsGet('tareeq-weight',[]).slice().sort(function(a,b){return a.d<b.d?-1:1;}).slice(-7),avg=d.length?d.reduce(function(s,e){return s+e.lb;},0)/d.length:null,mid=(WT_BAND[0]+WT_BAND[1])/2,base=avg&&avg<mid?avg:mid,kg=base/2.2046;return {lo:Math.round(kg*1.4/5)*5,hi:Math.round(kg*2/5)*5};}
 function inAdd(k,v){var a=lsGet(IN_KEY,{}),t=ymd(new Date());a[t]=a[t]||{p:0,w:0};a[t][k]=Math.max(0,(a[t][k]||0)+v);lsSet(IN_KEY,a);inRender();try{tqBuzz(8);}catch(e){}}
-function inRender(){var el=document.getElementById('in-card');if(!el)return;var a=lsGet(IN_KEY,{}),t=ymd(new Date()),e=a[t]||{p:0,w:0},T=inTarget(),W=3000;
+function inRender(){var el=document.getElementById('in-card');if(!el)return;var a=lsGet(IN_KEY,{}),t=ymd(new Date()),e=a[t]||{p:0,w:0},T=inTarget(),W=3000,G=pbGoal();T.hi=Math.max(T.hi,G);
   var bar=function(v,max,c){return '<div class="fn-bar" style="height:10px"><i style="width:'+Math.min(100,v/max*100)+'%;background:'+c+'"></i></div>';};
   var days=[];for(var i=6;i>=0;i--){var dd=new Date();dd.setDate(dd.getDate()-i);days.push(a[ymd(dd)]||{p:0,w:0});}
-  el.innerHTML='<div style="display:flex;justify-content:space-between;font-size:13px"><b style="color:var(--ink)">Protein</b><span class="cs"><b style="color:var(--ink)">'+e.p+' g</b> of '+T.lo+' to '+T.hi+' g</span></div>'+bar(e.p,T.hi,'var(--fire)')+
+  el.innerHTML='<div style="display:flex;justify-content:space-between;font-size:13px"><b style="color:var(--ink)">Protein</b><span class="cs"><b style="color:var(--ink)">'+e.p+' g</b> of '+G+' g</span></div>'+bar(e.p,G,'var(--fire)')+
     '<div class="in-btns"><button onclick="inAdd(\'p\',10)">+10 g</button><button onclick="inAdd(\'p\',25)">+25 g</button><button onclick="inAdd(\'p\',40)">+40 g</button><button class="u" onclick="inAdd(\'p\',-10)">−10</button></div>'+
-    '<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:12px"><b style="color:var(--ink)">Water and drinks</b><span class="cs"><b style="color:var(--ink)">'+String(Math.round(e.w/10)/100)+' L</b> of about 3 L</span></div>'+bar(e.w,W,'#2f7fd1')+
-    '<div class="in-btns"><button onclick="inAdd(\'w\',250)">+250 ml</button><button onclick="inAdd(\'w\',500)">+500 ml</button><button onclick="inAdd(\'w\',750)">+750 ml</button><button class="u" onclick="inAdd(\'w\',-250)">−250</button></div>'+
+    '<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:12px"><b style="color:var(--ink)">Water, ml</b><span class="cs"><b style="color:var(--ink)">'+String(Math.round(e.w/10)/100)+' L</b> of about 3 L</span></div>'+bar(e.w,W,'#2f7fd1')+
+    '<div class="in-btns"><button onclick="inAdd(\'w\',250)">+250</button><button onclick="inAdd(\'w\',500)">+500</button><button onclick="inAdd(\'w\',750)">+750</button><button class="u" onclick="inAdd(\'w\',-250)">−250</button></div>'+
     '<div class="wr-sp" style="--c:var(--fire);margin-top:10px">'+days.map(function(x){return '<i class="'+(x.p?'':'z')+'" style="height:'+Math.max(8,Math.min(100,x.p/T.hi*100))+'%"></i>';}).join('')+'</div><div class="cs">Protein, last 7 days. A shake is about 25 to 40 g; a palm of meat or fish about 25 to 30 g.</div>'+
-    '<div class="rk-cite" style="margin-top:6px">Water: the National Academies set adequate intake for men at 3.7 L of total water a day, about 3 L of it from drinks (coffee and tea count). More on training and hot days. Protein range: the same one the Fuel page uses.</div>';}
+    '<div class="rk-cite" style="margin-top:6px">Water: the National Academies set adequate intake for men at 3.7 L of total water a day, about 3 L of it from drinks (coffee and tea count). More on training and hot days.</div>';}
 /* ---- Body measurements ---- */
 var MS_KEY='tareeq-measure',MS_F=[['chest','Chest','#2f7fd1'],['arm','Arm, flexed','#8a5cd6'],['thigh','Thigh','#2f9e5b'],['hip','Hips','#c9952b']];
 function msSave(){var r={d:document.getElementById('ms-d').value||ymd(new Date())},any=0;MS_F.forEach(function(f){var v=parseFloat(document.getElementById('ms-'+f[0]).value);if(v>5&&v<80){r[f[0]]=Math.round(v*4)/4;any=1;}});if(!any)return;
@@ -7536,6 +7548,42 @@ function vpRender(){var el=document.getElementById('vp-card');if(!el)return;var 
   h+='<div class="su-btns">'+(true?'<button class="cz-btn" onclick="vpAddQs()"><i class="ti ti-plus"></i> Add the screening questions</button>':'')+(typeof drSummary==='function'?'<button class="cz-btn pri" onclick="drSummary()"><i class="ti ti-clipboard-list"></i> Open the printable summary</button>':'')+'</div>';
   h+='<div class="cs" style="margin-top:8px">The summary pulls in your labs, weight, waist, measurements, Apple Watch averages, mood and stress, supplements and your questions, ready to print or show on your phone.</div>';el.innerHTML=h;}
 function vpSet(k,val){var v=lsGet(VP_KEY,{});v[k]=val;lsSet(VP_KEY,v);vpRender();}
+
+/* ---- 150 g day blueprint ---- */
+var PB_GOAL_KEY='tareeq-protein-goal';
+function pbGoal(){return +lsGet(PB_GOAL_KEY,150)||inTarget().hi;}
+var PB_M=[
+ {k:'l',t:'1 pm',n:'Lunch, break the fast',aim:'55 to 65 g',o:[
+   ['A','Eggs and chicken','4 eggs (about 25 g) and 4 oz cooked chicken breast or thigh (28 to 35 g), with greens and avocado or roasted vegetables.',57],
+   ['B','Ground meat bowl','6 to 7 oz cooked lean beef, bison or turkey (44 to 52 g) over rice or greens, plus 2 eggs (about 12 g) or ¼ cup cheese (about 7 g).',58],
+   ['C','Shake and eggs','1 scoop whey (about 24 g, check your label) in a cup of milk (8 g), with 3 eggs (about 18 g). Add collagen if you like, but don’t count it toward muscle.',50]]},
+ {k:'s',t:'4 pm',n:'Bridge snack',aim:'25 to 35 g',o:[
+   ['A','Greek yogurt bowl','1 cup plain Greek yogurt (20 to 23 g), berries, and a small handful of pistachios, almonds or pumpkin seeds (5 to 7 g).',27],
+   ['B','Yogurt plus whey','The same bowl with half a scoop of whey stirred in.',39]]},
+ {k:'d',t:'6:30 pm',n:'Dinner, close the window',aim:'55 to 65 g',o:[
+   ['A','Fish','7 to 8 oz cooked salmon, cod or sturgeon (about 45 to 55 g), with quinoa, ½ cup lentils or roasted vegetables (8 to 10 g).',57],
+   ['B','Steak or lamb','7 to 8 oz cooked sirloin or lamb kabobs (about 55 to 65 g for sirloin), a large salad, seeds or feta (6 to 8 g).',62]]}];
+function pbLog(mi,oi){var a=lsGet(IN_KEY,{}),t=ymd(new Date()),M=PB_M[mi],O=M.o[oi];a[t]=a[t]||{p:0,w:0};a[t].m=a[t].m||{};var prev=a[t].m[M.k];
+  if(prev!=null){a[t].p=Math.max(0,a[t].p-M.o[prev][3]);}
+  if(prev===oi){delete a[t].m[M.k];}else{a[t].m[M.k]=oi;a[t].p+=O[3];}
+  lsSet(IN_KEY,a);inRender();pbRender();try{tqBuzz(10);}catch(e){}}
+function pbSetGoal(v){v=parseInt(v,10);if(v>=60&&v<=300){lsSet(PB_GOAL_KEY,v);inRender();pbRender();}}
+function pbOpen(mi){var el=document.getElementById('pb-m'+mi);if(el)el.classList.toggle('open');}
+function pbRender(){var el=document.getElementById('pb-card');if(!el)return;var a=lsGet(IN_KEY,{}),t=ymd(new Date()),e=a[t]||{p:0},m=e.m||{},G=pbGoal(),h=new Date().getHours()+new Date().getMinutes()/60;
+  var nowIdx=h<13?0:h<16?1:h<19.5?2:-1;
+  var h2='<div class="cs">Three stops inside your 1 to 7 pm window. Tap the option you ate and it adds to today’s protein; tap it again to undo.</div>';
+  PB_M.forEach(function(M,mi){var pick=m[M.k];h2+='<div class="pb-m'+(pick!=null?' done':'')+(mi===nowIdx?' now':'')+'" id="pb-m'+mi+'"><button class="pb-h" onclick="pbOpen('+mi+')"><span class="pb-t" data-now="'+(h<13?'next':'now')+'">'+M.t+'</span><span class="pb-n">'+M.n+'<small>'+(pick!=null?M.o[pick][1]+', '+M.o[pick][3]+' g logged':'Aim for '+M.aim)+'</small></span><i class="ti ti-'+(pick!=null?'circle-check':'chevron-down')+'"></i></button><div class="pb-o">'+
+    M.o.map(function(O,oi){return '<button class="pb-opt'+(pick===oi?' on':'')+'" onclick="pbLog('+mi+','+oi+')"><b>'+O[1]+' <em>~'+O[3]+' g</em></b><span>'+O[2]+'</span></button>';}).join('')+'</div></div>';});
+  var tot=PB_M.reduce(function(s,M){return s+M.o[0][3];},0);
+  h2+='<div class="pb-tips"><div class="ct" style="font-size:13.5px">What makes it work</div>'+
+   '<p><b>Front-load lunch.</b> Break the fast with 55 g or more. If lunch comes in under 40 g, the last 110 g is hard to fit in without feeling stuffed.</p>'+
+   '<p><b>Protein first.</b> Eat the meat, fish or eggs before the vegetables, fruit and fats, so fullness doesn’t stop you short. (This is a practical habit, not a study finding.)</p>'+
+   '<p><b>Use dairy and shakes for the last 20 to 30 g.</b> Greek yogurt, cottage cheese, milk or whey add protein with little stomach volume.</p>'+
+   '<p><b>Big meals still count.</b> In a 2023 study, 100 g of protein after training drove a larger and longer (12+ hours) muscle-building response than 25 g. Two large meals in a short window are not wasted protein.</p>'+
+   '<p><b>Collagen is a bonus.</b> It lacks tryptophan and is low in leucine, and whey beat it for muscle protein synthesis in trials. Fine for joints and skin; don’t count it toward the 150 g.</p>'+
+   '<div class="rk-cite">Sources: Trommelen et al., Cell Reports Medicine, 2023; Oikawa et al., Am J Clin Nutr, 2020; USDA FoodData Central for portions. Gram counts are cooked weights and vary by cut and brand.</div></div>'+
+   '<div class="wt-form" style="margin-top:10px"><label class="cs" style="flex:1;align-self:center">Daily protein goal</label><input inputmode="numeric" style="flex:0 0 90px" value="'+G+'" onchange="pbSetGoal(this.value)" aria-label="Daily protein goal in grams"></div>';
+  el.innerHTML=h2;}
 function slName(k){return SL_N.filter(function(p){return p[0]===k;})[0][1];}
 function slLog(){return lsGet(SL_KEY,{});}
 function slDayKey(now,k){/* Isha prayed after midnight belongs to the day before */var d=new Date(now);if(k==='isha'&&d.getHours()<5)d.setDate(d.getDate()-1);return ymd(d);}
