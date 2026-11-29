@@ -632,6 +632,11 @@ html[data-motion="off"] .wr-c,html[data-motion="off"] .wr-sp i{animation:none}
 .fn-wh{display:flex;justify-content:center}
 .fn-wh svg{width:100%;max-width:300px;overflow:visible}
 .fn-seg{fill:none;stroke-width:22;transition:stroke-dasharray 1.1s cubic-bezier(.4,0,.2,1)}
+.fn-seg{cursor:pointer;transition:stroke-dasharray 1.1s cubic-bezier(.4,0,.2,1),opacity .3s ease,stroke-width .3s ease}
+.fn-c1,.fn-c2,.fn-c3{pointer-events:none}
+.fn-wh.sel .fn-seg{opacity:.18}.fn-wh.sel .fn-seg.on{opacity:1;stroke-width:30}
+.fn-rows .fn-row{transition:opacity .3s ease,background .3s ease}
+.fn-rows.sel .fn-row[data-c]{opacity:.35}.fn-rows.sel .fn-row.on{opacity:1}
 .fn-ms{fill:none;stroke-width:4;stroke-linecap:round;stroke:var(--gold);transition:stroke-dasharray 1.3s ease}
 .fn-mt{fill:none;stroke-width:4;stroke:var(--bdr)}
 .fn-c1{font:600 26px Inter,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
@@ -7107,13 +7112,14 @@ function fnSnap(d){var m=ymd(new Date()).slice(0,7),t=fnNW(d),bc={};d.bal.forEac
 function fnMs(nw){var step=nw<100000?25000:nw<500000?50000:100000,next=Math.ceil((nw+1)/step)*step;return {prev:next-step,next:next};}
 function fnWheel(){var el=document.getElementById('fn-wheel');if(!el)return;var d=fnData(),t=fnNW(d),cats={};d.bal.forEach(function(b){if(b.v>0)cats[b.c]=(cats[b.c]||0)+(+b.v);});
   var R=92,C=2*Math.PI*R,off=0,segs='',keys=Object.keys(FN_CAT).filter(function(k){return cats[k];}),ms=fnMs(t.nw),mp=Math.max(0,Math.min(1,(t.nw-ms.prev)/(ms.next-ms.prev))),R2=112,C2=2*Math.PI*R2;
-  keys.forEach(function(k){var frac=cats[k]/(t.assets||1),len=Math.max(0,frac*C-2);segs+='<circle class="fn-seg" cx="130" cy="130" r="'+R+'" stroke="'+FN_CAT[k][1]+'" stroke-dasharray="0 '+C+'" data-len="'+len+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 130 130)"/>';off+=frac*C;});
+  keys.forEach(function(k){var frac=cats[k]/(t.assets||1),len=Math.max(0,frac*C-2);segs+='<circle class="fn-seg" data-c="'+k+'" onclick="fnSel(\''+k+'\')" cx="130" cy="130" r="'+R+'" stroke="'+FN_CAT[k][1]+'" stroke-dasharray="0 '+C+'" data-len="'+len+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 130 130)"><title>'+FN_CAT[k][0]+'</title></circle>';off+=frac*C;});
   var prev=d.snaps&&d.snaps.length>1?d.snaps[d.snaps.length-2]:null,chg=prev?t.nw-prev.nw:null;
   var h='<div class="fn-wh"><svg viewBox="0 0 260 260" role="img" aria-label="Net worth wheel"><circle class="fn-mt" cx="130" cy="130" r="'+R2+'"/><circle class="fn-ms" id="fn-ms" cx="130" cy="130" r="'+R2+'" stroke-dasharray="0 '+C2+'" data-len="'+(mp*C2)+'" transform="rotate(-90 130 130)"/>'+segs+
-    '<text class="fn-c2" x="130" y="108">Net worth</text><text class="fn-c1" x="130" y="140" id="fn-nw">$0</text>'+
-    '<text class="fn-c3" x="130" y="162" style="fill:'+(chg==null?'var(--ink3)':chg>=0?'var(--repair)':'var(--fire)')+'">'+(chg==null?'First snapshot this month':(chg>=0?'+':'')+fn$(chg)+' since '+prev.m)+'</text></svg></div>';
+    '<circle cx="130" cy="130" r="78" fill="transparent" onclick="fnSel(null)" style="cursor:pointer"/><text class="fn-c2" x="130" y="108" id="fn-lbl">Net worth</text><text class="fn-c1" x="130" y="140" id="fn-nw">$0</text>'+
+    '<text class="fn-c3" x="130" y="162" id="fn-sub" style="fill:'+(chg==null?'var(--ink3)':chg>=0?'var(--repair)':'var(--fire)')+'">'+(chg==null?'First snapshot this month':(chg>=0?'+':'')+fn$(chg)+' since '+prev.m)+'</text></svg></div>';
+  FN_W={nw:t.nw,assets:t.assets,cats:cats,sub:chg==null?'First snapshot this month':(chg>=0?'+':'')+fn$(chg)+' since '+prev.m,subc:chg==null?'var(--ink3)':chg>=0?'var(--repair)':'var(--fire)'};FN_SEL=null;
   h+='<div class="cs" style="text-align:center;margin-top:-4px">Gold ring: '+Math.round(mp*100)+'% of the way from '+fnK(ms.prev)+' to '+fnK(ms.next)+'</div>';
-  h+='<div style="margin-top:10px">'+d.bal.map(function(b,i){var cc=FN_CAT[b.c]||FN_CAT.oth;return '<div class="fn-row"><span class="fn-sw" style="background:'+cc[1]+'"></span><div class="n">'+b.n+'<small>'+cc[0]+(b.v>0&&t.assets?' · '+Math.round(b.v/t.assets*100)+'%':'')+'</small></div><input class="fn-in" inputmode="decimal" value="'+(b.v==null?'':b.v)+'" placeholder="add" onchange="fnBal('+i+',this.value)" aria-label="'+b.n+' balance"></div>';}).join('')+
+  h+='<div class="fn-rows" style="margin-top:10px">'+d.bal.map(function(b,i){var cc=FN_CAT[b.c]||FN_CAT.oth;return '<div class="fn-row" data-c="'+b.c+'"><span class="fn-sw" style="background:'+cc[1]+'"></span><div class="n">'+b.n+'<small>'+cc[0]+(b.v>0&&t.assets?' · '+Math.round(b.v/t.assets*100)+'%':'')+'</small></div><input class="fn-in" inputmode="decimal" value="'+(b.v==null?'':b.v)+'" placeholder="add" onchange="fnBal('+i+',this.value)" aria-label="'+b.n+' balance"></div>';}).join('')+
     '<div class="fn-row"><span class="fn-sw" style="background:var(--ink)"></span><div class="n">Debt<small>Loans or card balances you carry</small></div><input class="fn-in" inputmode="decimal" value="'+(d.debt||0)+'" onchange="fnDebt(this.value)" aria-label="Debt"></div></div>';
   h+='<div class="fn-add" style="grid-template-columns:1fr 1fr 80px"><input id="fnb-n" placeholder="New account"><select id="fnb-c">'+Object.keys(FN_CAT).map(function(k){return '<option value="'+k+'">'+FN_CAT[k][0]+'</option>';}).join('')+'</select><button class="btn" onclick="fnBalAdd()">Add</button></div>';
   var cash=(cats.cash||0)+(cats.land||0);
@@ -7122,6 +7128,17 @@ function fnWheel(){var el=document.getElementById('fn-wheel');if(!el)return;var 
   el.innerHTML=h;var nwEl=document.getElementById('fn-nw'),t0=null,dur=1100;
   requestAnimationFrame(function(){[].forEach.call(el.querySelectorAll('.fn-seg'),function(c){c.setAttribute('stroke-dasharray',c.getAttribute('data-len')+' '+C);});var m=document.getElementById('fn-ms');m.setAttribute('stroke-dasharray',m.getAttribute('data-len')+' '+C2);});
   (function tick(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur);p=1-Math.pow(1-p,3);nwEl.textContent=fn$(t.nw*p);if(p<1)requestAnimationFrame(tick);})(performance.now());}
+
+var FN_W=null,FN_SEL=null;
+function fnCount(el,from,to){var t0=null;(function tick(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/450);p=1-Math.pow(1-p,3);el.textContent=fn$(from+(to-from)*p);if(p<1)requestAnimationFrame(tick);})(performance.now());}
+function fnSel(k){if(!FN_W)return;if(k&&FN_SEL===k)k=null;var prev=FN_SEL?FN_W.cats[FN_SEL]:FN_W.nw;FN_SEL=k;
+  var wh=document.querySelector('#fn-wheel .fn-wh'),rows=document.querySelector('#fn-wheel .fn-rows'),lbl=document.getElementById('fn-lbl'),sub=document.getElementById('fn-sub'),nw=document.getElementById('fn-nw');
+  if(wh)wh.classList.toggle('sel',!!k);if(rows)rows.classList.toggle('sel',!!k);
+  [].forEach.call(document.querySelectorAll('#fn-wheel [data-c]'),function(e){e.classList.toggle('on',e.getAttribute('data-c')===k);});
+  if(k){lbl.textContent=FN_CAT[k][0];sub.textContent=Math.round(FN_W.cats[k]/(FN_W.assets||1)*100)+'% of assets';sub.style.fill=FN_CAT[k][1];fnCount(nw,prev||0,FN_W.cats[k]);
+    if(rows){var first=rows.querySelector('.fn-row.on');if(first&&first.getBoundingClientRect().top>innerHeight)first.scrollIntoView({behavior:'smooth',block:'center'});}}
+  else{lbl.textContent='Net worth';sub.textContent=FN_W.sub;sub.style.fill=FN_W.subc;fnCount(nw,prev||0,FN_W.nw);}
+  try{if(navigator.vibrate)navigator.vibrate(8);}catch(e){}}
 function fnTouch(d){d.upd=ymd(new Date());fnSnap(d);fnSave(d);fnAll();}
 function fnBal(i,v){var d=fnData(),x=parseFloat(String(v).replace(/[$,]/g,''));d.bal[i].v=isNaN(x)?null:x;fnTouch(d);}
 function fnDebt(v){var d=fnData(),x=parseFloat(String(v).replace(/[$,]/g,''));d.debt=isNaN(x)?0:x;fnTouch(d);}
