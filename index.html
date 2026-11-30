@@ -4951,12 +4951,12 @@ function tqSched(d){
   if(wk)L.push(['st1',630,'10:30','Stand and stretch, 2 min','ground']);
   if(tr)L.push(['train',720,'12:00',stamp?'Train with onion on: '+TQ_SES[d].n+', then Nizoral wash':'Train, fasted: '+TQ_SES[d].n,'fire']);
   else L.push(['train',720,d===6?'Midday':'Today',d===6?(tqSoccer()?'Soccer, then Nexxus wash (optional onion first)':'Long walk, hike, run, ride or swim, then mobility and Nexxus wash'):TQ_OFF[d][0],'fire']);
-  L.push(['m1',780,'1:00',wk?'Shake plate flush, then first meal':'First meal','fuel']);
+  L.push(['m1',840,'2:00',wk?'Shake plate flush, then first meal':'First meal','fuel']);
   if(wk)L.push(['st2',870,'2:30','Stand and stretch, 2 min','ground']);
   if(wk)L.push(['plate',960,'4:00','Shake plate desk break','ground']);
   else L.push(['walk',960,'Today','Daily walk','ground']);
-  L.push(['snk',965,'~4:00','Greek yogurt bowl','fuel']);
-  L.push(['m2',1080,'6:00','Last meal, done by 7','fuel']);
+  L.push(['snk',1020,'~5:00','Greek yogurt bowl','fuel']);
+  L.push(['m2',1185,'7:45','Dinner, window closes at 8','fuel']);
   if(stamp)L.push(['stamp',1230,'8:30','Derma stamp, scalp and beard','repair']);
   L.push(['bed',1320,'10:00','Wind down, bed by 11','repair']);
   return L;
