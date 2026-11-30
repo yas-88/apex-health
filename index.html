@@ -4730,13 +4730,14 @@ function qcMood(q,v){var all=lsGet(MH_KEY,{}),k=ymd(new Date());all[k]=all[k]||{
 function qcWeight(){var el=document.getElementById('qc-wt'),v=parseFloat(el&&el.value);if(!(v>60&&v<500))return;var k=ymd(new Date()),data=lsGet(WT_KEY,[]).filter(function(e){return e.d!==k;}),old=lsGet(WT_KEY,[]).filter(function(e){return e.d===k;})[0];var en={d:k,lb:Math.round(v*10)/10};if(old&&old.waist)en.waist=old.waist;data.push(en);data.sort(function(a,b){return a.d<b.d?-1:1;});lsSet(WT_KEY,data);qcEdit=false;qcRender();try{wtRender();}catch(e){}try{tdRender();}catch(e){}}
 function qcRender(){var el=document.getElementById('qc-card');if(!el)return;var k=ymd(new Date()),c=lsGet(MH_KEY,{})[k]||{},W=lsGet(WT_KEY,[]),w=W.filter(function(e){return e.d===k;})[0],last=W.length?W[W.length-1]:null,prev=null;
   for(var i=W.length-1;i>=0;i--){if(W[i].d<k){prev=W[i];break;}}
+  var sun=new Date().getDay()===0,c6=ymd(new Date(Date.now()-6*864e5)),showW=sun||!!w||!W.some(function(e){return e.d>=c6;});
   var done=c.mood&&c.energy;
   if(done&&!qcEdit){var dl=(w&&prev)?Math.round((w.lb-prev.lb)*10)/10:null;
     el.innerHTML='<button class="qc-sum" onclick="qcEdit=true;qcRender()"><i class="ti ti-circle-check"></i><span><b>Checked in</b> \u00b7 mood '+c.mood+', energy '+c.energy+(w?' \u00b7 '+w.lb+' lb'+(dl!=null&&dl!==0?' ('+(dl>0?'+':'')+dl+')':''):'')+'</span><em>Edit</em></button>';return;}
   var sc=function(q,lab){return '<div class="qc-q"><span>'+lab+'</span><div class="qc-s">'+[1,2,3,4,5].map(function(n){return '<button class="'+(c[q]===n?'on':'')+'" onclick="qcMood(\''+q+'\','+n+')" aria-label="'+lab+' '+n+'">'+n+'</button>';}).join('')+'</div></div>';};
   el.innerHTML='<div class="qc"><div class="qc-h">Quick check-in<span>1 is low, 5 is great</span></div>'+sc('mood','Mood')+sc('energy','Energy')+
-    '<div class="qc-q"><span>Weight</span><div class="qc-w"><input id="qc-wt" inputmode="decimal" placeholder="'+(last?last.lb:'lb')+'" value="'+(w?w.lb:'')+'" aria-label="Weight in pounds"><button onclick="qcWeight()">'+(w?'Update':'Save')+'</button></div></div>'+
-    '<div class="qc-f">Weight is optional on most days; once a week, same morning, is enough. Stress, sleep and notes live on the Mind page.</div></div>';}
+    (showW?'<div class="qc-q"><span>Weight</span><div class="qc-w"><input id="qc-wt" inputmode="decimal" placeholder="'+(last?last.lb:'lb')+'" value="'+(w?w.lb:'')+'" aria-label="Weight in pounds"><button onclick="qcWeight()">'+(w?'Update':'Save')+'</button></div></div>':'')+
+    '<div class="qc-f">'+(showW?(sun||w?'Weigh-in day: same morning, same scale. ':'No weigh-in in the last week, so it\u2019s here until you log one. '):'Weight shows on Sundays, or if a week passes without one. ')+'Stress, sleep and notes live on the Mind page.</div></div>';}
 function tdSched(now){
   var d=now.getDay(), wk=d>=1&&d<=5, tr=d>=1&&d<=4, stamp=d===1||d===4;
   var L=[];
