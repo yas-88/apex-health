@@ -5404,7 +5404,7 @@ function mvProgress(now){
   }
   try{var a=lsGet(TQ_KEY,{}),st=0,ac=0,back=(now.getDay()+6)%7;for(var i=0;i<=back;i++){var x=new Date(now);x.setDate(x.getDate()-i);var e=a[ymd(x)];if(e&&e.d&&e.d.train){if(TQ_SES&&TQ_SES[x.getDay()])st++;else ac++;}}
     if(st>=3||st+ac>=4)L.push([st+' strength session'+(st===1?'':'s')+' this week.',(ac?'Plus '+ac+' active day'+(ac===1?'':'s')+' outdoors. ':'')+'That is the rhythm working.','ember']);}catch(e){}
-  try{var st=bmState(),lost=st.lb0-st.lb;if(lost>=5){var mk=Math.floor(lost/5)*5;L.push(['Past the '+mk+' lb mark.','Steady loss, muscle kept. That is the plan.','confetti']);}}catch(e){}
+  try{var st=bmState(),wd=wtData(),lw=wd.length?wd[wd.length-1].lb:st.lb,ws0=(typeof wtStart==='function')?wtStart():null,lost=st.lb0-lw;if(lost>=5){var lr=Math.round(lost*10)/10,nx=(Math.floor(lost/5)+1)*5,tg=Math.round((nx-lost)*10)/10;L.push([lr+' lb down since '+((ws0&&ws0.when)||'you started')+'.','Next mark: '+nx+' lb, '+tg+' to go. Steady loss, muscle kept.','confetti']);}}catch(e){}
   try{var v=lsGet('tareeq-vitals',[]),sl=v.filter(function(x){return x.metric==='sleep_h';}).slice(-7);
     if(sl.length>=4){var av=sl.reduce(function(p,c){return p+(+c.value);},0)/sl.length;if(av>=7)L.push(['Averaging '+av.toFixed(1)+' hours of sleep.','Recovery is on track this week.','night']);}
     var stp=v.filter(function(x){return x.metric==='steps';}).slice(-28),tod=stp.filter(function(x){return x.d===ymd(now);})[0];
@@ -5457,7 +5457,7 @@ function mvBase(now){
   var L=[],h=now.getHours(),dow=now.getDay();
   try{var st=bmState();
     L.push(['Week '+st.wk+' on the path.','Every week you show up counts, including the easy ones.','ember']);
-    if(st.p>0.01){var lost=Math.round((st.lb0-st.lb)*10)/10;if(lost>0)L.push([lost+' lb lighter than where you started.','Slow and steady keeps the muscle.','confetti']);}
+    if(st.p>0.01){var lost=Math.round((st.lb0-st.lb)*10)/10;if(lost>0&&lost<5)L.push([lost+' lb lighter than where you started.','Slow and steady keeps the muscle.','confetti']);}
     if(st.wk>=8)L.push(['Two months of consistency builds real change.','The visceral fat usually goes first, before the mirror shows it.','ember']);
   }catch(e){}
   try{var v=lsGet('tareeq-vitals',[]),td=ymd(now),stp=v.filter(function(x){return x.metric==='steps';}),tod=stp.filter(function(x){return x.d===td;})[0];
