@@ -2252,7 +2252,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 
     <!-- ═══════════ PROTOCOL: OVERVIEW ═══════════ -->
     <div id="p-protocol" class="panel">
-      <div class="mv" id="mv" role="button" tabindex="0" aria-label="Encouragement. Tap for the next one." aria-live="polite" style="display:none"><div class="mv-glow"></div><div class="mv-fx" id="mv-fx"></div><div class="mv-t" id="mv-t"></div><div class="mv-dots" id="mv-dots" aria-hidden="true"></div></div><div id="sl-strip" style="display:none"></div>
+      <div class="mv" id="mv" role="button" tabindex="0" aria-label="Encouragement. Tap the left side to go back, the right side for the next one." aria-live="polite" style="display:none"><div class="mv-glow"></div><div class="mv-fx" id="mv-fx"></div><div class="mv-t" id="mv-t"></div><div class="mv-dots" id="mv-dots" aria-hidden="true"></div></div><div id="sl-strip" style="display:none"></div>
       <div class="today" id="today">
         <div class="td-top">
           <div><div class="td-time" id="td-time">--:--</div><div class="td-date" id="td-date"></div></div>
@@ -5530,9 +5530,12 @@ function mvApply(th){var el=document.getElementById('mv'),fx=document.getElement
 function mvShow(){var el=document.getElementById('mv'),t=document.getElementById('mv-t');if(!el||!t)return;
   try{localStorage.removeItem('tareeq-mv-hide');}catch(e){}
   MV.lines=mvLines();if(!MV.lines.length)return;el.style.display='';
-  var draw=function(){var n=MV.lines.length,i=MV.i%n,x=MV.lines[i];t.innerHTML=x[0]+(x[1]?'<small>'+x[1]+'</small>':'');mvApply(x[2]||'calm');var d=document.getElementById('mv-dots');if(d)d.innerHTML=n>1?MV.lines.map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>';}).join(''):'';};
-  var next=function(){t.classList.add('out');setTimeout(function(){MV.i++;draw();t.classList.remove('out');},450);};
-  el.onclick=next;el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}};
+  var draw=function(){var n=MV.lines.length,i=((MV.i%n)+n)%n,x=MV.lines[i];t.innerHTML=x[0]+(x[1]?'<small>'+x[1]+'</small>':'');mvApply(x[2]||'calm');var d=document.getElementById('mv-dots');if(d)d.innerHTML=n>1?MV.lines.map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>';}).join(''):'';};
+  var step=function(d){t.classList.add('out');setTimeout(function(){MV.i+=d;draw();t.classList.remove('out');},300);restart();};
+  var restart=function(){clearInterval(MV.t);var mo=document.documentElement.getAttribute('data-motion')||'full';if(mo==='off')return;MV.t=setInterval(function(){t.classList.add('out');setTimeout(function(){MV.i++;draw();t.classList.remove('out');},900);},14000);};
+  var sx=null,swiped=false;el.ontouchstart=function(e){sx=e.touches[0].clientX;swiped=false;};el.ontouchend=function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;step(dx<0?1:-1);}};
+  el.onclick=function(e){if(swiped){swiped=false;return;}var r=el.getBoundingClientRect();step(e.clientX-r.left<r.width/3?-1:1);};
+  el.onkeydown=function(e){if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}else if(e.key==='ArrowRight'||e.key==='Enter'||e.key===' '){e.preventDefault();step(1);}};
   draw();clearInterval(MV.t);
   var mo=document.documentElement.getAttribute('data-motion')||'full';if(mo==='off')return;
   MV.t=setInterval(function(){t.classList.add('out');setTimeout(function(){MV.i++;draw();t.classList.remove('out');},900);},14000);
