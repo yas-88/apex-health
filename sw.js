@@ -2,8 +2,10 @@
    Page: network first, but never waits more than 2 seconds. On a slow signal the saved copy opens right away,
    the fresh copy keeps downloading in the background, and the next open uses it. Offline, the saved copy opens.
    Fonts, icons, libraries: kept in a separate cache that survives app updates, so an update only re-downloads the page.
-   Bump VERSION for every app update. Bump STATIC only when a font, icon or vendor file changes. */
-var VERSION = 'tareeq-v64';
+   Bump VERSION for every app update with tools/bump.py, which also updates APP_VER in index.html and version.json.
+   The page checks version.json when it opens, when it comes back to the foreground and every 15 minutes, and reloads itself onto a new version.
+   Bump STATIC only when a font, icon or vendor file changes. */
+var VERSION = 'tareeq-v65';
 var STATIC = 'tareeq-static-1';
 var PAGE = ['./', 'index.html', 'manifest.webmanifest'];
 var ASSETS = ['fonts/fonts.css',
@@ -39,6 +41,7 @@ function savePage(res) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return; // Supabase API calls pass straight through
+  if (/\/version\.json$/.test(new URL(req.url).pathname)) return; // update check always goes to the network
   if (req.mode === 'navigate') {
     var net = fetch(req, { cache: 'no-store' }).then(function (res) {
       if (!res.ok) return res;

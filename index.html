@@ -707,6 +707,7 @@ html[data-motion="off"] .wr-c,html[data-motion="off"] .wr-sp i{animation:none}
 .fn-bact input{min-height:40px}
 .panel input[type=checkbox],.panel input[type=radio]{width:20px;height:20px;accent-color:var(--repair)}
 .mv{cursor:pointer;-webkit-tap-highlight-color:transparent}.mv-dots{position:relative;display:flex;justify-content:flex-start;gap:4px;margin-top:8px;pointer-events:none}.mv-dots i{width:5px;height:5px;border-radius:50%;background:var(--ink3);opacity:.35}.mv-dots i.on{opacity:1;background:var(--repair-dk)}
+.upd-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:20px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .lf-row{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:0.5px solid var(--bdr);background:none;padding:9px 0;font:inherit;font-size:13px;color:var(--ink2);text-align:left;cursor:pointer}
 .lf-row b{display:block;color:var(--ink)}.lf-row span{flex:1}.lf-row em{font-style:normal;font-size:11.5px;font-weight:600;border:0.5px solid;border-radius:20px;padding:3px 9px;white-space:nowrap}
 .lf-g{border-left:3px solid var(--c);padding:8px 0 8px 10px;margin-top:8px}.lf-gt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:600}.lf-gt span{font-size:10.5px;font-weight:700;color:color-mix(in srgb,var(--c) 72%,var(--ink));text-transform:uppercase;letter-spacing:.05em}.lf-gt .fn-x{margin-left:auto}
@@ -4996,6 +4997,27 @@ function anTopic(){var i;do{i=Math.floor(Math.random()*AN_TOPICS.length);}while(
 
 /* Offline: save the app on first visit so it opens without internet */
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+/* Auto-update: compare this page's version with the server's. If newer, fetch the new page into the offline cache,
+   update the worker and reload, but never while you're typing or have a sheet open. One reload attempt per version. */
+var APP_VER='tareeq-v65';
+(function(){var busy=false;
+  function safe(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;if(document.querySelector('.sheet.on,.sheet.open,.bb-sheet.on,.sr.on'))return false;return true;}
+  function toast(t){var d=document.createElement('div');d.className='upd-toast';d.textContent=t;document.body.appendChild(d);}
+  async function check(){if(busy||!navigator.onLine)return;busy=true;try{
+    var r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;var v=(await r.json()).v;if(!v||v===APP_VER)return;
+    var tried='';try{tried=sessionStorage.getItem('tareeq-upd')||'';}catch(e){}if(tried===v)return;
+    if(!safe()){return;}
+    try{sessionStorage.setItem('tareeq-upd',v);}catch(e){}
+    toast('Updating Tareeq\u2026');
+    try{var p=await fetch('index.html?t='+Date.now(),{cache:'no-store'});if(p.ok&&window.caches){var buf=await p.arrayBuffer(),ks=await caches.keys();for(var i=0;i<ks.length;i++){var c=await caches.open(ks[i]);if(await c.match('index.html'))await c.put('index.html',new Response(buf.slice(0),{headers:{'Content-Type':'text/html; charset=utf-8'}}));}}}catch(e){}
+    try{var reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)await reg.update();}catch(e){}
+    setTimeout(function(){location.reload();},400);
+  }catch(e){}finally{busy=false;}}
+  window.tqCheckUpdate=check;
+  window.addEventListener('load',function(){setTimeout(check,2500);});
+  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(check,300);});
+  setInterval(function(){if(document.visibilityState==='visible')check();},15*60*1000);
+})();
 
 /* ══════════════════════════════════════════════════════
    DAILY LOOP + MOTION (Nov 2026)
