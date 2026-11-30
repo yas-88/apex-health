@@ -5402,8 +5402,8 @@ function mvProgress(now){
     else if([50,100,150,200,250,300,400,500,600,700,800,900,1000,1500].indexOf(days)>-1)L.push(['Day '+days+'.','A round number. Every one of those days counted.','confetti']);
     if(now.getDate()===s.getDate()&&((now.getMonth()-s.getMonth()+12)%3===0)&&days>30)L.push(['Checkpoint day.','Review strength, sleep, self-relationship, then labs.','confetti']);
   }
-  try{var a=lsGet(TQ_KEY,{}),n=0;for(var i=0;i<7;i++){var x=new Date(now);x.setDate(x.getDate()-i);var e=a[ymd(x)];if(e&&e.d&&e.d.train)n++;}
-    if(n>=3)L.push([n+' training days this week.','That is the rhythm working.','ember']);}catch(e){}
+  try{var a=lsGet(TQ_KEY,{}),st=0,ac=0,back=(now.getDay()+6)%7;for(var i=0;i<=back;i++){var x=new Date(now);x.setDate(x.getDate()-i);var e=a[ymd(x)];if(e&&e.d&&e.d.train){if(TQ_SES&&TQ_SES[x.getDay()])st++;else ac++;}}
+    if(st>=3||st+ac>=4)L.push([st+' strength session'+(st===1?'':'s')+' this week.',(ac?'Plus '+ac+' active day'+(ac===1?'':'s')+' outdoors. ':'')+'That is the rhythm working.','ember']);}catch(e){}
   try{var st=bmState(),lost=st.lb0-st.lb;if(lost>=5){var mk=Math.floor(lost/5)*5;L.push(['Past the '+mk+' lb mark.','Steady loss, muscle kept. That is the plan.','confetti']);}}catch(e){}
   try{var v=lsGet('tareeq-vitals',[]),sl=v.filter(function(x){return x.metric==='sleep_h';}).slice(-7);
     if(sl.length>=4){var av=sl.reduce(function(p,c){return p+(+c.value);},0)/sl.length;if(av>=7)L.push(['Averaging '+av.toFixed(1)+' hours of sleep.','Recovery is on track this week.','night']);}
