@@ -706,6 +706,7 @@ html[data-motion="off"] .wr-c,html[data-motion="off"] .wr-sp i{animation:none}
 .su-ch,.ptab{min-height:40px}.ptab{font-size:12.5px}
 .fn-bact input{min-height:40px}
 .panel input[type=checkbox],.panel input[type=radio]{width:20px;height:20px;accent-color:var(--repair)}
+.mv{cursor:pointer;-webkit-tap-highlight-color:transparent}.mv-dots{position:relative;display:flex;justify-content:flex-start;gap:4px;margin-top:8px;pointer-events:none}.mv-dots i{width:5px;height:5px;border-radius:50%;background:var(--ink3);opacity:.35}.mv-dots i.on{opacity:1;background:var(--repair-dk)}
 .lf-row{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:0.5px solid var(--bdr);background:none;padding:9px 0;font:inherit;font-size:13px;color:var(--ink2);text-align:left;cursor:pointer}
 .lf-row b{display:block;color:var(--ink)}.lf-row span{flex:1}.lf-row em{font-style:normal;font-size:11.5px;font-weight:600;border:0.5px solid;border-radius:20px;padding:3px 9px;white-space:nowrap}
 .lf-g{border-left:3px solid var(--c);padding:8px 0 8px 10px;margin-top:8px}.lf-gt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:600}.lf-gt span{font-size:10.5px;font-weight:700;color:color-mix(in srgb,var(--c) 72%,var(--ink));text-transform:uppercase;letter-spacing:.05em}.lf-gt .fn-x{margin-left:auto}
@@ -2251,7 +2252,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
 
     <!-- ═══════════ PROTOCOL: OVERVIEW ═══════════ -->
     <div id="p-protocol" class="panel">
-      <div class="mv" id="mv" role="status" aria-live="polite" style="display:none"><div class="mv-glow"></div><div class="mv-fx" id="mv-fx"></div><div class="mv-t" id="mv-t"></div><button class="mv-x" onclick="mvHide()" aria-label="Hide for today">&#215;</button></div><div id="sl-strip" style="display:none"></div>
+      <div class="mv" id="mv" role="button" tabindex="0" aria-label="Encouragement. Tap for the next one." aria-live="polite" style="display:none"><div class="mv-glow"></div><div class="mv-fx" id="mv-fx"></div><div class="mv-t" id="mv-t"></div><div class="mv-dots" id="mv-dots" aria-hidden="true"></div></div><div id="sl-strip" style="display:none"></div>
       <div class="today" id="today">
         <div class="td-top">
           <div><div class="td-time" id="td-time">--:--</div><div class="td-date" id="td-date"></div></div>
@@ -5526,15 +5527,16 @@ function mvApply(th){var el=document.getElementById('mv'),fx=document.getElement
     fx.innerHTML=h;fx.classList.remove('out');},MV.th&&fx.childNodes.length?450:0);
 }
 function mvShow(){var el=document.getElementById('mv'),t=document.getElementById('mv-t');if(!el||!t)return;
-  try{if(lsGet('tareeq-mv-hide','')===ymd(new Date())){el.style.display='none';return;}}catch(e){}
+  try{localStorage.removeItem('tareeq-mv-hide');}catch(e){}
   MV.lines=mvLines();if(!MV.lines.length)return;el.style.display='';
-  var draw=function(){var x=MV.lines[MV.i%MV.lines.length];t.innerHTML=x[0]+(x[1]?'<small>'+x[1]+'</small>':'');mvApply(x[2]||'calm');};
+  var draw=function(){var n=MV.lines.length,i=MV.i%n,x=MV.lines[i];t.innerHTML=x[0]+(x[1]?'<small>'+x[1]+'</small>':'');mvApply(x[2]||'calm');var d=document.getElementById('mv-dots');if(d)d.innerHTML=n>1?MV.lines.map(function(_,k){return '<i'+(k===i?' class="on"':'')+'></i>';}).join(''):'';};
+  var next=function(){t.classList.add('out');setTimeout(function(){MV.i++;draw();t.classList.remove('out');},450);};
+  el.onclick=next;el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}};
   draw();clearInterval(MV.t);
   var mo=document.documentElement.getAttribute('data-motion')||'full';if(mo==='off')return;
   MV.t=setInterval(function(){t.classList.add('out');setTimeout(function(){MV.i++;draw();t.classList.remove('out');},900);},14000);
-  el.onclick=function(e){if(e.target.classList.contains('mv-x'))return;t.classList.add('out');setTimeout(function(){MV.i++;draw();t.classList.remove('out');},450);};
 }
-function mvHide(){try{lsSet('tareeq-mv-hide',ymd(new Date()));}catch(e){}var el=document.getElementById('mv');if(el)el.style.display='none';clearInterval(MV.t);}
+function mvHide(){return;try{lsSet('tareeq-mv-hide',ymd(new Date()));}catch(e){}var el=document.getElementById('mv');if(el)el.style.display='none';clearInterval(MV.t);}
 document.addEventListener('DOMContentLoaded',function(){setTimeout(mvShow,600);});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(mvShow,600);});
 
