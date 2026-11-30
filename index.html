@@ -189,7 +189,7 @@ html[data-scheme="seasonal"][data-tq-season="fw"][data-theme="dark"]{
 html{font-size:15px}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg2);color:var(--ink);line-height:1.65;min-height:100vh;padding:2rem 1rem 4rem;transition:background-color .3s ease,color .3s ease}
 
-.shell{max-width:880px;margin:0 auto;background:var(--bg);border-radius:var(--r2xl);border:0.5px solid var(--bdr2);box-shadow:var(--shell-shadow);overflow:hidden}
+.shell{max-width:880px;margin:0 auto;background:var(--bg);border-radius:var(--r2xl);border:0.5px solid var(--bdr2);box-shadow:var(--shell-shadow);overflow:hidden;overflow:clip}
 
 /* ══════════════════════════════════════════════════════
    HEADER
@@ -679,6 +679,33 @@ html[data-motion="off"] .wr-c,html[data-motion="off"] .wr-sp i{animation:none}
 .ms-g input{width:100%;box-sizing:border-box;min-width:0}
 .fn-tb td{white-space:nowrap}#fn-fc .fn-tg button{font-size:12px;padding-left:4px;padding-right:4px;overflow-wrap:normal;word-break:normal}.lf-row span{min-width:0;word-break:normal;overflow-wrap:break-word}.lf-bdh b{white-space:nowrap}#lf-gform{flex-wrap:wrap}#lf-gform input{flex:1 1 100%}#lf-gform select{flex:1 1 0}
 .dch text{fill:var(--ink3);font-size:11px;font-family:inherit}
+.dy-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dy-g label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--ink3)}
+.dy-g input{font:inherit;font-size:15px;padding:8px 9px;border-radius:10px;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);min-height:44px;box-sizing:border-box;width:100%}
+.tq-dial{cursor:pointer}
+.qc{border:0.5px solid var(--bdr2);border-radius:16px;padding:12px 14px;margin:12px 0 4px;background:var(--bg2)}
+.qc-h{display:flex;flex-wrap:wrap;gap:2px 8px;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:var(--ink)}.qc-h span{font-size:12px;font-weight:400;color:var(--ink3)}
+.qc-q{display:flex;flex-direction:column;gap:5px;margin-top:10px}.qc-q>span{font-size:12.5px;color:var(--ink2)}
+.qc-s{flex:1;min-width:0;display:flex;gap:5px}.qc-s button{flex:1;min-height:44px;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.qc-s button.on{background:var(--repair);border-color:var(--repair);color:var(--on-repair)}
+.qc-w{flex:1;min-width:0;display:flex;gap:6px}.qc-w input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;font:inherit;font-size:16px;padding:8px 10px;border-radius:12px;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink)}
+.qc-w button{min-height:44px;padding:0 16px;white-space:nowrap;border:0;border-radius:12px;background:var(--repair);color:var(--on-repair);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.qc-f{font-size:12px;color:var(--ink3);margin-top:10px;line-height:1.45}
+.qc-sum{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;margin:12px 0 4px;padding:10px 14px;border:0.5px solid var(--bdr2);border-radius:14px;background:var(--bg2);font:inherit;font-size:14px;color:var(--ink2);text-align:left;cursor:pointer}
+.qc-sum i{color:var(--repair-dk);font-size:20px}.qc-sum b{color:var(--ink)}.qc-sum span{flex:1}.qc-sum em{font-style:normal;font-size:13px;color:var(--repair-dk)}
+.td-tipx{display:none}.td-tipx.on{display:block}.td-tipb{display:block;min-height:36px;margin:-2px 0 6px auto;padding:4px 2px;border:0;background:none;font:inherit;font-size:13px;color:var(--repair-dk);cursor:pointer}
+.jc-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -4px 10px;padding:8px 4px;background:var(--bg);border-bottom:0.5px solid var(--bdr)}
+.jc-bar::-webkit-scrollbar{display:none}.jc-bar button{flex:0 0 auto;min-height:36px;padding:0 13px;border:0.5px solid var(--bdr2);border-radius:18px;background:var(--bg2);color:var(--ink2);font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.jc-bar button:active{background:var(--bg3)}
+.fold{max-height:240px;overflow:hidden;position:relative}.fold::after{content:'';position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+.fold.open{max-height:none}.fold.open::after{display:none}
+.fold-b{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin:4px 0 14px;border:0.5px solid var(--bdr2);border-radius:12px;background:var(--bg2);color:var(--repair-dk);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.fold-b[aria-expanded="true"] i{transform:rotate(180deg)}
+.fn-mini,.wt-stb,.bn-del,.mv-x,.fn-x,.td-tipb{position:relative}
+.fn-mini::after,.wt-stb::after,.bn-del::after,.fn-x::after,.td-tipb::after{content:'';position:absolute;top:50%;left:50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+.mv-x{min-width:44px;min-height:44px;top:0;right:0}
+.su-ch,.ptab{min-height:40px}.ptab{font-size:12.5px}
+.fn-bact input{min-height:40px}
+.panel input[type=checkbox],.panel input[type=radio]{width:20px;height:20px;accent-color:var(--repair)}
 .lf-row{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:0.5px solid var(--bdr);background:none;padding:9px 0;font:inherit;font-size:13px;color:var(--ink2);text-align:left;cursor:pointer}
 .lf-row b{display:block;color:var(--ink)}.lf-row span{flex:1}.lf-row em{font-style:normal;font-size:11.5px;font-weight:600;border:0.5px solid;border-radius:20px;padding:3px 9px;white-space:nowrap}
 .lf-g{border-left:3px solid var(--c);padding:8px 0 8px 10px;margin-top:8px}.lf-gt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:600}.lf-gt span{font-size:10.5px;font-weight:700;color:color-mix(in srgb,var(--c) 72%,var(--ink));text-transform:uppercase;letter-spacing:.05em}.lf-gt .fn-x{margin-left:auto}
@@ -1443,7 +1470,7 @@ body.tq-launch #today{animation:tq-rise .42s var(--tq-ease) .3s backwards}
 .tq-dial circle{fill:none;stroke-width:9}
 .tq-dial .d-fast{stroke:var(--bg4)}
 .tq-dial .d-eat{stroke:var(--repair);stroke-dasharray:0 100;transition:stroke-dasharray .9s var(--tq-ease) .15s}
-.tq-dial.drawn .d-eat{stroke-dasharray:25 100}
+.tq-dial.drawn .d-eat{stroke-dasharray:var(--dl,25) 100}
 .tq-dial .d-now{transform-origin:60px 60px;transition:transform .7s var(--tq-ease)}
 .tq-dial .d-now circle{fill:var(--ink);stroke:var(--bg);stroke-width:2.5}
 .tq-dial text{font-family:Inter,system-ui,sans-serif;font-size:8.5px;fill:var(--ink3);font-weight:500}
@@ -2234,9 +2261,10 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <div class="td-chips" id="td-chips"></div>
         <div id="td-tips"></div>
         <div id="tq-dial-today"></div>
+        <div id="qc-card"></div>
         <div class="td-sec tq-sech"><span>Your day</span><span>Tap to tick</span></div>
         <div id="td-day"></div>
-        <div class="td-sec">This week</div>
+        <div class="td-sec tq-sech"><span>This week</span><span>Days you ticked something</span></div>
         <div id="tq-week"></div>
         <div class="cs" id="td-week"></div>
         <div class="td-foot" id="td-foot"></div>
@@ -2981,6 +3009,8 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
     <div id="p-p-rhythm" class="panel">
       <div class="ibar"><i class="ti ti-info-circle"></i><span>The day and the year both have a shape in Vancouver, WA. Work with them instead of against them.</span></div>
 
+      <div class="ew" id="dy-anchor">My day</div>
+      <div class="card" id="dy-card"></div>
       <div class="ew">Daily rhythm</div>
       <div class="card tl">
         <div class="ex"><span class="exn"><span class="tag tag-fuel" style="margin-right:6px">Wake 6:30 to 7</span>Light first</span><span class="exs">10+ minutes outside or at a bright window before screens. Same wake time every day, weekends included</span></div>
@@ -4657,20 +4687,71 @@ async function tdFetch(force){
   }catch(e){}
   tdRender();
 }
+
+/* ---- My day: one source for the eating window and the day's times ---- */
+var DY_KEY='tareeq-day',DY_DEF={open:840,close:1200,m1:840,snk:1020,m2:1185,train:720,bed:1380};
+function dayCfg(){var c=lsGet(DY_KEY,null)||{},o={};for(var k in DY_DEF)o[k]=(c[k]!=null&&!isNaN(c[k]))?+c[k]:DY_DEF[k];if(o.close<=o.open)o.close=o.open+360;return o;}
+function dyHM(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),x=m%60,h12=h%12||12;return h12+':'+(x<10?'0':'')+x;}
+function dyAP(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),x=m%60,h12=h%12||12;return h12+(x?':'+(x<10?'0':'')+x:'')+(h<12?' am':' pm');}
+function dyIn(v){var p=String(v||'').split(':');return p.length<2?null:(+p[0])*60+(+p[1]);}
+function dyVal(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),x=m%60;return (h<10?'0':'')+h+':'+(x<10?'0':'')+x;}
+function dyLen(){var c=dayCfg();return (c.close-c.open)/60;}
+var DY_F=[['open','Window opens'],['close','Window closes'],['m1','First meal'],['snk','Snack'],['m2','Last meal'],['train','Training'],['bed','Bedtime']];
+function dyRender(){var el=document.getElementById('dy-card');if(!el)return;var c=dayCfg(),len=dyLen(),warn=[];
+  ['m1','snk','m2'].forEach(function(k){if(c[k]<c.open||c[k]>=c.close)warn.push(DY_F.filter(function(x){return x[0]===k;})[0][1]+' is outside the window');});
+  var gap=(c.bed-c.close)/60;if(gap<2)warn.push('Less than 2 hours from the window closing to bed');
+  el.innerHTML='<div class="cs">Every time in the app reads from here: the fasting dial, Your Day, the meal plan and the 150 g card. Change one, and everything moves with it.</div>'+
+   '<div class="dy-g">'+DY_F.map(function(x){return '<label>'+x[1]+'<input type="time" step="300" id="dy-'+x[0]+'" value="'+dyVal(c[x[0]])+'"></label>';}).join('')+'</div>'+
+   '<div class="cs" style="margin-top:8px"><b style="color:var(--ink)">'+(24-len)+':'+len+'</b> · fast '+dyAP(c.close)+' to '+dyAP(c.open)+', eat '+dyAP(c.open)+' to '+dyAP(c.close)+' · '+gap.toFixed(1).replace(/\.0$/,'')+' h from last bite to bed</div>'+
+   (warn.length?'<div class="cs" style="margin-top:6px;color:var(--fire-dk)">'+warn.join('. ')+'.</div>':'')+
+   '<div class="su-btns" style="margin-top:10px"><button class="cz-btn pri" onclick="dySave()"><i class="ti ti-check"></i> Save and apply</button><button class="cz-btn" onclick="dyReset()">Reset</button></div>';}
+function dySave(){var c={};DY_F.forEach(function(x){var v=dyIn(document.getElementById('dy-'+x[0]).value);if(v!=null)c[x[0]]=v;});if(c.close<=c.open){alertless('Window close must be after open.');return;}lsSet(DY_KEY,c);location.reload();}
+function dyReset(){try{localStorage.removeItem(DY_KEY);}catch(e){}location.reload();}
+function alertless(t){var el=document.getElementById('dy-card');if(el)el.insertAdjacentHTML('beforeend','<div class="cs" style="color:var(--fire-dk);margin-top:6px">'+t+'</div>');}
+/* Rewrite fixed text written for the default 2 to 8 pm day */
+function dyApplyText(){var c=dayCfg(),D=DY_DEF,len=dyLen(),dlen=(D.close-D.open)/60;
+  var same=true;for(var k in D)if(c[k]!==D[k])same=false;if(same)return;
+  var P=[[dyAP(D.close)+' to '+dyAP(D.open)+': Fast ('+(24-dlen)+' hr)',dyAP(c.close)+' to '+dyAP(c.open)+': Fast ('+(24-len)+' hr)'],
+   [dyAP(D.open)+' to '+dyAP(D.close)+': Eat ('+dlen+' hr)',dyAP(c.open)+' to '+dyAP(c.close)+': Eat ('+len+' hr)'],
+   ['First meal near 2 pm, Greek yogurt bowl around 5, dinner by 8 pm.','First meal near '+dyAP(c.m1)+', Greek yogurt bowl around '+dyAP(c.snk)+', dinner by '+dyAP(c.close)+'.'],
+   ['About 2 pm, first meal','About '+dyAP(c.m1)+', first meal'],['About 8 pm, last meal','About '+dyAP(c.m2)+', last meal'],['About 8 pm','About '+dyAP(c.m2)],
+   ['2:00 pm',dyAP(c.m1).replace(/^(\d+) /,'$1:00 ')],['Last meal by 8 pm','Last meal by '+dyAP(c.close)],['around 5 pm','around '+dyAP(c.snk)],
+   ['Lighter, 2 to 3 hours before bed','Lighter, about '+((c.bed-c.m2)/60).toFixed(1).replace(/\.0$/,'')+' hours before bed'],
+   ['18:6',(24-len)+':'+len],['18 hours fasting, 6 hours eating',(24-len)+' hours fasting, '+len+' hours eating']];
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,L=[];while((n=w.nextNode()))L.push(n);
+  L.forEach(function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;var t=n.nodeValue,o=t;P.forEach(function(x){if(t.indexOf(x[0])>=0)t=t.split(x[0]).join(x[1]);});if(t!==o)n.nodeValue=t;});
+  [].forEach.call(document.querySelectorAll('[aria-label]'),function(e){var t=e.getAttribute('aria-label'),o=t;P.forEach(function(x){if(t.indexOf(x[0])>=0)t=t.split(x[0]).join(x[1]);});if(t!==o)e.setAttribute('aria-label',t);});
+  [].forEach.call(document.querySelectorAll('.kpi'),function(k){var l=k.querySelector('.kpi-l'),nn=k.querySelector('.kpi-n');if(l&&nn&&/Daily fast/.test(l.textContent)&&nn.firstChild&&nn.firstChild.nodeType===3)nn.firstChild.nodeValue=String(24-len);});}
+
+/* ---- Quick check-in on Today: mood, energy, weight ---- */
+var qcEdit=false;
+function qcMood(q,v){var all=lsGet(MH_KEY,{}),k=ymd(new Date());all[k]=all[k]||{};all[k][q]=v;lsSet(MH_KEY,all);qcRender();try{tqBuzz(8);}catch(e){}}
+function qcWeight(){var el=document.getElementById('qc-wt'),v=parseFloat(el&&el.value);if(!(v>60&&v<500))return;var k=ymd(new Date()),data=lsGet(WT_KEY,[]).filter(function(e){return e.d!==k;}),old=lsGet(WT_KEY,[]).filter(function(e){return e.d===k;})[0];var en={d:k,lb:Math.round(v*10)/10};if(old&&old.waist)en.waist=old.waist;data.push(en);data.sort(function(a,b){return a.d<b.d?-1:1;});lsSet(WT_KEY,data);qcEdit=false;qcRender();try{wtRender();}catch(e){}try{tdRender();}catch(e){}}
+function qcRender(){var el=document.getElementById('qc-card');if(!el)return;var k=ymd(new Date()),c=lsGet(MH_KEY,{})[k]||{},W=lsGet(WT_KEY,[]),w=W.filter(function(e){return e.d===k;})[0],last=W.length?W[W.length-1]:null,prev=null;
+  for(var i=W.length-1;i>=0;i--){if(W[i].d<k){prev=W[i];break;}}
+  var done=c.mood&&c.energy;
+  if(done&&!qcEdit){var dl=(w&&prev)?Math.round((w.lb-prev.lb)*10)/10:null;
+    el.innerHTML='<button class="qc-sum" onclick="qcEdit=true;qcRender()"><i class="ti ti-circle-check"></i><span><b>Checked in</b> \u00b7 mood '+c.mood+', energy '+c.energy+(w?' \u00b7 '+w.lb+' lb'+(dl!=null&&dl!==0?' ('+(dl>0?'+':'')+dl+')':''):'')+'</span><em>Edit</em></button>';return;}
+  var sc=function(q,lab){return '<div class="qc-q"><span>'+lab+'</span><div class="qc-s">'+[1,2,3,4,5].map(function(n){return '<button class="'+(c[q]===n?'on':'')+'" onclick="qcMood(\''+q+'\','+n+')" aria-label="'+lab+' '+n+'">'+n+'</button>';}).join('')+'</div></div>';};
+  el.innerHTML='<div class="qc"><div class="qc-h">Quick check-in<span>1 is low, 5 is great</span></div>'+sc('mood','Mood')+sc('energy','Energy')+
+    '<div class="qc-q"><span>Weight</span><div class="qc-w"><input id="qc-wt" inputmode="decimal" placeholder="'+(last?last.lb:'lb')+'" value="'+(w?w.lb:'')+'" aria-label="Weight in pounds"><button onclick="qcWeight()">'+(w?'Update':'Save')+'</button></div></div>'+
+    '<div class="qc-f">Weight is optional on most days; once a week, same morning, is enough. Stress, sleep and notes live on the Mind page.</div></div>';}
 function tdSched(now){
   var d=now.getDay(), wk=d>=1&&d<=5, tr=d>=1&&d<=4, stamp=d===1||d===4;
   var L=[];
   if(wk)L.push([9*60,'9:00',((function(m){return m>=9||m<=2;})(new Date().getMonth())?'Binaural beats, shake plate, then light box with coffee':'Binaural beats, then shake plate')]);
   if(wk)L.push([10*60+30,'10:30','Stand and stretch, 2 min']);
-  if(tr)L.push([12*60,'12:00',stamp?'Train with onion on, then Nizoral wash':'Train, fasted']);
-  if(d===6)L.push([12*60,'Midday',tqSoccer()?'Soccer, then Nexxus wash (optional onion first)':'Long walk, hike, run, ride or swim, then mobility and Nexxus wash']);
-  L.push([14*60,'2:00',wk?'Shake plate flush, then first meal':'First meal']);
+  var C=dayCfg();
+  if(tr)L.push([C.train,dyHM(C.train),stamp?'Train with onion on, then Nizoral wash':'Train, fasted']);
+  if(d===6)L.push([C.train,'Midday',tqSoccer()?'Soccer, then Nexxus wash (optional onion first)':'Long walk, hike, run, ride or swim, then mobility and Nexxus wash']);
+  L.push([C.m1,dyHM(C.m1),wk?'Shake plate flush, then first meal':'First meal']);
   if(wk)L.push([15*60+30,'3:30','Stand and stretch, 2 min']);
   if(wk)L.push([16*60,'4:00','Shake plate desk break']);
-  L.push([17*60,'5:00','Greek yogurt bowl']);
-  L.push([19*60+45,'7:45','Dinner, window closes at 8']);
+  L.push([C.snk,dyHM(C.snk),'Greek yogurt bowl']);
+  L.push([C.m2,dyHM(C.m2),'Dinner, window closes at '+dyAP(C.close).replace(/ (am|pm)$/,'')]);
   if(stamp)L.push([20*60+30,'8:30','Derma stamp, scalp and beard']);
-  L.push([22*60,'10:00','Wind down, bed by 11']);
+  L.push([C.bed-60,dyHM(C.bed-60),'Wind down, bed by '+dyAP(C.bed).replace(/ (am|pm)$/,'')]);
+  L.sort(function(a,b){return a[0]-b[0];});
   return L;
 }
 function tdRender(){
@@ -4703,7 +4784,8 @@ function tdRender(){
     document.getElementById('td-foot').textContent='';
   }
   if(now.getDay()===0)tips.unshift(['calendar-event','Sunday: your weekly review is ready. <a href="#" onclick="bbGoPanel(\'p-week\');return false" style="color:var(--repair-dk)">Open it</a>']);
-  document.getElementById('td-tips').innerHTML=tips.map(function(t){return '<div class="td-tip"><i class="ti ti-'+t[0]+'"></i><span>'+t[1]+'</span></div>';}).join('');
+  var tipH=function(t,x){return '<div class="td-tip'+(x?' td-more':'')+'"><i class="ti ti-'+t[0]+'"></i><span>'+t[1]+'</span></div>';};
+  document.getElementById('td-tips').innerHTML=tips.length?tipH(tips[0])+(tips.length>1?'<div class="td-tipx" id="td-tipx">'+tips.slice(1).map(function(t){return tipH(t,1);}).join('')+'</div><button class="td-tipb" onclick="var x=document.getElementById(\'td-tipx\');x.classList.toggle(\'on\');this.textContent=x.classList.contains(\'on\')?\'Show less\':\''+(tips.length-1)+' more '+(tips.length===2?'tip':'tips')+'\'">'+(tips.length-1)+' more '+(tips.length===2?'tip':'tips')+'</button>':''):'';
   var mins=now.getHours()*60+now.getMinutes(), S=tdSched(now), next=S.filter(function(s){return s[0]>=mins-10;}).slice(0,3);
   var d=now.getDay(), hair=(d===1||d===4)?'Shampoo day: onion during training, wash, stamp at 8:30':d===6?(tqSoccer()?'Nexxus wash after soccer':'Nexxus wash after the long session'):(d===2||d===5)?'Rinse and conditioner. Oil blend off the scalp today':'Rinse and conditioner on the lengths';
   var nxt=null;for(var i=0;i<ALERTS.length;i++){if(ALERTS[i].d>=new Date(now.getFullYear(),now.getMonth(),now.getDate())&&ALERTS[i].k.slice(-2)!=='-b'){nxt=ALERTS[i];break;}}
@@ -4712,7 +4794,8 @@ function tdRender(){
   var wl=lsGet('tareeq-weight',[]), cut=ymd(new Date(Date.now()-6*86400000));wl.forEach(function(e){if(e.d>=cut)wt++;});
   document.getElementById('td-week').textContent='Check-ins on '+w7+' of the last 7 days · '+wt+' weigh-in'+(wt===1?'':'s')+(s7.length?' · sleep about '+(s7.reduce(function(x,y){return x+y;},0)/s7.length).toFixed(1)+' h':'')+'. Every bit counts.';
 }
-tdRender(); tdFetch(false); setInterval(function(){tdRender();},30000); setInterval(function(){tdFetch(false);},15*60000);
+(function(){try{if(lsGet('tareeq-mig-wt1129',0))return;var W=lsGet(WT_KEY,[]);if(!W.some(function(e){return e.d==='2026-11-29';})){W.push({d:'2026-11-29',lb:189});W.sort(function(a,b){return a.d<b.d?-1:1;});lsSet(WT_KEY,W);}lsSet('tareeq-mig-wt1129',1);}catch(e){}})();
+tdRender(); try{qcRender();}catch(e){} tdFetch(false); setInterval(function(){tdRender();},30000); setInterval(function(){tdFetch(false);},15*60000);
 window.addEventListener('online',function(){tdFetch(true);});
 
 /* ---------- Bottom bar, section sheets, quick log ---------- */
@@ -4804,7 +4887,7 @@ tvRender();
 window.addEventListener('DOMContentLoaded',function(){
 /* ---------- Cloud sync (Supabase, owner-only table) ---------- */
 var SB_URL='https://nvacylouzxbahpnwqcrc.supabase.co', SB_KEY='sb_publishable_lXCUQY2DzL0UhY8Pm-n3YQ_-WO6KS0E';
-var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-quran','tareeq-ram27','tareeq-gratitude','tareeq-intake','tareeq-protein-goal','tareeq-measure','tareeq-visit','tareeq-life','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
+var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-quran','tareeq-ram27','tareeq-gratitude','tareeq-intake','tareeq-protein-goal','tareeq-day','tareeq-measure','tareeq-visit','tareeq-life','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily'];
 var SB=null, SB_USER=null, acQ={}, acT=null, acLast=lsGet('tareeq-sync-last',null);
 try{ if(window.supabase&&window.supabase.createClient) SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}}); }catch(e){SB=null;}
 function acStamps(){return lsGet('tareeq-sync-stamps',{});}
@@ -4935,6 +5018,7 @@ var TQ_STK=[['Morning, in coffee',[['lth','L-theanine 200 mg']]],['All day, sipp
   ['Midday, with food',[['mv','Multivitamin with D3'],['fo','Fish oil'],['k2','Vitamin K2'],['ca','Calcium'],['pro','Probiotic']]],
   ['After dinner',[['avm','Avmacol'],['mg','Magnesium glycinate'],['ash','Ashwagandha'],['mt','Milk thistle'],['gar','Aged garlic'],['bso','Black seed oil']]]];
 var TQ_MEALS=[['m1','About 2 pm, first meal','After training, the bigger plate. Carbs go here.'],['snk','About 5 pm, Greek yogurt bowl','The third protein feeding inside the window.'],['m2','About 8 pm, last meal','Lighter. Same protein, fewer carbs.']];
+(function(){var C=dayCfg();TQ_MEALS[0][1]='About '+dyAP(C.m1)+', first meal';TQ_MEALS[1][1]='About '+dyAP(C.snk)+', '+TQ_MEALS[1][1].split(', ').slice(1).join(', ');TQ_MEALS[2][1]='About '+dyAP(C.m2)+', last meal';})();
 var TQ_CHECK='<span class="tq-box"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"/></svg></span>';
 
 function tqGet(day){var a=lsGet(TQ_KEY,{}),e=a[day]||{};return {d:e.d||{},s:e.s||{},k:e.k||{}};}
@@ -4946,19 +5030,20 @@ function tqFmt(m){var h=Math.floor(m/60),x=Math.round(m%60);return h?(h+' h '+(x
 
 /* The day's items: the same schedule the Today card already used, each tagged to a pillar */
 function tqSched(d){
-  var wk=d>=1&&d<=5,tr=d>=1&&d<=4,stamp=d===1||d===4,L=[];
+  var wk=d>=1&&d<=5,tr=d>=1&&d<=4,stamp=d===1||d===4,L=[],C=dayCfg();
   if(wk)L.push(['beats',540,'9:00',((function(m){return m>=9||m<=2;})(new Date().getMonth())?'Binaural beats, shake plate, then light box with coffee':'Binaural beats, then shake plate'),'ground']);
   if(wk)L.push(['st1',630,'10:30','Stand and stretch, 2 min','ground']);
-  if(tr)L.push(['train',720,'12:00',stamp?'Train with onion on: '+TQ_SES[d].n+', then Nizoral wash':'Train, fasted: '+TQ_SES[d].n,'fire']);
-  else L.push(['train',720,d===6?'Midday':'Today',d===6?(tqSoccer()?'Soccer, then Nexxus wash (optional onion first)':'Long walk, hike, run, ride or swim, then mobility and Nexxus wash'):TQ_OFF[d][0],'fire']);
-  L.push(['m1',840,'2:00',wk?'Shake plate flush, then first meal':'First meal','fuel']);
+  if(tr)L.push(['train',C.train,dyHM(C.train),stamp?'Train with onion on: '+TQ_SES[d].n+', then Nizoral wash':'Train, fasted: '+TQ_SES[d].n,'fire']);
+  else L.push(['train',C.train,d===6?'Midday':'Today',d===6?(tqSoccer()?'Soccer, then Nexxus wash (optional onion first)':'Long walk, hike, run, ride or swim, then mobility and Nexxus wash'):TQ_OFF[d][0],'fire']);
+  L.push(['m1',C.m1,dyHM(C.m1),wk?'Shake plate flush, then first meal':'First meal','fuel']);
   if(wk)L.push(['st2',870,'2:30','Stand and stretch, 2 min','ground']);
   if(wk)L.push(['plate',960,'4:00','Shake plate desk break','ground']);
   else L.push(['walk',960,'Today','Daily walk','ground']);
-  L.push(['snk',1020,'~5:00','Greek yogurt bowl','fuel']);
-  L.push(['m2',1185,'7:45','Dinner, window closes at 8','fuel']);
+  L.push(['snk',C.snk,'~'+dyHM(C.snk),'Greek yogurt bowl','fuel']);
+  L.push(['m2',C.m2,dyHM(C.m2),'Dinner, window closes at '+dyAP(C.close).replace(/ (am|pm)$/,''),'fuel']);
   if(stamp)L.push(['stamp',1230,'8:30','Derma stamp, scalp and beard','repair']);
-  L.push(['bed',1320,'10:00','Wind down, bed by 11','repair']);
+  L.push(['bed',C.bed-60,dyHM(C.bed-60),'Wind down, bed by '+dyAP(C.bed).replace(/ (am|pm)$/,''),'repair']);
+  L.sort(function(a,b){return a[1]-b[1];});
   return L;
 }
 function tqSetInfo(dow,E){var s=TQ_SES[dow];if(!s)return null;var all=s.ex.concat(s.fx),req=0,got=0;
@@ -4993,10 +5078,11 @@ function tqPaint(){
 }
 
 /* 18:6 dial */
-function tqDialHTML(){return '<div class="tq-dial"><svg viewBox="0 0 120 120" role="img" aria-label="18:6 fasting clock"><circle class="d-fast" cx="60" cy="60" r="44"/><circle class="d-eat" cx="60" cy="60" r="44" pathLength="100" transform="rotate(120 60 60)"/><text x="44" y="92" text-anchor="middle">2 pm</text><text x="38" y="48" text-anchor="middle">8 pm</text><g class="d-now"><circle cx="60" cy="16" r="6.5"/></g></svg><div><div class="tq-dk"></div><div class="tq-dbig"></div><div class="tq-dsub"></div></div></div>';}
+function dyLbl(m){var a=m/1440*2*Math.PI,r=31,x=60+r*Math.sin(a),y=60-r*Math.cos(a)+3.5;return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="middle">'+dyAP(m)+'</text>';}
+function tqDialHTML(){return '<div class="tq-dial"><svg viewBox="0 0 120 120" role="img" aria-label="18:6 fasting clock"><circle class="d-fast" cx="60" cy="60" r="44"/><circle class="d-eat" cx="60" cy="60" r="44" pathLength="100" transform="rotate('+(dayCfg().open/4-90)+' 60 60)" style="--dl:'+((dayCfg().close-dayCfg().open)/14.4)+'"/>'+dyLbl(dayCfg().open)+dyLbl(dayCfg().close)+'<g class="d-now"><circle cx="60" cy="16" r="6.5"/></g></svg><div><div class="tq-dk"></div><div class="tq-dbig"></div><div class="tq-dsub"></div></div></div>';}
 function tqDialPaint(){
-  var n=new Date(),m=n.getHours()*60+n.getMinutes(),eat=m>=840&&m<1200;
-  var big=eat?tqFmt(1200-m)+' left':tqFmt((m-1200+1440)%1440), sub=eat?'Closes at 8 pm.':'Window opens in '+tqFmt((840-m+1440)%1440)+', at 2 pm.';
+  var n=new Date(),m=n.getHours()*60+n.getMinutes(),C=dayCfg(),eat=m>=C.open&&m<C.close;
+  var big=eat?tqFmt(C.close-m)+' left':tqFmt((m-C.close+1440)%1440), sub=eat?'Closes at '+dyAP(C.close)+'.':'Window opens in '+tqFmt((C.open-m+1440)%1440)+', at '+dyAP(C.open)+'.';
   [].forEach.call(document.querySelectorAll('.tq-dial:not(.tq-clock)'),function(d){
     d.querySelector('.d-now').style.transform='rotate('+(m/1440*360)+'deg)';
     var k=d.querySelector('.tq-dk');k.textContent=eat?'Eating window':'Fasting';k.classList.toggle('eat',eat);
@@ -5198,7 +5284,7 @@ async function vtLoad(manual){var m=document.getElementById('vt-msg');var sb=win
   var since=new Date();since.setDate(since.getDate()-90);
   var r=await sb.from('tareeq_health').select('d,metric,value,updated_at').gte('d',ymd(since)).order('d');
   if(r.error){if(m)m.textContent='Couldn’t load: '+r.error.message;return;}
-  lsSet(VT_KEY,r.data||[]);if(m)m.textContent=manual?'Up to date.':'';vtAutoTrain(r.data||[]);vtRender();}
+  lsSet(VT_KEY,r.data||[]);try{var W=lsGet(WT_KEY,[]),have={},add=0;W.forEach(function(e){have[e.d]=1;});(r.data||[]).forEach(function(x){if(x.metric==='weight_lb'&&!have[x.d]){W.push({d:x.d,lb:Math.round(+x.value*10)/10,src:'health'});have[x.d]=1;add++;}});if(add){W.sort(function(a,b){return a.d<b.d?-1:1;});lsSet(WT_KEY,W);try{wtRender();}catch(e){}try{qcRender();}catch(e){}}}catch(e){}if(m)m.textContent=manual?'Up to date.':'';vtAutoTrain(r.data||[]);vtRender();}
 /* Mark a day trained from the watch: 20+ exercise minutes or a 15+ minute workout. Never un-marks. Last 14 days only. */
 function vtAutoTrain(rows){try{var cut=new Date();cut.setDate(cut.getDate()-14);var ck=ymd(cut),by={},n=0;
   rows.forEach(function(x){if(x.d<ck)return;var o=by[x.d]=by[x.d]||{};o[x.metric]=+x.value;});
@@ -7559,14 +7645,14 @@ function vpSet(k,val){var v=lsGet(VP_KEY,{});v[k]=val;lsSet(VP_KEY,v);vpRender()
 var PB_GOAL_KEY='tareeq-protein-goal';
 function pbGoal(){return +lsGet(PB_GOAL_KEY,150)||inTarget().hi;}
 var PB_M=[
- {k:'l',t:'2 pm',n:'Lunch, break the fast',aim:'55 to 65 g',o:[
+ {k:'l',tk:'m1',t:'2 pm',n:'Lunch, break the fast',aim:'55 to 65 g',o:[
    ['A','Eggs and chicken','4 eggs (about 25 g) and 4 oz cooked chicken breast or thigh (28 to 35 g), with greens and avocado or roasted vegetables.',57],
    ['B','Ground meat bowl','6 to 7 oz cooked lean beef, bison or turkey (44 to 52 g) over rice or greens, plus 2 eggs (about 12 g) or ¼ cup cheese (about 7 g).',58],
    ['C','Shake and eggs','1 scoop whey (about 24 g, check your label) in a cup of milk (8 g), with 3 eggs (about 18 g). Add collagen if you like, but don’t count it toward muscle.',50]]},
- {k:'s',t:'5 pm',n:'Bridge snack',aim:'25 to 35 g',o:[
+ {k:'s',tk:'snk',t:'5 pm',n:'Bridge snack',aim:'25 to 35 g',o:[
    ['A','Greek yogurt bowl','1 cup plain Greek yogurt (20 to 23 g), berries, and a small handful of pistachios, almonds or pumpkin seeds (5 to 7 g).',27],
    ['B','Yogurt plus whey','The same bowl with half a scoop of whey stirred in.',39]]},
- {k:'d',t:'8 pm',n:'Dinner, close the window',aim:'55 to 65 g',o:[
+ {k:'d',tk:'m2',t:'8 pm',n:'Dinner, close the window',aim:'55 to 65 g',o:[
    ['A','Fish','7 to 8 oz cooked salmon, cod or sturgeon (about 45 to 55 g), with quinoa, ½ cup lentils or roasted vegetables (8 to 10 g).',57],
    ['B','Steak or lamb','7 to 8 oz cooked sirloin or lamb kabobs (about 55 to 65 g for sirloin), a large salad, seeds or feta (6 to 8 g).',62]]}];
 function pbLog(mi,oi){var a=lsGet(IN_KEY,{}),t=ymd(new Date()),M=PB_M[mi],O=M.o[oi];a[t]=a[t]||{p:0,w:0};a[t].m=a[t].m||{};var prev=a[t].m[M.k];
@@ -7576,9 +7662,9 @@ function pbLog(mi,oi){var a=lsGet(IN_KEY,{}),t=ymd(new Date()),M=PB_M[mi],O=M.o[
 function pbSetGoal(v){v=parseInt(v,10);if(v>=60&&v<=300){lsSet(PB_GOAL_KEY,v);inRender();pbRender();}}
 function pbOpen(mi){var el=document.getElementById('pb-m'+mi);if(el)el.classList.toggle('open');}
 function pbRender(){var el=document.getElementById('pb-card');if(!el)return;var a=lsGet(IN_KEY,{}),t=ymd(new Date()),e=a[t]||{p:0},m=e.m||{},G=pbGoal(),h=new Date().getHours()+new Date().getMinutes()/60;
-  var nowIdx=h<14?0:h<17?1:h<20.5?2:-1;
-  var h2='<div class="cs">Three stops inside your 2 to 8 pm window. Tap the option you ate and it adds to today’s protein; tap it again to undo.</div>';
-  PB_M.forEach(function(M,mi){var pick=m[M.k];h2+='<div class="pb-m'+(pick!=null?' done':'')+(mi===nowIdx?' now':'')+'" id="pb-m'+mi+'"><button class="pb-h" onclick="pbOpen('+mi+')"><span class="pb-t" data-now="'+(h<14?'next':'now')+'">'+M.t+'</span><span class="pb-n">'+M.n+'<small>'+(pick!=null?M.o[pick][1]+', '+M.o[pick][3]+' g logged':'Aim for '+M.aim)+'</small></span><i class="ti ti-'+(pick!=null?'circle-check':'chevron-down')+'"></i></button><div class="pb-o">'+
+  var C=dayCfg();PB_M.forEach(function(M){M.t=dyAP(C[M.tk]);});var hm=h*60,nowIdx=hm<C.m1+60?0:hm<C.snk+60?1:hm<C.close+30?2:-1;
+  var h2='<div class="cs">Three stops inside your '+dyAP(C.open).replace(/ (am|pm)$/,'')+' to '+dyAP(C.close)+' window. Tap the option you ate and it adds to today’s protein; tap it again to undo.</div>';
+  PB_M.forEach(function(M,mi){var pick=m[M.k];h2+='<div class="pb-m'+(pick!=null?' done':'')+(mi===nowIdx?' now':'')+'" id="pb-m'+mi+'"><button class="pb-h" onclick="pbOpen('+mi+')"><span class="pb-t" data-now="'+(hm<C.open?'next':'now')+'">'+M.t+'</span><span class="pb-n">'+M.n+'<small>'+(pick!=null?M.o[pick][1]+', '+M.o[pick][3]+' g logged':'Aim for '+M.aim)+'</small></span><i class="ti ti-'+(pick!=null?'circle-check':'chevron-down')+'"></i></button><div class="pb-o">'+
     M.o.map(function(O,oi){return '<button class="pb-opt'+(pick===oi?' on':'')+'" onclick="pbLog('+mi+','+oi+')"><b>'+O[1]+' <em>~'+O[3]+' g</em></b><span>'+O[2]+'</span></button>';}).join('')+'</div></div>';});
   var tot=PB_M.reduce(function(s,M){return s+M.o[0][3];},0);
   h2+='<div class="pb-tips"><div class="ct" style="font-size:13.5px">What makes it work</div>'+
@@ -7783,8 +7869,37 @@ function roFireCalc(){var o=document.getElementById('ro-fout');if(!o)return;var 
 
 </script>
 <script>
+try{dyApplyText();}catch(e){}
+(function(){var _g=go;go=function(id,btn){_g(id,btn);if(id==='p-rhythm')try{dyRender();}catch(e){}};})();
+document.addEventListener('click',function(e){var d=e.target.closest&&e.target.closest('.tq-dial');if(d&&!d.classList.contains('tq-clock')){bbGoPanel('p-rhythm');setTimeout(function(){var a=document.getElementById('dy-anchor');if(a)a.scrollIntoView({block:'start'});},80);}});
+</script>
+<script>
 /* In-page links to another pillar (Continue to Fuel, Back to Fire, etc.) open at the top. */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button,a');if(!b||!b.closest('.panel'))return;var oc=b.getAttribute('onclick')||'';if(!/(^|[^a-zA-Z])go\(|bbGoPanel\(|setAppMode\(/.test(oc))return;setTimeout(function(){window.scrollTo({top:0,behavior:'instant'});},0);},false);
+</script>
+<script>
+/* Long pages: a sticky row of jump chips, and long reference sections folded until tapped. */
+(function(){
+var FOLD=['How to pray','Helpful to know','Tie each prayer to your day','After the prayer','On a job site','Screening plan to discuss','Hormones — read together','Ask for by name','Next draws','Small and rare','Your birth sky','Coming up in the sky','Servant leadership','Self-mastery','Emotional intelligence','Questions to ask','Where the records are','Patterns','Wash rotation','Amendments 11 to 27','Bill of Rights','What’s in season','What\'s in season'];
+function secs(p){return [].filter.call(p.querySelectorAll('.ew'),function(e){return e.parentNode===p&&!/^●/.test(e.textContent.trim());});}
+function label(e){var t=e.textContent.trim().replace(/\s*[·—(].*$/,'').replace(/^Next draws.*/,'Next draws');return t.length>24?t.slice(0,22).replace(/\s+\S*$/,'')+'…':t;}
+function fold(p){secs(p).forEach(function(e){if(e.dataset.fold)return;var t=e.textContent.trim();if(!FOLD.some(function(f){return t.indexOf(f)===0;}))return;
+  var n=e.nextElementSibling,L=[];while(n&&!n.classList.contains('ew')&&!n.classList.contains('jc-bar')){L.push(n);n=n.nextElementSibling;}
+  if(!L.length)return;var h=L.reduce(function(a,x){return a+x.offsetHeight;},0);if(h<520)return;
+  var w=document.createElement('div');w.className='fold';e.after(w);L.forEach(function(x){w.appendChild(x);});
+  var b=document.createElement('button');b.className='fold-b';b.innerHTML='<span>Show all</span><i class="ti ti-chevron-down"></i>';b.setAttribute('aria-expanded','false');
+  b.onclick=function(){var o=w.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('span').textContent=o?'Show less':'Show all';if(!o)e.scrollIntoView({block:'start'});};
+  w.after(b);e.dataset.fold=1;});}
+function chips(p){if(p.querySelector('.jc-bar'))return;var S=secs(p);if(S.length<4||p.scrollHeight<3500)return;
+  S.forEach(function(e,i){if(!e.id)e.id=p.id+'-s'+i;});
+  var bar=document.createElement('div');bar.className='jc-bar';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Jump to a section');
+  bar.innerHTML=S.map(function(e){return '<button data-t="'+e.id+'">'+label(e)+'</button>';}).join('');
+  bar.onclick=function(ev){var b=ev.target.closest('button');if(!b)return;var t=document.getElementById(b.dataset.t);if(!t)return;var y=t.getBoundingClientRect().top+scrollY-bar.offsetHeight-(parseFloat(getComputedStyle(bar).top)||0)-8;window.scrollTo({top:y,behavior:'smooth'});};
+  var first=p.firstElementChild;if(first&&first.classList.contains('ibar'))first.after(bar);else p.prepend(bar);}
+function run(){var p=document.querySelector('.panel.on');if(!p)return;try{fold(p);chips(p);}catch(e){}}
+var _g=go;go=function(id,btn){_g(id,btn);setTimeout(run,350);};
+window.addEventListener('load',function(){setTimeout(run,900);});
+})();
 </script>
 </body>
 </html>
