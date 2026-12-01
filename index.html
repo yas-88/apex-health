@@ -3961,7 +3961,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
       <div class="card tl">
         <div class="ex"><span class="exn"><span class="tag tag-ground" style="margin-right:6px">July</span>Annual physical + yearly labs<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Blood pressure, weight, and the Baseline panel labs. Alert 2 weeks out to book</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-fire" style="margin-right:6px">Mid-Oct</span>Flu shot<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Every year. Reminder Oct 1 to book</span></div>
-        <div class="ex"><span class="exn"><span class="tag tag-repair" style="margin-right:6px">Dec 7</span>Dentist, cleaning + exam<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">10:20 am. Now every 3 months; likely every 6 months after this visit. Ask for three numbers: deepest pocket (mm), sites at 4 mm or more, and bleeding on probing (%). Ask which tooth the lower-left cavity is on and whether the cold and warm sensitivity changes the plan. Log it all in the Dental chart below. Book the next visit before you leave and tell Claude the date</span></div>
+        <div class="ex"><span class="exn"><span class="tag tag-repair" style="margin-right:6px">Dec 7</span>Dentist, cleaning + exam<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">10:20 am. Now every 3 months; likely every 6 months after this visit. Ask: (1) deepest pocket, sites at 4 mm+, bleeding %, and which sites, including around the wisdom teeth; (2) better or worse than the last chart; (3) any bone loss on X-rays, where, and is it stable; (4) does any site need the periodontist or a regeneration consult; (5) which tooth the lower-left cavity is on and the plan, given cold and warm sensitivity; (6) keep the prescription paste, and spit without rinsing?; (7) is whitening safe for me after the cavity is fixed, and which kind; (8) 3 or 6 months between cleanings. Log the numbers in the Dental chart below. Book the next visit before you leave and tell Claude the date</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-n" style="margin-right:6px">Aug 2028</span>Baseline eye exam</span><span class="exs">No glasses, no problems, so nothing needed now. A full eye exam when you turn 40 (Aug 20, 2028), then as the eye doctor advises. Sooner for any change in vision</span></div>
       </div>
 
@@ -4261,7 +4261,7 @@ var CP=(function(){
     ['2028-08-20','Turning 40','Book a baseline eye exam; ask for a 10-year heart risk score at the next physical.'],
     ['2026-12-14','Message Dr. Chikere','Ask him to place the January and April lab orders.'],
     ['2026-12-28','Hair & beard photos','Dry hair, no product, bright even light. Same angles as Nov 2.'],
-    ['2026-12-07','Dentist at 10:20 am','Ask for pocket depths, sites at 4 mm+, bleeding %, and the lower-left cavity plan. Book the next one before you leave.'],
+    ['2026-12-07','Dentist at 10:20 am','8 questions in Preventive: pockets, bone on X-rays, the lower-left cavity, fluoride, whitening, recall. Book the next one before you leave.'],
     ['2027-01-25','Hair & beard photos','Dry hair, no product, bright even light. Last set before the day-90 verdict.'],
     ['2034-09-16','Tdap booster due','10 years since Sep 16, 2024. Ask at your next visit.'],
     ['2027-01-26','Lab draw window','Fasted, before 10 am. Garlic and black seed since Nov 2026; your doctor should know.'],
@@ -5007,7 +5007,7 @@ function anTopic(){var i;do{i=Math.floor(Math.random()*AN_TOPICS.length);}while(
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 /* Auto-update: compare this page's version with the server's. If newer, fetch the new page into the offline cache,
    update the worker and reload, but never while you're typing or have a sheet open. One reload attempt per version. */
-var APP_VER='tareeq-v69';
+var APP_VER='tareeq-v70';
 (function(){var busy=false;
   function safe(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;if(document.querySelector('.sheet.on,.sheet.open,.bb-sheet.on,.sr.on'))return false;return true;}
   function toast(t){var d=document.createElement('div');d.className='upd-toast';d.textContent=t;document.body.appendChild(d);}
