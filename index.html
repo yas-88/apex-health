@@ -728,7 +728,7 @@ html[data-motion="off"] .wr-c,html[data-motion="off"] .wr-sp i{animation:none}
 .pb-tips{border-top:0.5px solid var(--bdr);margin-top:10px;padding-top:10px}.pb-tips p{font-size:13px;line-height:1.5;color:var(--ink2);margin:6px 0}.pb-tips b{color:var(--ink)}
 .in-btns{display:flex;gap:6px;margin-top:6px}.in-btns button{flex:1;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.in-btns button.u{flex:.8;white-space:nowrap;color:var(--ink3);font-weight:500}
 .in-btns button:active{transform:scale(.96)}
-.dn-svg{width:100%;height:auto;display:block;margin-top:8px}.dn-t:active rect{opacity:.7}
+.dn-svg{width:100%;height:auto;display:block;margin-top:8px}.dn-st{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.dn-st button{white-space:nowrap;min-width:0;padding-left:4px;padding-right:4px}.dn-t:active rect{opacity:.7}
 .ms-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ms-g label{display:flex;flex-direction:column;font-size:11.5px;color:var(--ink3);gap:3px}
 .ms-g input{font:inherit;font-size:14px;padding:7px 9px;border-radius:9px;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink)}
 .wd-nav .wd-next{flex:1;margin-top:0;animation:none}
@@ -5003,7 +5003,7 @@ function anTopic(){var i;do{i=Math.floor(Math.random()*AN_TOPICS.length);}while(
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 /* Auto-update: compare this page's version with the server's. If newer, fetch the new page into the offline cache,
    update the worker and reload, but never while you're typing or have a sheet open. One reload attempt per version. */
-var APP_VER='tareeq-v67';
+var APP_VER='tareeq-v68';
 (function(){var busy=false;
   function safe(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;if(document.querySelector('.sheet.on,.sheet.open,.bb-sheet.on,.sr.on'))return false;return true;}
   function toast(t){var d=document.createElement('div');d.className='upd-toast';d.textContent=t;document.body.appendChild(d);}
@@ -7637,7 +7637,7 @@ function inRender(){var el=document.getElementById('in-card');if(!el)return;var 
     '<div class="wr-sp" style="--c:var(--fire);margin-top:10px">'+days.map(function(x){return '<i class="'+(x.p?'':'z')+'" style="height:'+Math.max(8,Math.min(100,x.p/T.hi*100))+'%"></i>';}).join('')+'</div><div class="cs">Protein, last 7 days. A shake is about 25 to 40 g; a palm of meat or fish about 25 to 30 g.</div>'+
     '<div class="rk-cite" style="margin-top:6px">Water: the National Academies set adequate intake for men at 3.7 L of total water a day, about 3 L of it from drinks (coffee and tea count). More on training and hot days.</div>';}
 /* ---- Dental: tooth chart, visit numbers, sensitivity log ---- */
-var DN_KEY='tareeq-dental',DN_SEL=null;
+var DN_KEY='tareeq-dental',DN_SEL=null,DN_MSG='';
 var DN_TY=['M3','M2','M1','P2','P1','C','I2','I1','I1','I2','C','P1','P2','M1','M2','M3'];
 var DN_NM={M3:'third molar (wisdom)',M2:'second molar',M1:'first molar',P2:'second premolar',P1:'first premolar',C:'canine',I2:'lateral incisor',I1:'central incisor'};
 var DN_W={M3:22,M2:22,M1:23,P2:18,P1:18,C:17,I2:15,I1:16};
@@ -7656,9 +7656,11 @@ function dnSvg(o){var gap=1,half=151,x0=(340-2*half-15*gap)/2,mid=x0+half+gap*7.
       if(t&&t.pk)h+='<text x="'+(x+w/2)+'" y="'+(y+23)+'" font-size="10" font-weight="600" text-anchor="middle" fill="var(--ink)">'+t.pk+'</text>';
       h+='<text x="'+(x+w/2)+'" y="'+(up?y-4:y+50)+'" font-size="8" text-anchor="middle" fill="var(--ink3)">'+n+'</text></g>';x+=w+gap;}});
   return h+'</svg>';}
-function dnPick(n){DN_SEL=DN_SEL===n?null:n;dnRender();}
-function dnTooth(f,v){if(!DN_SEL)return;var o=dnGet(),t=o.t[DN_SEL]||{};if(f==='pk'){v=parseInt(v,10);if(v>0&&v<16)t.pk=v;else delete t.pk;}else t.st=v;o.t[DN_SEL]=t;
-  if(!t.pk&&(!t.st||t.st==='ok'))delete o.t[DN_SEL];dnSet(o);}
+function dnPick(n){DN_SEL=DN_SEL===n?null:n;DN_MSG='';dnRender();}
+function dnTooth(f,v){if(!DN_SEL)return;var n=DN_SEL,o=dnGet(),t=o.t[n]||{};if(f==='pk'){var x=parseInt(String(v).trim(),10);if(x>0&&x<16)t.pk=x;}else t.st=v;o.t[n]=t;
+  if(!t.pk&&(!t.st||t.st==='ok'))delete o.t[n];
+  if(f==='pk'){var lb=DN_ST.filter(function(z){return z[0]===(t.st||'ok');})[0][1].toLowerCase();DN_MSG='Saved #'+n+': '+lb+(t.pk?', deepest pocket '+t.pk+' mm':'')+'.';DN_SEL=null;}
+  dnSet(o);}
 function dnVisit(){var g=function(id){return document.getElementById(id).value;},r={d:g('dn-d')||ymd(new Date())},pk=parseFloat(g('dn-pk')),n4=parseInt(g('dn-n4'),10),bop=parseFloat(g('dn-bop')),nt=g('dn-nt').trim();
   if(pk>0)r.pk=pk;if(n4>=0)r.n4=n4;if(bop>=0&&bop<=100)r.bop=bop;if(nt)r.nt=nt;if(r.pk==null&&r.n4==null&&r.bop==null&&!nt)return;
   var o=dnGet();o.v=o.v.filter(function(x){return x.d!==r.d;});o.v.push(r);o.v.sort(function(a,b){return a.d<b.d?-1:1;});dnSet(o);}
@@ -7667,8 +7669,9 @@ function dnUndo(){var o=dnGet();o.s.pop();dnSet(o);}
 function dnRender(){var el=document.getElementById('dn-card');if(!el)return;var o=dnGet(),h='';
   h+='<div class="cs">Tap a tooth to mark it and log its deepest pocket in mm. Numbers follow the US Universal system your dentist uses: 1 to 16 across the top from your right, 17 to 32 across the bottom from your left.</div>'+dnSvg(o);
   h+='<div class="ln-leg" style="justify-content:flex-start;flex-wrap:wrap"><span style="--c:#4caf78">1 to 3 mm</span><span style="--c:#d9a23a">4 mm or cavity</span><span style="--c:#d2553f">5 mm+</span><span style="--c:var(--fuel)">Watching</span></div>';
-  if(DN_SEL){var t=o.t[DN_SEL]||{};h+='<div class="card" style="margin:8px 0 0;background:var(--bg2)"><div class="ct">'+dnName(DN_SEL)+'</div><div class="in-btns" style="flex-wrap:wrap">'+DN_ST.map(function(s){return '<button class="'+((t.st||'ok')===s[0]?'':'u')+'" onclick="dnTooth(\'st\',\''+s[0]+'\')">'+s[1]+'</button>';}).join('')+'</div>'+
+  if(DN_SEL){var t=o.t[DN_SEL]||{};h+='<div class="card" style="margin:8px 0 0;background:var(--bg2)"><div class="ct">'+dnName(DN_SEL)+'</div><div class="in-btns dn-st">'+DN_ST.map(function(s){return '<button class="'+((t.st||'ok')===s[0]?'':'u')+'" onclick="dnTooth(\'st\',\''+s[0]+'\')">'+s[1]+'</button>';}).join('')+'</div><div class="cs">Status saves when you tap it. Add a pocket depth if you have one, then Save.</div>'+
     '<div class="wt-form" style="margin-top:6px"><input id="dn-tpk" inputmode="numeric" placeholder="Deepest pocket, mm" value="'+(t.pk||'')+'"><button class="btn pr" onclick="dnTooth(\'pk\',document.getElementById(\'dn-tpk\').value)">Save</button></div></div>';}
+  if(DN_MSG)h+='<div class="cs" style="margin-top:8px;color:var(--ink)"><i class="ti ti-check"></i> '+DN_MSG+'</div>';
   var w=Object.keys(o.t).filter(function(k){return o.t[k].st&&o.t[k].st!=='ok';}).map(Number).sort(function(a,b){return a-b;});
   if(w.length)h+='<div class="cs" style="margin-top:8px">'+w.map(function(n){var s=DN_ST.filter(function(x){return x[0]===o.t[n].st;})[0];return '<b style="color:var(--ink)">'+dnName(n)+'</b>: '+s[1].toLowerCase();}).join('<br>')+'</div>';
   h+='<div class="ew" style="margin-top:14px">Exam numbers, per visit</div><div class="ms-g"><label>Deepest pocket, mm<input id="dn-pk" inputmode="decimal"></label><label>Sites at 4 mm+<input id="dn-n4" inputmode="numeric"></label><label>Bleeding on probing, %<input id="dn-bop" inputmode="decimal"></label><label>Notes<input id="dn-nt" placeholder="Cavities, X-rays, advice"></label></div>'+
