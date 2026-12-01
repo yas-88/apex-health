@@ -4030,17 +4030,19 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <div class="ex"><span class="exn"><span class="tag tag-ground" style="margin-right:6px">Dec 14</span>Message Dr. Chikere<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Ask him to place the Jan and Apr lab orders</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-fire" style="margin-right:6px">Jan 20</span>6-month checkpoint<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Dead hang progress is the target; pull-up work joins the new week in March. Review, list the stalled lifts, and draft the new week: swap exercises, change rep ranges, build in a deload, plan past the 30 lb dumbbell</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-ground" style="margin-right:6px">Jan 26</span>Lab draw window<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Fasted, before 10 am. Lipids, vitamin D, A1c, estradiol, hs-CRP, iron, folate, fasting insulin</span></div>
-        <div class="ex"><span class="exn"><span class="tag tag-n" style="margin-right:6px">Jan 31</span>Hair &amp; beard verdict<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Day 90. Compare Nov 2 and Jan 25 photos. Is the stamp plus rosemary enough, or time to ask a dermatologist about minoxidil?</span></div>
+        <div class="ex"><span class="exn"><span class="tag tag-n" style="margin-right:6px">Jan 31</span>Hair &amp; beard progress check<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Day 90. Compare Nov 2 and Jan 25 photos. Too early to judge: in the rosemary trial, nothing changed at 3 months. Look for less shedding and fine new hairs</span></div>
 
         <div class="ex"><span class="exn"><span class="tag tag-fire" style="margin-right:6px">Mar 15</span>New training week starts<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">First Monday after Eid (expected Mar 9 or 10). The current week runs through Ramadan, lighter, then the new one begins fresh</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-ground" style="margin-right:6px">Apr 15</span>Soccer back yet?<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Usually mid to late spring, once the fields dry out. Saturday switches back from the long walk, hike or swim</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-fire" style="margin-right:6px">Apr 20</span>9-month checkpoint<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Quarterly review</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-ground" style="margin-right:6px">Apr 27</span>Hormone draw window<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Total and free T, SHBG, LH, FSH. Pause the multivitamin 3 days before</span></div>
+        <div class="ex"><span class="exn"><span class="tag tag-n" style="margin-right:6px">May 2</span>Hair &amp; beard, 6-month check<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Photo set that day, same light and angles. Compare with Nov 2. Keep the routine either way; the decision comes at 1 year</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-fire" style="margin-right:6px">Jul 20</span>1-year checkpoint + program review<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Full review of the training week, not just the numbers</span></div>
       </div>
 
       <div class="ew">After year 1</div>
       <div class="card tl">
+        <div class="ex"><span class="exn"><span class="tag tag-n" style="margin-right:6px">Nov 2, 2027</span>Hair &amp; beard, 1-year verdict<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Photo set, then compare Nov 2, 2026, May 2 and today. Improvement: keep going. None: talk to a dermatologist about next steps</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-fire" style="margin-right:6px">Quarterly</span>Checkpoint on the 20th<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Oct, Jan, Apr, Jul. Rolling, no end date</span></div>
         <div class="ex"><span class="exn"><span class="tag tag-ground" style="margin-right:6px">Each July</span>Annual physical + yearly labs<span class="tag tag-repair" style="margin-left:6px">On calendar</span></span><span class="exs">Every July. Alert 2 weeks out to book</span></div>
       </div>
@@ -4265,7 +4267,9 @@ var CP=(function(){
     ['2027-01-26','Lab draw window','Fasted, before 10 am. Garlic and black seed since Nov 2026; your doctor should know.'],
     ['2027-03-15','New training week starts','First Monday after Eid. The current week ran through Ramadan; the lighter month doubles as a deload.'],
     ['2027-04-15','Soccer back yet?','If the fields are dry and the group is playing, Saturday goes back to soccer. Tell Claude the date.'],
-    ['2027-01-31','Hair & beard verdict','Compare Nov 2 and Jan 25. Stamp and rosemary enough, or ask a dermatologist about minoxidil?'],
+    ['2027-01-31','Hair & beard progress check','Compare Nov 2 and Jan 25. Too early to judge; look for less shedding and fine new hairs.'],
+    ['2027-05-02','Hair & beard, 6-month check','Photo set today, same light and angles. Compare with Nov 2. Keep the routine; the decision is at 1 year.'],
+    ['2027-11-02','Hair & beard, 1-year verdict','Photo set, then compare Nov 2 2026, May 2 and today. No improvement: see a dermatologist about next steps.'],
     ['2027-04-27','Hormone draw window','Fasted, before 10 am. Multivitamin paused 3 days before.'],
   ];
   var yEnd=new Date().getFullYear()+3;
@@ -5003,7 +5007,7 @@ function anTopic(){var i;do{i=Math.floor(Math.random()*AN_TOPICS.length);}while(
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 /* Auto-update: compare this page's version with the server's. If newer, fetch the new page into the offline cache,
    update the worker and reload, but never while you're typing or have a sheet open. One reload attempt per version. */
-var APP_VER='tareeq-v68';
+var APP_VER='tareeq-v69';
 (function(){var busy=false;
   function safe(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;if(document.querySelector('.sheet.on,.sheet.open,.bb-sheet.on,.sr.on'))return false;return true;}
   function toast(t){var d=document.createElement('div');d.className='upd-toast';d.textContent=t;document.body.appendChild(d);}
