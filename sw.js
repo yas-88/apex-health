@@ -5,7 +5,7 @@
    Bump VERSION for every app update with tools/bump.py, which also updates APP_VER in index.html and version.json.
    The page checks version.json when it opens, when it comes back to the foreground and every 15 minutes, and reloads itself onto a new version.
    Bump STATIC only when a font, icon or vendor file changes. */
-var VERSION = 'tareeq-v66';
+var VERSION = 'tareeq-v67';
 var STATIC = 'tareeq-static-1';
 var PAGE = ['./', 'index.html', 'manifest.webmanifest'];
 var ASSETS = ['fonts/fonts.css',
