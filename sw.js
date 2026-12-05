@@ -5,7 +5,7 @@
    Bump VERSION for every app update with tools/bump.py, which also updates APP_VER in index.html and version.json.
    The page checks version.json when it opens, when it comes back to the foreground and every 15 minutes, and reloads itself onto a new version.
    Bump STATIC only when a font, icon or vendor file changes. */
-var VERSION = 'tareeq-v72';
+var VERSION = 'tareeq-v73';
 var STATIC = 'tareeq-static-1';
 var PAGE = ['./', 'index.html', 'manifest.webmanifest'];
 var ASSETS = ['fonts/fonts.css',
@@ -13,7 +13,7 @@ var ASSETS = ['fonts/fonts.css',
   'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2',
   'fonts/dm-serif-display-latin-400-normal.woff2', 'fonts/dm-serif-display-latin-400-italic.woff2',
   'fonts/noto-naskh-arabic-arabic-400-normal.woff2', 'fonts/noto-naskh-arabic-arabic-500-normal.woff2',
-  'fonts/tabler-icons-sub.woff2', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'vendor/supabase.js', 'vendor/astronomy.min.js'];
+  'fonts/tabler-icons-sub.woff2', 'apple-touch-icon.png', 'bike.jpg', 'icon-192.png', 'icon-512.png', 'vendor/supabase.js', 'vendor/astronomy.min.js'];
 var WAIT_MS = 2000;
 
 self.addEventListener('install', function (e) {
