@@ -2681,6 +2681,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <div class="cb" style="margin-top:6px"><strong>Mobility, ~10 min, after:</strong> hip flexor lunge stretch and hamstring stretch (45 sec a side), open-book thoracic rotations (8 a side), a 60-second deep squat hold, calf stretch on a step.</div>
         <div class="cb" style="margin-top:6px"><strong>Steam, optional:</strong> the garage enclosure, 10 to 15 minutes. A big glass of water before and after, no alcohol beforehand, and out right away if you feel dizzy. Saturday only; Sunday is the fast day.</div>
       </div>
+      <div class="card" id="rd-card"></div>
       <div class="card wkc wk-reset">
         <div class="ch"><div class="ci" style="background:var(--bg3)"><i class="ti ti-mountain" style="color:var(--ink3)"></i></div><div><div class="ct">Sun — Outdoors + reset</div><div class="cs">Hike or an easy day</div></div><span class="tag tag-n" style="margin-left:auto">Play</span></div>
         <div class="cb">A hike or an easy day outside. The weekly 24-hour fast lands here. Water, salt, electrolytes maintained.</div>
@@ -4898,7 +4899,7 @@ tvRender();
 window.addEventListener('DOMContentLoaded',function(){
 /* ---------- Cloud sync (Supabase, owner-only table) ---------- */
 var SB_URL='https://nvacylouzxbahpnwqcrc.supabase.co', SB_KEY='sb_publishable_lXCUQY2DzL0UhY8Pm-n3YQ_-WO6KS0E';
-var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-quran','tareeq-ram27','tareeq-gratitude','tareeq-intake','tareeq-protein-goal','tareeq-day','tareeq-measure','tareeq-visit','tareeq-life','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily','tareeq-dental'];
+var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-quran','tareeq-ram27','tareeq-gratitude','tareeq-intake','tareeq-protein-goal','tareeq-day','tareeq-measure','tareeq-visit','tareeq-life','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily','tareeq-dental','tareeq-rides'];
 var SB=null, SB_USER=null, acQ={}, acT=null, acLast=lsGet('tareeq-sync-last',null);
 try{ if(window.supabase&&window.supabase.createClient) SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}}); }catch(e){SB=null;}
 function acStamps(){return lsGet('tareeq-sync-stamps',{});}
@@ -5007,7 +5008,7 @@ function anTopic(){var i;do{i=Math.floor(Math.random()*AN_TOPICS.length);}while(
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 /* Auto-update: compare this page's version with the server's. If newer, fetch the new page into the offline cache,
    update the worker and reload, but never while you're typing or have a sheet open. One reload attempt per version. */
-var APP_VER='tareeq-v70';
+var APP_VER='tareeq-v71';
 (function(){var busy=false;
   function safe(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;if(document.querySelector('.sheet.on,.sheet.open,.bb-sheet.on,.sr.on'))return false;return true;}
   function toast(t){var d=document.createElement('div');d.className='upd-toast';d.textContent=t;document.body.appendChild(d);}
@@ -7640,6 +7641,38 @@ function inRender(){var el=document.getElementById('in-card');if(!el)return;var 
     '<div class="in-btns"><button onclick="inAdd(\'w\',250)">+250</button><button onclick="inAdd(\'w\',500)">+500</button><button onclick="inAdd(\'w\',750)">+750</button><button class="u" onclick="inAdd(\'w\',-250)">−250</button></div>'+
     '<div class="wr-sp" style="--c:var(--fire);margin-top:10px">'+days.map(function(x){return '<i class="'+(x.p?'':'z')+'" style="height:'+Math.max(8,Math.min(100,x.p/T.hi*100))+'%"></i>';}).join('')+'</div><div class="cs">Protein, last 7 days. A shake is about 25 to 40 g; a palm of meat or fish about 25 to 30 g.</div>'+
     '<div class="rk-cite" style="margin-top:6px">Water: the National Academies set adequate intake for men at 3.7 L of total water a day, about 3 L of it from drinks (coffee and tea count). More on training and hot days.</div>';}
+var RD_NAME='E-bike rides · Aventon Aventure 3';
+(function(){try{if(!lsGet('tareeq-rides-seed1',0)){var L=lsGet('tareeq-rides',[]);if(!Array.isArray(L))L=[];if(!L.some(function(x){return x.d==='2026-12-04'&&x.m===19;}))L.push({d:'2026-12-04',m:19,mi:3.4,t:'fun'});lsSet('tareeq-rides',L);lsSet('tareeq-rides-seed1',1);}}catch(e){}})();
+/* ---- Rides: e-bike and bike log ---- */
+var RD_KEY='tareeq-rides',RD_MSG='';
+function rdGet(){var a=lsGet(RD_KEY,[]);return Array.isArray(a)?a:[];}
+function rdWeekStart(dt){var d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()),w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d;}
+function rdAdd(){var g=function(id){var e=document.getElementById(id);return e?e.value:'';},d=g('rd-d')||ymd(new Date()),m=parseFloat(g('rd-m')),mi=parseFloat(g('rd-mi')),t=document.querySelector('#rd-card .rd-t button:not(.u)'),a=document.querySelector('#rd-card .rd-a button:not(.u)');
+  if(!(m>0&&m<600)){RD_MSG='Add the ride time in minutes.';rdRender();return;}
+  var r={d:d,m:Math.round(m)};if(mi>0&&mi<300)r.mi=Math.round(mi*10)/10;r.t=t?t.getAttribute('data-v'):'fun';if(a&&a.getAttribute('data-v'))r.a=a.getAttribute('data-v');
+  var L=rdGet();L.push(r);L.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0;});lsSet(RD_KEY,L.slice(-400));
+  var dow=pd(d).getDay();if(r.m>=15&&(dow===0||dow===5||dow===6)&&typeof tqGet==='function'){try{var E=tqGet(d);if(!E.d.train){E.d.train=1;tqPut(d,E);if(typeof tqAll==='function')tqAll();}}catch(e){}}
+  RD_MSG='Saved: '+r.m+' min'+(r.mi?', '+r.mi+' mi':'')+', '+(r.t==='commute'?'commute':'fun ride')+'.';rdRender();}
+function rdDel(i){var L=rdGet();L.splice(i,1);lsSet(RD_KEY,L);RD_MSG='Removed.';rdRender();}
+function rdPick(grp,btn){document.querySelectorAll('#rd-card .'+grp+' button').forEach(function(b){b.className='u';});btn.className='';}
+function rdRender(){var el=document.getElementById('rd-card');if(!el)return;var L=rdGet(),now=new Date(),ws=ymd(rdWeekStart(now)),wk=L.filter(function(x){return x.d>=ws;}),
+  wm=wk.reduce(function(s,x){return s+x.m;},0),wmi=wk.reduce(function(s,x){return s+(x.mi||0);},0),pct=Math.min(100,Math.round(wm/150*100)),h='';
+  h+='<div class="ch"><div class="ci" style="background:var(--ground-bg)"><i class="ti ti-bike" style="color:var(--ground-dk)"></i></div><div><div class="ct">'+(typeof RD_NAME==='string'?RD_NAME:'Bike rides')+'</div><div class="cs">Commutes and fun rides. Copy the time and miles from your bike app.</div></div></div>';
+  h+='<div class="cs" style="margin-top:8px"><b style="color:var(--ink)">This week:</b> '+wk.length+' ride'+(wk.length===1?'':'s')+', '+wm+' min'+(wmi?', '+Math.round(wmi*10)/10+' mi':'')+'. '+wm+' of 150 active minutes from rides alone.</div>';
+  h+='<div style="height:6px;border-radius:3px;background:var(--bg3);margin:6px 0 10px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--ground)"></div></div>';
+  h+='<div class="wt-form"><input type="date" id="rd-d" value="'+ymd(now)+'"><input id="rd-m" inputmode="numeric" placeholder="Min"><input id="rd-mi" inputmode="decimal" placeholder="Miles"></div>';
+  h+='<div class="in-btns rd-t" style="margin-top:6px"><button data-v="commute" class="u" onclick="rdPick(\'rd-t\',this)">Commute</button><button data-v="fun" onclick="rdPick(\'rd-t\',this)">Fun ride</button></div>';
+  h+='<div class="in-btns rd-a" style="margin-top:6px"><button data-v="low" class="u" onclick="rdPick(\'rd-a\',this)">Low assist</button><button data-v="mid" class="u" onclick="rdPick(\'rd-a\',this)">Mid</button><button data-v="high" class="u" onclick="rdPick(\'rd-a\',this)">High</button></div>';
+  h+='<button class="btn pr" style="margin-top:8px;width:100%" onclick="rdAdd()"><i class="ti ti-plus"></i> Log ride</button>';
+  if(RD_MSG)h+='<div class="cs" style="margin-top:8px;color:var(--ink)"><i class="ti ti-check"></i> '+RD_MSG+'</div>';
+  if(L.length){var rec=L.map(function(x,i){return [x,i];}).slice(-6).reverse();
+    h+='<table class="fn-tb" style="margin-top:10px"><tr><th>Date</th><th>Min</th><th>Miles</th><th>Type</th><th></th></tr>'+rec.map(function(p){var x=p[0];return '<tr><td>'+fmtD(x.d)+'</td><td>'+x.m+'</td><td>'+(x.mi!=null?x.mi:'')+'</td><td>'+(x.t==='commute'?'Commute':'Fun')+(x.a?' · '+x.a:'')+'</td><td><button class="u" style="padding:2px 8px" aria-label="Remove ride" onclick="rdDel('+p[1]+')">×</button></td></tr>';}).join('')+'</table>';
+    var wks=[];for(var k=7;k>=0;k--){var s=rdWeekStart(now);s.setDate(s.getDate()-7*k);var sk=ymd(s),e=new Date(s);e.setDate(e.getDate()+7);var ek=ymd(e);wks.push([s,L.filter(function(x){return x.d>=sk&&x.d<ek;}).reduce(function(t,x){return t+x.m;},0)]);}
+    if(L.length>=3)h+='<div id="rd-ch" style="margin-top:10px"></div>';}
+  h+='<div class="cs" style="margin-top:10px">Rides of 15 min or more tick "Got outside" on Fri, Sat and Sun. Mon to Thu stay strength days.</div>';
+  h+='<div class="rk-cite" style="margin-top:8px">A systematic review found e-bike riding gives at least moderate-intensity activity: below regular cycling, above walking. Lower assist means more work for you. 150 min a week of moderate activity is the WHO target.</div>';
+  el.innerHTML=h;if(document.getElementById('rd-ch'))drawChart(document.getElementById('rd-ch'),[{pts:wks.map(function(w){return [w[0],w[1]];}),color:'#3f8f6a',dots:true,w:1.8}],{label:'Ride minutes per week',y0:0,intY:true,yFmt:function(v){return Math.round(v)+'';}});}
+(function(){var _g=go;go=function(id,btn){_g(id,btn);try{if(id==='p-training')rdRender();}catch(e){}};window.addEventListener('load',function(){setTimeout(function(){try{rdRender();}catch(e){}},900);});})();
 /* ---- Dental: tooth chart, visit numbers, sensitivity log ---- */
 var DN_KEY='tareeq-dental',DN_SEL=null,DN_MSG='';
 var DN_TY=['M3','M2','M1','P2','P1','C','I2','I1','I1','I2','C','P1','P2','M1','M2','M3'];
