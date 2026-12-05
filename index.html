@@ -4917,7 +4917,7 @@ async function acPasskeyState(){var b=document.getElementById('ac-reg');if(!b||!
   try{var r=await SB.auth.passkey.list();var n=(r&&r.data&&r.data.length)||0;
     if(n){b.innerHTML='<i class="ti ti-circle-check"></i> Face ID is on'+(n>1?' ('+n+' devices)':'');b.title='Tap to add Face ID on another device';}
     else{b.innerHTML='<i class="ti ti-plus"></i> Turn on Face ID for this device';}}catch(e){}}
-function acRenderAll(){try{lbRender();}catch(e){}try{wkRender();}catch(e){}try{wtRender();}catch(e){}try{buRender();}catch(e){}try{mhRender();}catch(e){}try{faRender();}catch(e){}try{tqAll();}catch(e){}}
+function acRenderAll(){try{lbRender();}catch(e){}try{wkRender();}catch(e){}try{wtRender();}catch(e){}try{buRender();}catch(e){}try{mhRender();}catch(e){}try{faRender();}catch(e){}try{tqAll();}catch(e){}try{rlRender();}catch(e){}try{dnRender();}catch(e){}}
 async function acPush(){
   if(!SB||!SB_USER||!navigator.onLine)return; var keys=Object.keys(acQ); if(!keys.length)return; acQ={};
   var st=acStamps(), rows=keys.map(function(k){return {user_id:SB_USER.id,key:k,value:lsGet(k,null),updated_at:new Date(st[k]||Date.now()).toISOString()};}).filter(function(r){return r.value!==null;});
@@ -5008,7 +5008,7 @@ function anTopic(){var i;do{i=Math.floor(Math.random()*AN_TOPICS.length);}while(
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 /* Auto-update: compare this page's version with the server's. If newer, fetch the new page into the offline cache,
    update the worker and reload, but never while you're typing or have a sheet open. One reload attempt per version. */
-var APP_VER='tareeq-v74';
+var APP_VER='tareeq-v75';
 (function(){var busy=false;
   function safe(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;if(document.querySelector('.sheet.on,.sheet.open,.bb-sheet.on,.sr.on'))return false;return true;}
   function toast(t){var d=document.createElement('div');d.className='upd-toast';d.textContent=t;document.body.appendChild(d);}
