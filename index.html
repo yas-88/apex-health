@@ -728,7 +728,7 @@ html[data-motion="off"] .wr-c,html[data-motion="off"] .wr-sp i{animation:none}
 .pb-tips{border-top:0.5px solid var(--bdr);margin-top:10px;padding-top:10px}.pb-tips p{font-size:13px;line-height:1.5;color:var(--ink2);margin:6px 0}.pb-tips b{color:var(--ink)}
 .in-btns{display:flex;gap:6px;margin-top:6px}.in-btns button{flex:1;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 4px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.in-btns button.u{flex:.8;white-space:nowrap;color:var(--ink3);font-weight:500}
 .in-btns button:active{transform:scale(.96)}
-.dn-svg{width:100%;height:auto;display:block;margin-top:8px}.rl-photo{margin:-4px -4px 10px;border-radius:14px;overflow:hidden;background:#101014;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}.rl-photo img{display:block;width:100%;height:auto;aspect-ratio:1500/1188;object-fit:cover}.rl-bike{width:100%;max-width:340px;height:auto;display:block;margin:0 auto 6px}.dn-st{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.dn-st button{white-space:nowrap;min-width:0;padding-left:4px;padding-right:4px}.dn-t:active rect{opacity:.7}
+.dn-svg{width:100%;height:auto;display:block;margin-top:8px}.bc-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}.bc-it{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg2)}.bc-it.hot{box-shadow:inset 3px 0 0 var(--ground)}.bc-tx{flex:1;min-width:0}.bc-n{font-weight:600;font-size:14px;color:var(--ink)}.bc-st{font-weight:500;font-size:12px;color:var(--ink3);margin-left:4px}.bc-it.hot .bc-st{color:var(--ground-dk)}.bc-d{font-size:12.5px;color:var(--ink2);margin-top:2px;line-height:1.4}.bc-l{font-size:11.5px;color:var(--ink3);margin-top:3px}.bc-it button{flex:0 0 auto;min-width:64px}.bc-ss{padding:10px 12px;border-radius:12px;background:var(--bg2)}.bc-ss.done{opacity:.75}.bc-si{display:flex;gap:6px;font-size:13px;color:var(--ink2);line-height:1.45;margin:3px 0}.bc-si i{color:var(--ground);margin-top:2px}.rl-photo{margin:-4px -4px 10px;border-radius:14px;overflow:hidden;background:#101014;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}.rl-photo img{display:block;width:100%;height:auto;aspect-ratio:1500/1188;object-fit:cover}.rl-bike{width:100%;max-width:340px;height:auto;display:block;margin:0 auto 6px}.dn-st{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.dn-st button{white-space:nowrap;min-width:0;padding-left:4px;padding-right:4px}.dn-t:active rect{opacity:.7}
 .ms-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ms-g label{display:flex;flex-direction:column;font-size:11.5px;color:var(--ink3);gap:3px}
 .ms-g input{font:inherit;font-size:14px;padding:7px 9px;border-radius:9px;border:0.5px solid var(--bdr2);background:var(--bg);color:var(--ink)}
 .wd-nav .wd-next{flex:1;margin-top:0;animation:none}
@@ -2682,6 +2682,7 @@ html[data-motion="off"] *,html[data-motion="off"] *::before,html[data-motion="of
         <div class="cb" style="margin-top:6px"><strong>Steam, optional:</strong> the garage enclosure, 10 to 15 minutes. A big glass of water before and after, no alcohol beforehand, and out right away if you feel dizzy. Saturday only; Sunday is the fast day.</div>
       </div>
       <div class="card"><div class="rl-photo"><img src="bike.jpg" alt="My e-bike" width="1500" height="1188" decoding="async" fetchpriority="low"></div><div id="rl-card"></div></div>
+      <div class="card" id="bc-card"></div>
       <div class="card wkc wk-reset">
         <div class="ch"><div class="ci" style="background:var(--bg3)"><i class="ti ti-mountain" style="color:var(--ink3)"></i></div><div><div class="ct">Sun — Outdoors + reset</div><div class="cs">Hike or an easy day</div></div><span class="tag tag-n" style="margin-left:auto">Play</span></div>
         <div class="cb">A hike or an easy day outside. The weekly 24-hour fast lands here. Water, salt, electrolytes maintained.</div>
@@ -4899,7 +4900,7 @@ tvRender();
 window.addEventListener('DOMContentLoaded',function(){
 /* ---------- Cloud sync (Supabase, owner-only table) ---------- */
 var SB_URL='https://nvacylouzxbahpnwqcrc.supabase.co', SB_KEY='sb_publishable_lXCUQY2DzL0UhY8Pm-n3YQ_-WO6KS0E';
-var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-quran','tareeq-ram27','tareeq-gratitude','tareeq-intake','tareeq-protein-goal','tareeq-day','tareeq-measure','tareeq-visit','tareeq-life','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily','tareeq-dental','tareeq-rides'];
+var SYNC_KEYS=['tareeq-weight','tareeq-weight-start','tareeq-surahs','tareeq-lifts','tareeq-labs-next','tareeq-quran','tareeq-ram27','tareeq-gratitude','tareeq-intake','tareeq-protein-goal','tareeq-day','tareeq-measure','tareeq-visit','tareeq-life','tareeq-bench','tareeq-milestones','tareeq-checkin','tareeq-reflect','tareeq-connect','tareeq-fasts','tareeq-labs','tareeq-brain','tareeq-brain-notes','tareeq-daily','tareeq-dental','tareeq-rides','tareeq-bikecare'];
 var SB=null, SB_USER=null, acQ={}, acT=null, acLast=lsGet('tareeq-sync-last',null);
 try{ if(window.supabase&&window.supabase.createClient) SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,experimental:{passkey:true}}}); }catch(e){SB=null;}
 function acStamps(){return lsGet('tareeq-sync-stamps',{});}
@@ -4917,7 +4918,7 @@ async function acPasskeyState(){var b=document.getElementById('ac-reg');if(!b||!
   try{var r=await SB.auth.passkey.list();var n=(r&&r.data&&r.data.length)||0;
     if(n){b.innerHTML='<i class="ti ti-circle-check"></i> Face ID is on'+(n>1?' ('+n+' devices)':'');b.title='Tap to add Face ID on another device';}
     else{b.innerHTML='<i class="ti ti-plus"></i> Turn on Face ID for this device';}}catch(e){}}
-function acRenderAll(){try{lbRender();}catch(e){}try{wkRender();}catch(e){}try{wtRender();}catch(e){}try{buRender();}catch(e){}try{mhRender();}catch(e){}try{faRender();}catch(e){}try{tqAll();}catch(e){}try{rlRender();}catch(e){}try{dnRender();}catch(e){}}
+function acRenderAll(){try{lbRender();}catch(e){}try{wkRender();}catch(e){}try{wtRender();}catch(e){}try{buRender();}catch(e){}try{mhRender();}catch(e){}try{faRender();}catch(e){}try{tqAll();}catch(e){}try{rlRender();}catch(e){}try{dnRender();}catch(e){}try{bcRender();}catch(e){}}
 async function acPush(){
   if(!SB||!SB_USER||!navigator.onLine)return; var keys=Object.keys(acQ); if(!keys.length)return; acQ={};
   var st=acStamps(), rows=keys.map(function(k){return {user_id:SB_USER.id,key:k,value:lsGet(k,null),updated_at:new Date(st[k]||Date.now()).toISOString()};}).filter(function(r){return r.value!==null;});
@@ -5008,7 +5009,7 @@ function anTopic(){var i;do{i=Math.floor(Math.random()*AN_TOPICS.length);}while(
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 /* Auto-update: compare this page's version with the server's. If newer, fetch the new page into the offline cache,
    update the worker and reload, but never while you're typing or have a sheet open. One reload attempt per version. */
-var APP_VER='tareeq-v75';
+var APP_VER='tareeq-v76';
 (function(){var busy=false;
   function safe(){var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return false;if(document.querySelector('.sheet.on,.sheet.open,.bb-sheet.on,.sr.on'))return false;return true;}
   function toast(t){var d=document.createElement('div');d.className='upd-toast';d.textContent=t;document.body.appendChild(d);}
@@ -7673,6 +7674,37 @@ function rlRender(){var el=document.getElementById('rl-card');if(!el)return;var 
   h+='<div class="rk-cite" style="margin-top:8px">A systematic review found e-bike riding gives at least moderate-intensity activity: below regular cycling, above walking. Lower assist means more work for you. 150 min a week of moderate activity is the WHO target.</div>';
   el.innerHTML=h;if(document.getElementById('rl-ch'))drawChart(document.getElementById('rl-ch'),[{pts:wks.map(function(w){return [w[0],w[1]];}),color:'#3f8f6a',dots:true,w:1.8}],{label:'Ride minutes per week',y0:0,intY:true,yFmt:function(v){return Math.round(v)+'';}});}
 (function(){var _g=go;go=function(id,btn){_g(id,btn);try{if(id==='p-training')rlRender();}catch(e){}};window.addEventListener('load',function(){setTimeout(function(){try{rlRender();}catch(e){}},900);});})();
+/* ---- Bike care: maintenance intervals and seasonal tune ---- */
+var BC_KEY='tareeq-bikecare';
+var BC_TASKS=[
+ ['psi','Tire pressure',7,'Inside the range on the tire sidewall. Cold air drops pressure, so check weekly in winter.'],
+ ['chain','Clean and lube chain',14,'Wipe, then lube. Sooner after wet or gritty rides. Keep lube off the rotors.'],
+ ['brakes','Brake pads and rotors',30,'Look for pad thickness and squeal. Clean rotors with isopropyl alcohol only.'],
+ ['bolts','Bolt check',30,'Crank, stem, handlebar, rack and fender bolts. No play in the headset.'],
+ ['drive','Shifting, cables, spokes',30,'Smooth shifts, no frayed cables, no loose spokes. Check chain stretch.'],
+ ['tune','Shop tune-up',365,'Yearly, before the main riding season, or sooner if you ride a lot.']];
+var BC_SEASON={
+ w:['Winter','Dec to Feb',['Store and charge the battery indoors. Never charge it below freezing; let a cold battery reach room temperature first.','Check tire pressure weekly; cold air lowers it.','Wipe road grime and water off the bike and chain after wet rides.','Lights on for every commute; check them before you leave.']],
+ sp:['Spring','Mar to May',['Deep clean after winter: frame first, chain last, with a separate clean rag for the brakes.','Clean rotors and pads with isopropyl alcohol or brake cleaner. Keep degreaser and lube away from them.','Book the yearly shop tune-up before riding season.','Look over tire tread and sidewalls for cracks.']],
+ su:['Summer','Jun to Aug',['Keep the battery out of a hot car and direct sun. Store it below 86°F; 50 to 68°F is ideal.','Dust wears the chain faster: wipe and lube more often on dry, dusty rides.','Check tire tread before long fun rides.']],
+ fa:['Fall','Sep to Nov',['Lights and reflectors before the dark commutes start.','Check fenders and their bolts before the rain.','Tire tread check; worn tires slip on wet leaves.']]};
+function bcGet(){var o=lsGet(BC_KEY,null);if(!o||typeof o!=='object')o={};o.t=o.t||{};return o;}
+function bcSeason(d){var m=d.getMonth();return m===11||m<2?'w':m<5?'sp':m<8?'su':'fa';}
+function bcDays(a,b){return Math.round((pd(b)-pd(a))/864e5);}
+function bcDone(id){var o=bcGet();o.t[id]=ymd(new Date());lsSet(BC_KEY,o);bcRender();}
+function bcUndo(id,prev){var o=bcGet();if(prev)o.t[id]=prev;else delete o.t[id];lsSet(BC_KEY,o);bcRender();}
+function bcSeasonDone(){var o=bcGet(),now=new Date();o.s=bcSeason(now)+now.getFullYear()+(now.getMonth()===11?1:0);lsSet(BC_KEY,o);bcRender();}
+function bcRender(){var el=document.getElementById('bc-card');if(!el)return;var o=bcGet(),now=new Date(),td=ymd(now),h='',due=0;
+  h+='<div class="ch"><div class="ci" style="background:var(--ground-bg)"><i class="ti ti-bike" style="color:var(--ground-dk)"></i></div><div><div class="ct">Bike care</div><div class="cs">Tap Done when you finish a check. Due items rise to the top.</div></div></div>';
+  var rows=BC_TASKS.map(function(t){var last=o.t[t[0]],left=last?t[2]-bcDays(last,td):-1;return {t:t,last:last,left:left};}).sort(function(a,b){return a.left-b.left;});
+  h+='<div class="bc-list">'+rows.map(function(r){var t=r.t,st=r.left<0?'Due':r.left===0?'Due today':r.left<=3?'In '+r.left+' day'+(r.left===1?'':'s'):'In '+r.left+' days',hot=r.left<=0;if(hot)due++;
+    return '<div class="bc-it'+(hot?' hot':'')+'"><div class="bc-tx"><div class="bc-n">'+t[1]+' <span class="bc-st">'+st+'</span></div><div class="bc-d">'+t[3]+'</div><div class="bc-l">'+(r.last?'Last: '+fmtD(r.last):'Not logged yet')+'</div></div><button class="'+(hot?'btn pr':'u')+'" onclick="bcDone(\''+t[0]+'\')">Done</button></div>';}).join('')+'</div>';
+  var sk=bcSeason(now),S=BC_SEASON[sk],tag=sk+(now.getFullYear()+(now.getMonth()===11?1:0)),sd=o.s===tag;
+  h+='<div class="ew" style="margin-top:14px">'+S[0]+' tune ('+S[1]+')</div><div class="bc-ss'+(sd?' done':'')+'">'+S[2].map(function(x){return '<div class="bc-si"><i class="ti ti-point"></i><span>'+x+'</span></div>';}).join('')+
+    '<button class="'+(sd?'u':'btn pr')+'" style="margin-top:8px;width:100%" onclick="bcSeasonDone()">'+(sd?'<i class="ti ti-check"></i> Done for this season':'Mark '+S[0].toLowerCase()+' tune done')+'</button></div>';
+  h+='<div class="rk-cite" style="margin-top:10px">Aventon: weekly and monthly checklists (brake pads, bolts, chain), rotors cleaned with isopropyl alcohol, degreaser kept off brakes; fat-tire pressure typically 5 to 30 PSI within the sidewall range. Aventon manual: check brake pads, chain stretch, cables, spokes and rack bolts every 250 to 750 mi. REI: tune yearly before riding season. Battery: never charge below 32°F (Electrek, citing VanMoof); store at 50 to 68°F (Velotric). The exact intervals and the unsourced seasonal items are Claude&#8217;s judgment.</div>';
+  el.innerHTML=h;var b=document.getElementById('bc-badge');if(b)b.textContent=due?due+' due':'';}
+(function(){var _g=go;go=function(id,btn){_g(id,btn);try{if(id==='p-training')bcRender();}catch(e){}};window.addEventListener('load',function(){setTimeout(function(){try{bcRender();}catch(e){}},950);});})();
 /* ---- Dental: tooth chart, visit numbers, sensitivity log ---- */
 var DN_KEY='tareeq-dental',DN_SEL=null,DN_MSG='';
 var DN_TY=['M3','M2','M1','P2','P1','C','I2','I1','I1','I2','C','P1','P2','M1','M2','M3'];
